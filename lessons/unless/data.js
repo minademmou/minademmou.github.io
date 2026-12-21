@@ -1,6 +1,6 @@
 window.LESSON = {
  id:'unless', title:'Unless', time:10,
- crumb:['الأخلاق في الأعمال · التعليم في العالم','Éthique dans les affaires · Éducation','Ethics in Business · Education'],
+ crumb:['أخلاقيات العمل · التعليم في العالم','Éthique dans les affaires · Éducation','Ethics in Business · Education'],
  lead:['نستعمل unless بمعنى "إلّا إذا"، وتعوّض if … not في سؤال إعادة الصياغة.','On utilise unless pour dire « à moins que » ; il remplace if … not dans la réécriture.','We use unless to mean "except if"; it replaces if … not in the rewriting question.'],
  formula:['*Unless','=','If … not'],
  rule:['unless تعني "إلّا إذا"، وفيها النفي من قبل، لذلك الفعل بعدها يكون مُثبتًا.','Unless veut dire « sauf si » : la négation est déjà dedans, donc le verbe après est affirmatif.','Unless means "except if": the negative is already inside it, so the verb after it is affirmative.'],

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BEM – Mrs Mina Demmou</title>
+<link rel="icon" href="../../assets/badge.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#231938">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../lessons/lesson.css?v=b153bf99">
+<link rel="stylesheet" href="../unit.css?v=ef60a346">
+<style>
+.units{display:grid;gap:12px}
+.ucard{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:22px;background:var(--card);box-shadow:var(--sh);text-decoration:none;color:inherit;transition:transform .3s}
+.ucard:hover{transform:translateY(-2px)}
+.ucard .num{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--accl);color:var(--acc);font:700 22px var(--head)}
+.ucard h3{font-size:19px}
+.ucard p{margin:2px 0 0;color:var(--mute);font-weight:600}
+.ucard .go{margin-inline-start:auto;color:var(--acc)}
+h2.sec{font-size:20px;margin:6px 4px 12px}
+</style>
+<link rel="stylesheet" href="../../assets/sidebar.css?v=acd1fcef">
+</head>
+<body>
+<div id="app"></div>
+<script>
+(() => {
+const UI = {
+ back:['رجوع','Retour','Back'], home:['الرئيسية','Accueil','Home'],
+ level:['السنة الرابعة متوسط','4e année moyenne','4th year middle school'],
+ yours:['المقاطع','Les séquences','The sequences'], seq:['المقطع','Séquence','Sequence']
+};
+const SEQ = [
+ ['bem-1','Landmarks & Outstanding Figures',['المعالم والشخصيات البارزة','Monuments et personnages célèbres','Landmarks and famous people']],
+ ['bem-2','Personality & Experiences',['شخصيتي وتجاربي','Personnalité et expériences','Personality and life experiences']],
+ ['bem-3','Community & Citizenship',['مجتمعي والمواطنة','Communauté et citoyenneté','Community and citizenship']]
+];
+const I = {ar:0, fr:1, en:2};
+let lang = 'ar'; try { const s = localStorage.getItem('md-lang'); if (s in I) lang = s; } catch (e) {}
+const T = a => Array.isArray(a) ? a[I[lang]] : a;
+const ic = d => `<svg class="ic flip" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+function paint(){
+ const R = document.documentElement; R.lang = lang; R.dir = lang === 'ar' ? 'rtl' : 'ltr';
+ document.getElementById('app').innerHTML = `
+<header class="bar">
+ <a class="back" href="../../" aria-label="${T(UI.home)}">${ic('M19 12H5M11 6l-6 6 6 6')}<img src="../../assets/badge.png" width="40" height="40" alt=""><span>Mrs Mina</span></a>
+ <div class="tools"><div class="lang" role="group" aria-label="Language">${[['ar','ع'],['fr','FR'],['en','EN']].map(([k,n]) => `<button class="${k===lang?'on':''}" data-l="${k}" aria-pressed="${k===lang}">${n}</button>`).join('')}</div>
+ <button class="rnd" id="theme" aria-label="Light / dark"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></button></div>
+</header>
+<main class="wrap">
+ <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">${T(UI.home)}</a> › <b aria-current="page">BEM</b></nav>
+ <section class="uhead"><h1>BEM · ${T(UI.level)}</h1></section>
+ <h2 class="sec">${T(UI.yours)}</h2>
+ <div class="units">${SEQ.map(([id,t,th],i) => `<a class="ucard" href="../${id}/"><span class="num">${i+1}</span><div><h3 class="en">${t}</h3><p>${T(UI.seq)} ${i+1} · ${T(th)}</p></div><span class="go">${ic('M5 12h14M13 6l6 6-6 6')}</span></a>`).join('')}</div>
+ <a class="ub big backb" href="../../">${ic('M19 12H5M11 6l-6 6 6 6')} ${T(UI.back)}</a>
+</main>`;
+}
+document.addEventListener('click', e => {
+ const l = e.target.closest('[data-l]'); if (l) { lang = l.dataset.l; try { localStorage.setItem('md-lang', lang); } catch (x) {} paint(); return; }
+ if (e.target.closest('#theme')) { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('md-theme', r.dataset.theme); } catch (x) {} }
+});
+try { localStorage.setItem('md-level', 'bem'); } catch (e) {}
+try { const th = localStorage.getItem('md-theme'); if (th) document.documentElement.dataset.theme = th; else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+paint();
+})();
+</script>
+<script src="../../assets/sidebar.js?v=44e5e38e"></script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ff8ab38763de4cad9e555119818681f2"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
