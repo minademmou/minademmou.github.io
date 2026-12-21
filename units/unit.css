@@ -56,5 +56,43 @@ mark{background:#f4e6b8;color:inherit;border-radius:4px;padding:0 3px}
 .row h2{margin:0}
 .mute{color:var(--mute);margin:4px 0 0}
 .dim{opacity:.7}
-@media (max-width:560px){.tabs{top:70px}.tabs button{flex:1 1 30%;padding:0 6px;font-size:15px}}
+@media (max-width:560px){.tabs{position:static}.tabs button{flex:1 1 30%;padding:0 6px;font-size:15px}}
 @media print{.bar,.tabs,.ub,.crumbs{display:none!important}.ans{display:block!important}}
+
+/* ---- ideas 1 · 2 · 5 · 12 · 13 (21 Dec 2026) ---- */
+.share{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ub.sm{min-height:40px;padding:0 14px;margin-top:0;font-size:14px}
+.say{display:inline-grid;place-items:center;width:34px;height:34px;margin-inline-start:6px;border:0;border-radius:50%;background:var(--accl);cursor:pointer;font-size:16px;vertical-align:middle;transition:transform .3s}
+.say:hover{transform:scale(1.1)}
+.card>.say{float:inline-end;margin:-4px 0 6px 6px}
+/* quiz */
+.qlist{margin:0;padding-inline-start:22px}
+.qz{margin-bottom:18px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+.qz p{margin:2px 0 8px}
+.qopts{display:flex;flex-wrap:wrap;gap:8px}
+.qopts button{min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:14px;background:var(--card);font:inherit;font-weight:700;cursor:pointer;transition:background .3s,border-color .3s}
+.qopts button:hover{border-color:var(--acc2)}
+.qopts button[aria-pressed=true]{background:var(--accl);border-color:var(--acc);color:var(--acc)}
+.qin{width:100%;min-height:46px;padding:0 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);font:inherit}
+.qin:focus{border-color:var(--acc);outline:none}
+.qres{margin:8px 0 0!important;font-weight:700}
+.qres.ok{color:var(--ok)}.qres.no{color:var(--no)}
+.qscore{display:flex;flex-direction:column;align-items:center;text-align:center;background:linear-gradient(170deg,var(--frame2,#3a2c58),var(--frame,#231938));color:#fff}
+.qscore span{font-weight:700;opacity:.8}
+.qscore b{font:700 72px/1.1 'Fredoka',sans-serif}
+.qscore p{margin:4px 0 0}
+/* flashcards */
+.fc-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:18px}
+.fc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:min(100%,520px);min-height:260px;padding:26px;border:0;border-radius:28px;cursor:pointer;
+ background:linear-gradient(170deg,var(--frame2,#3a2c58),var(--frame,#231938));color:#fff;box-shadow:var(--sh);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.fc:active{transform:scale(.98)}
+.fc.on{background:var(--card);color:var(--ink);outline:3px solid var(--acc)}
+.fc-f{font:700 clamp(26px,5vw,38px)/1.2 'Fredoka',sans-serif;text-align:center}
+.fc-h{font-size:14px;opacity:.75}
+.fc-b{font:700 26px Cairo,sans-serif;color:var(--acc)}
+.fc-e{font-size:16px;color:var(--mute);text-align:center}
+.fc-acts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
+.fc-acts .ub{margin-top:0}
+.fc-left{margin:0}
+.fc-done{text-align:center}
+@media (prefers-reduced-motion:reduce){.fc,.say{transition:none}}

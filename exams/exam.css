@@ -1,0 +1,17 @@
+/* Interactive Bac mock exams (on top of lesson.css + unit.css) */
+.exam-text p{margin:0 0 12px}
+.exam-text u{text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--acc)}
+.pn{color:var(--acc);margin-inline-end:4px}
+.pts{color:var(--mute);font-weight:600}
+.exam-q{list-style:none;padding-inline-start:0}
+.exam-q>li{margin-bottom:20px}
+.exam-q .q{padding:10px 14px;border-radius:14px;background:var(--panel);margin:6px 0}
+.tf{margin:6px 0 0;padding-inline-start:22px}
+.tf li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.tfb{display:flex;gap:6px;flex:none}
+.tfb button,.qopts button{min-width:46px}
+.tfb button{min-height:42px;border:2px solid var(--line);border-radius:12px;background:var(--card);font:inherit;font-weight:800;cursor:pointer}
+.tfb button.ok,.qopts button.ok{background:var(--okl);border-color:var(--ok);color:var(--ok)}
+.tfb button.no,.qopts button.no{background:var(--nol);border-color:var(--no);color:var(--no)}
+.tfb button:disabled,.qopts button:disabled{cursor:default}
+.ans p{margin:0 0 8px}

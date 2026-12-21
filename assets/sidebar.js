@@ -20,7 +20,7 @@ const UI = {
  change:['غيّر شعبتك','Changer de filière','Change your stream'], pick:['اختر شعبتك','Choisis ta filière','Choose your stream'],
  open:['افتح القائمة','Ouvrir le menu','Open the menu'], expand:['وسّع القائمة','Agrandir le menu','Expand the menu'],
  collapse:['صغّر القائمة','Réduire le menu','Collapse the menu'], close:['أغلق','Fermer','Close'], theme:['فاتح / داكن','Clair / sombre','Light / dark'],
- menu:['القائمة','Menu','Menu'],
+ menu:['القائمة','Menu','Menu'], parents:['للأولياء','Pour les parents','For parents'], plan:['خطة المراجعة','Plan de révision','Revision plan'],
  card:['جديد: اختبارات بكالوريا 2027','Nouveau : examens du Bac 2027','New: Bac 2027 tests'], cardS:['تدرّب قبل الامتحان','Entraîne-toi avant l’examen','Practise before the exam']
 };
 const STREAMS = [
@@ -42,7 +42,7 @@ const ICON = {
  home:'M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10', cap:'M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5', book:'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5',
  exam:'M9 3h6v3H9zM6 5h12v16H6zM9 11h6M9 15h4', play:'M7 4v16l13-8z', insta:'M4 4h16v16H4zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17 7h.01',
  search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.3-4.3', moon:'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z', chev:'M6 9l6 6 6-6',
- x:'M6 6l12 12M18 6L6 18', side:'M4 4h16v16H4zM10 4v16', dots:'M5 12h.01M12 12h.01M19 12h.01', star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z'
+ x:'M6 6l12 12M18 6L6 18', cal:'M4 6h16v14H4zM4 10h16M9 3v5M15 3v5', family:'M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM2 21v-3a5 5 0 0 1 10 0v3M13 21v-2a4 4 0 0 1 8 0v2', side:'M4 4h16v16H4zM10 4v16', dots:'M5 12h.01M12 12h.01M19 12h.01', star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z'
 };
 const ic = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
 const url = p => BASE + p;
@@ -54,6 +54,9 @@ let active = 'home';
 if (/^units\/bem/.test(rel) || /^lessons\/bem-/.test(rel)) active = 'bem';
 else if (/^units\//.test(rel) || /^lessons\//.test(rel)) active = 'bac';
 else if (/^arena\//.test(rel)) active = 'game';
+else if (/^exams\//.test(rel)) active = 'tests';
+else if (/^plan\//.test(rel)) active = 'plan';
+else if (/^parents\//.test(rel)) active = 'parents';
 else if (isHome && location.hash === '#exams') active = 'tests';
 const here = (rel.match(/^units\/([a-z0-9-]+)\//) || [])[1] || '';
 
@@ -64,8 +67,9 @@ let picking = !s6 && !group;
 const wide = () => matchMedia('(min-width:761px)').matches;
 let state = ['pill','rail','full'].includes(get('md-sb')) ? get('md-sb') : 'rail';
 
-const nav = document.createElement('nav');
-nav.className = 'msb'; nav.id = 'msb';
+// a <div role=navigation>, not <nav>: some pages (the Arena) style every <nav> for their own menus
+const nav = document.createElement('div');
+nav.className = 'msb'; nav.id = 'msb'; nav.setAttribute('role', 'navigation');
 document.body.appendChild(nav); document.body.classList.add('msb-on');
 
 function item(key, icon, label, href, extra = ''){
@@ -87,7 +91,7 @@ function bemSub(){
  return `<div class="msb-sub2${open.bem ? ' open' : ''}" id="msb-bem"><div><ul class="msb-menu">${SEQS.map(([id,t],i) => `<li><a href="${url('units/' + id + '/')}" class="${id===here?'here':''}">${T(UI.seq)} ${i+1} · <span dir="ltr">${t}</span></a></li>`)
 .join('')}</ul></div></div>`;
 }
-const LABEL = {home:UI.home, bac:UI.bac, bem:['BEM','BEM','BEM'], tests:UI.tests, game:UI.game};
+const LABEL = {home:UI.home, bac:UI.bac, bem:['BEM','BEM','BEM'], tests:UI.tests, game:UI.game, plan:UI.plan, parents:UI.parents};
 
 function render(){
  nav.setAttribute('aria-label', T(UI.menu));
@@ -120,6 +124,8 @@ function render(){
     ${item('bem','book',T(UI.bem),'',bemSub())}
     ${item('tests','exam',T(UI.tests),url('#exams'))}
     ${item('game','play',T(UI.game),url('arena/'))}
+    ${item('plan','cal',T(UI.plan),url('plan/'))}
+    ${item('parents','family',T(UI.parents),url('parents/'))}
     ${item('insta','insta',T(UI.insta),INSTA)}
    </ul>
    ${SHOW_CARD ? `<a class="msb-new" href="${url('#exams')}">${ic('star')}<span>${T(UI.card)}<small>${T(UI.cardS)}</small></span></a>` : ''}

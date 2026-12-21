@@ -147,7 +147,7 @@ window.UNIT = {
  ],
 
  tests:[
-  {f:'Bac_3AS_Corruption_Ethics_2_Mock_Exams', t:['موضوعان تجريبيان للبكالوريا','Deux sujets blancs du Bac','Two Bac mock exams'], note:['التصحيح قيد التحضير','Corrigé en préparation','Answer key coming soon']}
+  {f:'Bac_3AS_Corruption_Ethics_2_Mock_Exams', t:['موضوعان تجريبيان للبكالوريا','Deux sujets blancs du Bac','Two Bac mock exams'], note:['حلّهما على الموقع مع التصحيح، أو حمّلهما PDF','Fais-les en ligne avec le corrigé, ou télécharge le PDF','Do them online with the answer key, or download the PDF'], web:[['../../exams/ethics-1/',['الموضوع 1 مع التصحيح','Sujet 1 avec corrigé','Exam 1 with key']],['../../exams/ethics-2/',['الموضوع 2 مع التصحيح','Sujet 2 avec corrigé','Exam 2 with key']]]}
  ],
  soon:[['خمسة اختبارات عن الأخلاق والفساد','Cinq examens sur l’éthique et la corruption','Five tests on ethics & corruption']],
  pdfs:[
