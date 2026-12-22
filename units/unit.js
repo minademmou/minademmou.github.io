@@ -6,7 +6,7 @@ try { localStorage.setItem('md-last', U.id); } catch (e) {} // home page "Contin
 const UI = {
  bac:['البكالوريا','Bac','Bac'], unit:['الوحدة','Unité','Unit'], seq:['المقطع','Séquence','Sequence'],
  bem4:['السنة الرابعة متوسط · BEM','4e année moyenne · BEM','4th year middle school · BEM'],
- tabs:{lesson:['الدرس','Leçon','Lesson'], vocab:['المفردات','Vocabulaire','Vocabulary'], grammar:['القواعد','Grammaire','Grammar'], ex:['تمارين','Exercices','Exercises'], quiz:['اختبر نفسك','Teste-toi','Test yourself'], tests:['اختبارات','Examens','Tests'], pdf:['ملفات PDF','PDF','PDF']},
+ tabs:{lesson:['الدرس','Leçon','Lesson'], vocab:['المفردات','Vocabulaire','Vocabulary'], grammar:['القواعد','Grammaire','Grammar'], ex:['تمارين','Exercices','Exercises'], quiz:['اختبر نفسك','Teste-toi','Test yourself'], tests:['اختبارات وحلول','Examens corrigés','Exams with keys'], pdf:['كتب PDF','Livres PDF','PDF books']},
  back:['رجوع','Retour','Back'], help:['بالعربية','En arabe','In Arabic'],
  read:['نص للقراءة','Texte à lire','Reading text'], ideas:['الأفكار الأساسية','Idées clés','Key ideas'], remember:['تذكّر','À retenir','Remember'],
  write:['تدرّب على الكتابة','Entraîne-toi à écrire','Writing practice'], plan:['الخطة','Plan','Plan'],
@@ -15,6 +15,7 @@ const UI = {
  show:['أظهر الحل','Voir la réponse','Show answer'], hide:['أخفِ الحل','Cacher','Hide answer'],
  showAll:['أظهر كل الحلول','Tout afficher','Show all answers'], hideAll:['أخفِ كل الحلول','Tout cacher','Hide all answers'],
  open:['افتح','Ouvrir','Open'], soon:['قيد التحضير','En préparation','Coming soon'], arena:['تدرّب في الساحة','S’entraîner dans l’arène','Practise in the Arena'],
+ off:['مواضيع رسمية مع الحل','Sujets officiels corrigés','Official papers with keys'], fullP:['موضوع كامل مع التصحيح','Sujet complet corrigé','Full paper with answer key'], online:['حلّه على الموقع','À faire en ligne','Do it online'], got:['علامتك {n}','Ta note {n}','Your mark {n}'], dl:['للتحميل','À télécharger','To download'],
  quizT:['اختبر نفسك','Teste-toi','Test yourself'],
  qIntro:['10 أسئلة من هذه الوحدة. أجب عنها كلها، ثم اضغط "صحّح". كل سؤال بنقطتين.','10 questions sur cette unité. Réponds à tout puis appuie sur « Corriger ». 2 points par question.','10 questions on this unit. Answer them all, then press "Mark". 2 points each.'],
  qMean:['ما معنى','Quel est le sens de','What is the meaning of'], qType:['اكتب الإجابة','Écris la réponse','Type the answer'],
@@ -162,12 +163,11 @@ const P = {
    + `<section class="card"><ol class="qlist">${QZ.map(row).join('')}</ol>${QDONE ? `<button class="ub big" id="qAgain">${T(UI.again)}</button>` : `<button class="ub big" id="qMark">${T(UI.mark)}</button>`}</section>`;
  },
  tests(){
-  return U.tests.map(x => `<section class="card row"><div><h2>${T(x.t)}</h2><p class="mute">${T(x.note)}</p></div><div class="share">${(x.web||[]).map(([h,l]) => `<a class="ub" href="${h}">📝 ${T(l)}</a>`).join('')}<a class="ub" href="${file(x.f)}" download>${ic(DL)} ${T(UI.open)}</a></div></section>`).join('')
-   + U.soon.map(x => `<section class="card row dim"><h2>${T(x)}</h2><span class="chip">${T(UI.soon)}</span></section>`).join('');
+  const of = U.lv === 'bem' ? MD_OFFICIAL.list('bem') : MD_OFFICIAL.forUnit(U.id), on = MD_BOOKS.exams(U.lv, '', U.id), pd = MD_BOOKS.forUnit(U.id).filter(b => b.k === 'exam' || b.k === 'key');
+  return on.map(e => { let m = 0; try { m = +localStorage.getItem('md-exam-' + e.id) || 0; } catch (x) {} return `<section class="card row"><div><h2>${T(e.name)}</h2><p class="mute">${T(UI.fullP)}${m ? ' · ' + T(UI.got).replace('{n}', m + (e.max ? '/' + e.max : '')) : ''}</p></div><a class="ub" href="../../exams/${e.id}/">${T(UI.online)}</a></section>`; }).join('')
+   + (pd.length ? `<section class="card"><h2>${T(UI.dl)}</h2>${MD_BOOKS.shelf(pd, lang, '../../', true)}</section>` : '') + (of.length ? `<section class="card"><h2>${T(UI.off)}</h2>${MD_OFFICIAL.rows(of, lang, '../../', U.id.startsWith('lit'))}</section>` : '');
  },
- pdf(){
-  return U.pdfs.concat(U.tests).map(x => `<section class="card row"><h2>${T(x.t)}</h2><a class="ub" href="${file(x.f)}" download>${ic(DL)} ${T(UI.open)}</a></section>`).join('');
- }
+ pdf(){ return `<section class="card"><h2>${T(UI.dl)}</h2>${MD_BOOKS.shelf(MD_BOOKS.forUnit(U.id), lang, '../../', true)}</section>`; }
 };
 
 function paint(){

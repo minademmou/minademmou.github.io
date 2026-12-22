@@ -15,3 +15,13 @@
 .tfb button.no,.qopts button.no{background:var(--nol);border-color:var(--no);color:var(--no)}
 .tfb button:disabled,.qopts button:disabled{cursor:default}
 .ans p{margin:0 0 8px}
+
+.selr{list-style:none;margin:6px 0 0;padding:0}
+.selr li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.selr li>span{flex:1 1 180px}
+.selr select{min-height:44px;max-width:100%;padding:0 10px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font:inherit}
+.selr em{font-style:normal;font-weight:700}
+.selr .ok em{color:var(--ok)}.selr .no em{color:var(--no)}
+.selr .ok select{border-color:var(--ok)}.selr .no select{border-color:var(--no)}
+.exam-text p{max-width:75ch}
+@media print{.ans-b,.share,.qscore,.msb,.tip{display:none!important}.ans[hidden]{display:none!important}.selr select{appearance:none;border:0;border-bottom:1px solid #999;border-radius:0;color:transparent}}
