@@ -50,4 +50,7 @@ function render(){
 addEventListener('hashchange', render);
 new MutationObserver(render).observe(document.documentElement, {attributes:true, attributeFilter:['lang']}); // follows the page's language buttons
 render();
+// English mode: small Arabic line under every English text
+{ const V = 'v=530849fc', /* written by assets/subs/_src/build.js */ c = document.createElement('link'), j = document.createElement('script');
+ c.rel = 'stylesheet'; c.href = `${BASE}assets/subs/subs.css?${V}`; j.src = `${BASE}assets/subs/subs.js?${V}`; j.dataset.dict = `${BASE}assets/subs/ar.json?${V}`; document.head.append(c, j); }
 })();
