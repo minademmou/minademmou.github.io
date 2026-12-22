@@ -39,9 +39,11 @@ const active = () => {
 };
 const nav = document.createElement('div'); // not <nav>: the Arena styles every <nav>
 nav.className = 'msb'; nav.id = 'msb'; nav.setAttribute('role', 'navigation');
+const cpr = document.createElement('p'); cpr.className = 'cpr'; document.body.append(cpr); // one line at the bottom of every page
 document.body.appendChild(nav); document.body.classList.add('msb-on');
 function render(){
  const l = I[document.documentElement.lang] ?? I[get('md-lang')] ?? 0, on = active(), s6 = get('md-stream6');
+ cpr.innerHTML = `<span dir="ltr">© 2026 Mrs Mina Demmou</span> <a href="${BASE}rights/">${['حقوق الاستعمال','Droits d’utilisation','Rights of use'][l]}</a>`;
  nav.setAttribute('aria-label', ['القائمة','Menu','Menu'][l]);
  nav.innerHTML = `<a class="msb-logo" href="${BASE}"><img src="${BASE}assets/badge.png" width="68" height="68" alt=""><b>Mrs Mina</b></a><ul class="msb-menu">` + ITEMS.map(x => { if (!x) return '<li class="sep" role="presentation"></li>';
   const [k, ic, h, t] = x, ext = /^http/.test(h), href = ext ? h : BASE + h + (k === 'bac' && s6 ? '#' + s6 : '');
@@ -50,7 +52,15 @@ function render(){
 addEventListener('hashchange', render);
 new MutationObserver(render).observe(document.documentElement, {attributes:true, attributeFilter:['lang']}); // follows the page's language buttons
 render();
+// Long copies carry the source (not on the official papers, they are not hers; short copies stay clean for dictionaries)
+if (!/^official\//.test(rel)) document.addEventListener('copy', e => {
+ const s = getSelection(), t = String(s); if (t.length < 120 || !s.rangeCount || !e.clipboardData || e.target.closest?.('input,textarea,[contenteditable]')) return;
+ const url = 'https://minademmou.github.io/' + rel, d = document.createElement('div'); d.append(s.getRangeAt(0).cloneContents());
+ d.querySelectorAll('script,style').forEach(x => x.remove());
+ e.clipboardData.setData('text/plain', `${t}\n\n© Mrs Mina Demmou · ${url}`);
+ e.clipboardData.setData('text/html', `${d.innerHTML}<p>© Mrs Mina Demmou · <a href="${url}">${url}</a></p>`); e.preventDefault();
+});
 // English mode: small Arabic line under every English text
-{ const V = 'v=530849fc', /* written by assets/subs/_src/build.js */ c = document.createElement('link'), j = document.createElement('script');
+{ const V = 'v=270d08fd', /* written by assets/subs/_src/build.js */ c = document.createElement('link'), j = document.createElement('script');
  c.rel = 'stylesheet'; c.href = `${BASE}assets/subs/subs.css?${V}`; j.src = `${BASE}assets/subs/subs.js?${V}`; j.dataset.dict = `${BASE}assets/subs/ar.json?${V}`; document.head.append(c, j); }
 })();
