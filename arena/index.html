@@ -78,6 +78,9 @@ main{max-width:1100px;margin:16px auto 40px;padding:0 16px}
 .a{font-size:clamp(18px,2.6vw,22px);margin:12px 0}
 .a b{color:var(--p)}
 .start{font-weight:700;color:var(--p)}
+/* a) and b) are English labels: left to right on the left side, also in the Arabic interface */
+.tag{direction:ltr;unicode-bidi:isolate}
+.ab{display:block;direction:ltr;text-align:left}label.ab{margin-bottom:8px}
 input[type=text],textarea{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .go{background:var(--pd);color:#fff;border-color:var(--pd)}
@@ -268,8 +271,8 @@ function rw(list,idx,done){
  const it=list[idx],[a,start,ans,tip,ar]=it;
  S.innerHTML=`<div class="head"><h2>${u("m_rw")}</h2><span class="count">${idx+1} / ${list.length}</span></div>
  <div class="bar"><i style="width:${idx/list.length*100}%"></i></div>
- <span class="tag">a)</span><p class="a">${esc(a)}</p>
- <label for="ans"><span class="tag">b)</span> <span class="start">${esc(start)} …</span></label>
+ <div class="ab"><span class="tag">a)</span></div><p class="a">${esc(a)}</p>
+ <label for="ans" class="ab"><span class="tag">b)</span> <span class="start">${esc(start)} …</span></label>
  <input type="text" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${u("ph")}">
  <div class="row"><button class="go" id="chk">${u("check")}</button><button id="show">${u("show")}</button><button id="nx">${u("next")}</button></div>
  <div class="fb" id="fb"></div>`;
