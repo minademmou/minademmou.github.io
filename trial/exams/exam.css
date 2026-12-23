@@ -25,3 +25,14 @@
 .selr .ok select{border-color:var(--ok)}.selr .no select{border-color:var(--no)}
 .exam-text p{max-width:75ch}
 @media print{.ans-b,.share,.qscore,.msb,.tip{display:none!important}.ans[hidden]{display:none!important}.selr select{appearance:none;border:0;border-bottom:1px solid #999;border-radius:0;color:transparent}}
+.exb{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.exb .ub{flex:1 1 140px;justify-content:center;min-height:50px}
+.exb .pri{flex-basis:100%;background:var(--acc);color:var(--onacc,#fff);border-color:var(--acc)}
+.vsb{font-weight:700}
+.mkb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.mkb button{min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.mkb button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--onacc,#fff)}
+.mkw{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.mkw select{min-height:46px;padding:0 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font:inherit;direction:ltr}
+.mks p{margin:0}.mks b{font-size:34px;color:var(--acc)}.mks span{font-weight:700}
+@media print{.exb{display:none!important}}

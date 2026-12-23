@@ -9,8 +9,39 @@ const ICON = {
  list:'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01', exam:'M9 3h6v3H9zM6 5h12v16H6zM9 11h6M9 15h4', shelf:'M4 4h4v16H4zM10 4h4v16h-4zM16.5 5l3.4-.8L23 19l-3.4.8z',
  stamp:'M6 3h9l4 4v14H6zM15 3v4h4M9.5 14l2 2 4-4',
  star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z', cal:'M4 6h16v14H4zM4 10h16M9 3v5M15 3v5', play:'M7 4v16l13-8z', calc:'M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01',
+ note:'M6 3h13v18H6zM3.500 7h4M3.500 12h4M3.500 17h4M11 9l5 5M16 9l-5 5', gauge:'M3 18a9 9 0 0 1 18 0M12 18l4.500-6M12 18h.01', ear:'M4 14v-2a8 8 0 0 1 16 0v2M4 14h4v6H4zM16 14h4v6h-4z',
  bolt:'M13 2L4 14h7l-1 8 9-12h-7z',
  more:'M4 6h7v7H4zM14 6h6v7h-6zM4 16h7v4H4zM14 16h6v4h-6z', family:'M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM2 21v-3a5 5 0 0 1 10 0v3M13 21v-2a4 4 0 0 1 8 0v2', insta:'M4 4h16v16H4zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17 7h.01'
+};
+// Coloured drawings for the main places, the same on the home doors and in the phone bar, so a pupil can find them without reading
+const DRAW = (() => { const D = '#231938', P = '#6d3bd0', L = '#b79bf0', W = '#fbf9ff', G = '#e3ab45', s = `stroke="${D}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"`;
+ const N = {
+ lessons:`<rect x="7" y="5" width="30" height="38" rx="4" fill="${L}" ${s}/><path d="M13 5v38M18 14h13M18 21h13M18 28h8" fill="none" ${s}/><path d="M33 41l2-8 9-12 5 4-9 12z" fill="${G}" ${s}/>`,
+ exams:`<path d="M9 4h22l9 9v31H9z" fill="${W}" ${s}/><path d="M31 4v9h9" fill="${L}" ${s}/><path d="M15 17h12M15 24h9" ${s}/><circle cx="34" cy="34" r="11" fill="${P}" ${s}/><path d="M29 34l4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,
+ daily:`<path d="M28 3L9 28h13l-3 18 20-26H26z" fill="${G}" ${s}/>`,
+ books:`<rect x="5" y="9" width="11" height="34" rx="2" fill="${P}" ${s}/><rect x="16" y="5" width="11" height="38" rx="2" fill="${G}" ${s}/><path d="M29 12l10-3 9 32-10 3z" fill="${L}" ${s}/><path d="M5 17h11M16 13h11M16 35h11" ${s}/>`,
+ hunt:`<circle cx="21" cy="20" r="14" fill="${W}" ${s}/><path d="M31 31l13 12" stroke="${G}" stroke-width="7" stroke-linecap="round"/><path d="M16 15l10 10M26 15L16 25" stroke="${P}" stroke-width="4" stroke-linecap="round"/>`,
+ home:`<path d="M5 24L26 6l21 18" fill="none" stroke="${G}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 23v21h30V23L26 10z" fill="${L}" ${s}/><rect x="21" y="29" width="10" height="15" fill="${W}" ${s}/>`,
+ units:`<path d="M14 22v13c6 5 18 5 24 0V22" fill="${G}" ${s}/><path d="M26 7l23 11-23 11L3 18z" fill="${L}" ${s}/><path d="M45 20v13" stroke="${G}" stroke-width="3" stroke-linecap="round"/>`};
+ return k => `<svg class="draw" viewBox="0 0 52 48" aria-hidden="true">${N[k]}</svg>`; })();
+window.MD_DRAW = DRAW;
+// The phone's own Back button closes what is open (drawer, search, a choice) before it leaves the page
+const LAY = []; window.MD_LAYER = {
+ open(fn){ LAY.push(fn); try { history.pushState({...history.state, lay:LAY.length}, ''); } catch (e) {} },
+ back(){ if (LAY.length) history.back(); },                                   // close the last one, its function runs
+ drop(){ const n = LAY.length; LAY.length = 0; if (n) history.go(-n); }        // the choice was made: forget them quietly
+};
+addEventListener('popstate', e => { const n = (e.state && e.state.lay) || 0; while (LAY.length > n) LAY.pop()(); });
+document.addEventListener('click', e => { const a = LAY.length && e.target.closest('a[href]'); if (!a || a.target || a.hasAttribute('download') || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
+ e.preventDefault(); while (LAY.length) LAY.pop()(); location.replace(a.href); });
+// My mistakes: every wrong answer of an exam, lesson, unit test, dictation or daily challenge. It comes back after 1, 3 and 7 days; three good answers and it is gone.
+const DAY = () => Math.floor((Date.now() + 36e5) / 864e5), STEP = [1, 3, 7];
+window.MD_ERR = {
+ all(){ try { const l = JSON.parse(get('md-errors') || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } },
+ save(l){ try { localStorage.setItem('md-errors', JSON.stringify(l.slice(-150))); } catch (e) {} },
+ add(x){ const l = this.all().filter(y => y.i !== x.i); l.push({...x, s:0, d:DAY() + 1}); this.save(l); },   // {i:id, q:question, a:answer, o:choices?, u:page, n:where from}
+ mark(i, ok){ const l = this.all(), x = l.find(y => y.i === i); if (!x) return; if (!ok) { x.s = 0; x.d = DAY() + 1; } else if (++x.s >= STEP.length) l.splice(l.indexOf(x), 1); else x.d = DAY() + STEP[x.s]; this.save(l); },
+ due(){ const t = DAY(); return this.all().filter(x => x.d <= t); }, day:DAY
 };
 const ITEMS = [
  ['home','home','',['الرئيسية','Accueil','Home']],
@@ -25,6 +56,9 @@ const ITEMS = [
  ['sug','star','suggestions/',['اقتراحات باك 2027','Suggestions Bac 2027','Bac 2027 tips']],
  0,
  ['plan','cal','plan/',['خطة المراجعة','Plan de révision','Revision plan']],
+ ['my','note','my/',['دفتر أخطائي','Mes erreurs','My mistakes']],
+ ['ready','gauge','my/#ready',['هل أنا جاهز؟','Suis-je prêt ?','Am I ready?']],
+ ['listen','ear','listen/',['اسمع واكتب','Écoute et écris','Listen and write']],
  ['daily','bolt','daily/',['تحدّي اليوم','Défi du jour','Daily challenge']],
  ['game','play','arena/',['لعبة الساحة','Jeu de l’arène','Arena game']],
  ['calc','calc','calc/',['احسب معدلك','Calcule ta moyenne','Average calculator']],
@@ -35,7 +69,8 @@ const rel = location.pathname.slice(new URL(BASE).pathname.length);
 const active = () => {
  if (/^units\/bem|^lessons\/bem-|^exams\/bem/.test(rel)) return 'bem';
  if (/^exams\//.test(rel)) return 'exams';
- const m = rel.match(/^(units|lessons|arena|calc|plan|parents|levels|suggestions|official|daily)\//);
+ const m = rel.match(/^(units|lessons|arena|calc|plan|parents|levels|suggestions|official|daily|my|listen)\//);
+ if (m && m[1] === 'my') return location.hash === '#ready' ? 'ready' : 'my';
  if (m) return {units:'bac', lessons:'lessons', arena:'game', levels:'more', suggestions:'sug'}[m[1]] || m[1];
  return {'#exams':'exams', '#books':'books', '#lessons':'lessons'}[location.hash] || 'home';
 };
@@ -52,17 +87,18 @@ function tabs(l, on){
  bar.innerHTML = [['home','home','',['الرئيسية','Accueil','Home']],
   ['units','cap',oth ? 'levels/#' + p : p === 'bem' ? 'units/bem/' : 'units/' + (get('md-stream6') ? '#' + get('md-stream6') : ''),oth ? ['مستواي','Mon niveau','My level'] : ['الوحدات','Unités','Units']],
   ['lessons','list','#lessons',['دروس','Leçons','Lessons']], ['exams','exam','#exams',['اختبارات','Examens','Exams']]]
-  .map(([k,ic,h,t]) => `<a href="${BASE + h}"${k === cur ? ' aria-current="page"' : ''}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[ic]}"/></svg><span>${t[l]}</span></a>`).join('')
+  .map(([k,ic,h,t]) => `<a href="${BASE + h}"${k === cur ? ' aria-current="page"' : ''}>${DRAW(k)}<span>${t[l]}</span></a>`).join('')
   + `<button type="button" aria-expanded="${document.body.classList.contains('msb-open')}" aria-controls="msb"${cur === 'menu' ? ' class="on"' : ''}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>${['القائمة','Menu','Menu'][l]}</span></button>`;
 }
 function drawer(open){ const b = document.body, was = b.classList.contains('msb-open'); if (open === was) return;
  b.classList.toggle('msb-open', open); const btn = bar.querySelector('button'); btn.setAttribute('aria-expanded', open);
  (open ? nav.querySelector('.msb-x') : btn).focus({preventScroll:true}); }
-bar.addEventListener('click', e => { if (e.target.closest('button')) drawer(true); else if (e.target.closest('a[href$="#lessons"],a[href$="#exams"]')) setTimeout(render); });
-shade.addEventListener('click', () => drawer(false));
-nav.addEventListener('click', e => { if (e.target.closest('.msb-x,a')) drawer(false); });
+bar.addEventListener('click', e => { if (e.target.closest('button')) { drawer(true); MD_LAYER.open(() => drawer(false)); } else if (e.target.closest('a[href$="#lessons"],a[href$="#exams"]')) setTimeout(render); });
+const shut = () => LAY.length ? MD_LAYER.back() : drawer(false);
+shade.addEventListener('click', shut);
+nav.addEventListener('click', e => { if (e.target.closest('.msb-x') || (e.target.closest('a[target]') && document.body.classList.contains('msb-open'))) shut(); });
 addEventListener('keydown', e => { if (!document.body.classList.contains('msb-open')) return;
- if (e.key === 'Escape') drawer(false);
+ if (e.key === 'Escape') shut();
  else if (e.key === 'Tab') { const f = [...nav.querySelectorAll('button,a')], i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } } });
 matchMedia('(min-width:761px)').addEventListener('change', e => { if (e.matches) document.body.classList.remove('msb-open'); });
 addEventListener('pageshow', () => document.body.classList.remove('msb-open'));
@@ -95,6 +131,6 @@ if (!/^official\//.test(rel)) document.addEventListener('copy', e => {
  e.clipboardData.setData('text/html', `${d.innerHTML}<p>© Mrs Mina Demmou · <a href="${url}">${url}</a></p>`); e.preventDefault();
 });
 // English mode: small Arabic line under every English text
-{ const V = 'v=97fa4f41', /* written by assets/subs/_src/build.js */ c = document.createElement('link'), j = document.createElement('script');
+{ const V = 'v=8df69257', /* written by assets/subs/_src/build.js */ c = document.createElement('link'), j = document.createElement('script');
  c.rel = 'stylesheet'; c.href = `${BASE}assets/subs/subs.css?${V}`; j.src = `${BASE}assets/subs/subs.js?${V}`; j.dataset.dict = `${BASE}assets/subs/ar.json?${V}`; document.head.append(c, j); }
 })();

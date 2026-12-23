@@ -72,7 +72,8 @@ function ask(q, S){ // S: {v: choice, line: [], step, ok}
  return `<section class="card">${x}</section>`;
 }
 const fresh = () => ({line:[]});
-function settle(ok){ const q = G.list[G.i]; G.S.ok = ok; G.res.push(ok ? 1 : 0); D.bad = D.bad.filter(x => x !== q.id); if (!ok) D.bad.push(q.id);
+const toBook = q => window.MD_ERR && MD_ERR.add({i:'d:' + q.id, u:'daily/', n:U.title, q:q.k === 'c' ? esc(q.s).replace('___','……') : q.k === 'h' ? esc(q.pre + q.bad + q.post) : tokens(q).map(esc).join(' / '), t:q.k, a:q.k === 'c' ? esc(q.a) : q.k === 'h' ? esc(q.pre + q.good + q.post) : esc(q.ok[0]), ...(q.k === 'c' ? {o:q.opts.map(esc)} : {})});
+function settle(ok){ const q = G.list[G.i]; G.S.ok = ok; G.res.push(ok ? 1 : 0); D.bad = D.bad.filter(x => x !== q.id); if (!ok) { D.bad.push(q.id); toBook(q); }
  if (G.daily) { D.done[key()] = G.res.join(''); if (G.res.length === 5 && day === today() && D.last !== day) { D.streak = D.last === day - 1 ? (D.streak || 0) + 1 : 1; D.last = day; } }
  save(); draw(); const n = document.getElementById('nx'); n && n.focus({preventScroll:true}); n && n.scrollIntoView({block:'nearest'}); }
 
@@ -111,7 +112,7 @@ function huntView(){
  return head + `<section class="card"><div class="row"><h2 data-nosub><bdi class="en">${esc(p.t)}</bdi></h2>${H.over || H.free ? '' : `<span class="clock" id="clk" role="timer">${clock()}</span>`}</div><p class="ws" data-nosub>${txt}</p>
  ${H.over ? `<p class="big" role="status">${t('corr', {n:right})}</p><button class="big1" data-hs>${t('wa')}</button><div class="share"><button class="ub" data-ho>${t('other')}</button></div>` : `${H.fix !== null ? `<p class="task">${t('fix')}</p><div class="dopts two" data-nosub>${shuf([p.q[H.fix].good, p.q[H.fix].alt], rng(p.q[H.fix].id)).map(o => `<button data-hf="${esc(o)}">${esc(o)}</button>`).join('')}</div>` : ''}<p class="mute" role="status">${t('found', {n})}</p><button class="ub" data-hx>${t('stop')}</button>`}</section>` + (H.over ? wrongs(p.q, 'all5') : '');
 }
-const endHunt = () => { clearInterval(tick); H.over = 1; H.fix = null; bank(lv).p[H.i].q.forEach((q, k) => { D.bad = D.bad.filter(x => x !== q.id); if (!H.got[k]) D.bad.push(q.id); }); save(); draw(); };
+const endHunt = () => { clearInterval(tick); H.over = 1; H.fix = null; bank(lv).p[H.i].q.forEach((q, k) => { D.bad = D.bad.filter(x => x !== q.id); if (!H.got[k]) { D.bad.push(q.id); toBook(q); } }); save(); draw(); };
 
 readHash();
 const S0 = MD_SHELL(U.title, tt => { T = tt; return `<div class="tabs" role="tablist">${[['day','title',ch ? location.hash : '#'],['hunt','tHunt','#hunt'],['free','tFree','#free']].map(([k, n, h]) => `<button role="tab" aria-selected="${k === tab}" data-tab="${h}">${t(n)}</button>`).join('')}</div><div id="dq">${view()}</div>`; });
@@ -161,7 +162,7 @@ async function story(){
  [...b].forEach((v, i) => { const px = 540 - 470 + i * 192; x.fillStyle = v === '1' ? '#8f5cf0' : '#f3eefc'; x.beginPath(); x.roundRect(px, 830, 172, 172, 34); x.fill(); });
  x.direction = 'ltr'; w(`${n}/5`, 1290, '700 230px Fredoka', '#fff'); x.direction = document.documentElement.dir;
  if (streak() > 1) w(t('streak', {n:streak()}), 1410, `700 56px ${F}, Cairo`, '#b4aacb');
- w(t('msg', {n}), 1640, `700 54px ${F}, Cairo`, '#fff'); x.direction = 'ltr'; w('mrs-mina-english.pages.dev/daily', 1770, '600 50px Fredoka', '#f3eefc');
+ w(t('msg', {n}), 1640, `700 54px ${F}, Cairo`, '#fff'); x.direction = 'ltr'; w('minademmou.github.io/daily', 1770, '600 50px Fredoka', '#f3eefc');
  const blob = await new Promise(r => c.toBlob(r, 'image/png')), file = new File([blob], 'daily-challenge.png', {type:'image/png'});
  if (navigator.canShare && navigator.canShare({files:[file]})) { try { await navigator.share({files:[file]}); return; } catch (e) { if (e.name === 'AbortError') return; } }
  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);

@@ -38,8 +38,8 @@ window.EXAM = {
     q:'1. a) Governments adopt strict laws, so corruption decreases. b) If …<br>2. a) Citizens refuse to pay bribes. Otherwise, corruption will keep spreading. b) Unless …<br>3. a) Public institutions are transparent. The economy will grow stronger. b) Provided that …',
     a:'1. If governments adopt strict laws, corruption will decrease (decreases).<br>2. Unless citizens refuse to pay bribes, corruption will keep spreading.<br>3. Provided that public institutions are transparent, the economy will grow stronger.'},
    {k:'open', t:'5) Classify the following words according to the pronunciation of their final "-ed".', pts:'01 pt',
-    q:'invested · described · weakened · reported · stolen · adopted',
-    a:'/t/: — · /d/: described, weakened · /ɪd/: invested, reported, adopted<br>"stolen" does not end in "-ed", so it does not go in the chart.'},
+    q:'invested · described · weakened · reported · asked · adopted',
+    a:'/t/: asked · /d/: described, weakened · /ɪd/: invested, reported, adopted'},
    {k:'open', t:'6) Fill in the gaps with words from the list: bribes · transparency · economy · scandals · trust · citizens', pts:'1.5 pts',
     q:'Corruption is a serious threat to the …(1) of any country. When officials accept …(2), …(3) lose …(4) in their institutions. The best way to stop this phenomenon is to promote …(5) in public affairs and to allow the media to reveal …(6) without fear.',
     a:'(1) economy · (2) bribes · (3) citizens · (4) trust · (5) transparency · (6) scandals'}
@@ -49,6 +49,5 @@ window.EXAM = {
   topics:['<b>Topic One:</b> Your school magazine is dedicating a special issue to the fight against corruption. Write an article of about 120 to 150 words in which you explain the consequences of corruption and suggest some solutions.',
           '<b>Topic Two:</b> "An honest citizen is more valuable than all the gold of a corrupt official." Discuss this statement in a composition of about 120 to 150 words and give your personal opinion.'],
   model:'<p><b>Corruption: Let\'s Fight It Together</b></p><p>Corruption is one of the most dangerous problems a country can face. When officials accept bribes or steal public money, the consequences are terrible. First, poverty increases because the money that should build schools and hospitals disappears. Second, public services become bad, and citizens lose trust in their institutions. Moreover, foreign investors run away, so young people cannot find jobs and some of them leave the country.</p><p>However, corruption can be defeated provided that everyone plays their part. The government must pass strict laws and guarantee an independent justice. Institutions should be transparent, and the media must be free to reveal scandals. Finally, honesty has to be taught at school and in the family.</p><p>In my opinion, unless each citizen refuses to pay bribes, no law will succeed. It\'s high time we said no to corruption!</p><p><i>(about 145 words)</i></p>'
- },
- note:'في سؤال تصنيف ‎-ed (B5)، كلمة "stolen" لا تنتهي بـ ‎-ed، ولا توجد كلمة تُنطق /t/. اقتراح: ضعي "asked" مكان "stolen".'
+ }
 };

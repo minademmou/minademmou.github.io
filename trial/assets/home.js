@@ -11,7 +11,7 @@ const UI = {
  
  find:['ابحث عن درس أو تمرين أو اختبار','Cherche une leçon, un exercice, un examen','Search a lesson, an exercise or an exam'],
  cont:['أكمل من حيث توقفت: {u}','Reprendre : {u}','Carry on: {u}'],
- who:['اختر سنتك لتبدأ','Choisis ton année','Choose your year'], whoP:['دروس واختبارات إنجليزية مع الحل، مجانًا.','Leçons et examens d’anglais corrigés, gratuits.','English lessons and exams with keys, free.'], noB:['لا توجد ملفات لهذه السنة بعد. الدروس والاختبارات جاهزة على الموقع.','Pas encore de fichiers pour cette année. Les leçons et les examens sont prêts sur le site.','No files for this year yet. The lessons and exams are ready on the site.'], whoS:['اختر شعبتك','Choisis ta filière','Choose your stream'], y3:['السنة الثالثة ثانوي · البكالوريا','3e année secondaire · Bac','Year 3 secondary · Bac'], years:['كل السنوات','Toutes les années','All years'], midG:['المتوسط','Moyen','Middle school'], secG:['الثانوي','Secondaire','Secondary school'],
+ who:['اختر سنتك لتبدأ','Choisis ton année','Choose your year'], whoP:['دروس واختبارات إنجليزية مع الحل، مجانًا.','Leçons et examens d’anglais corrigés, gratuits.','English lessons and exams with keys, free.'], errs:['دفتر أخطائي','Mes erreurs','My mistakes'], rdy:['هل أنا جاهز؟','Suis-je prêt ?','Am I ready?'], lis:['اسمع واكتب','Écoute et écris','Listen and write'], due:['دفتر أخطائي: {n} للمراجعة اليوم','Mes erreurs : {n} à revoir aujourd’hui','My mistakes: {n} to review today'], noB:['لا توجد ملفات لهذه السنة بعد. الدروس والاختبارات جاهزة على الموقع.','Pas encore de fichiers pour cette année. Les leçons et les examens sont prêts sur le site.','No files for this year yet. The lessons and exams are ready on the site.'], whoS:['اختر شعبتك','Choisis ta filière','Choose your stream'], y3:['السنة الثالثة ثانوي · البكالوريا','3e année secondaire · Bac','Year 3 secondary · Bac'], years:['كل السنوات','Toutes les années','All years'], midG:['المتوسط','Moyen','Middle school'], secG:['الثانوي','Secondaire','Secondary school'],
  units:['وحداتك','Tes unités','Your units'], seqs:['مقاطعك','Tes séquences','Your sequences'], unit:['الوحدة {n}','Unité {n}','Unit {n}'], seq:['المقطع {n}','Séquence {n}','Sequence {n}'],
  mark:['أفضل علامة لك: {n}/20','Ta meilleure note : {n}/20','Your best mark: {n}/20'], nomark:['لم تختبر نفسك بعد','Pas encore de note','Not tested yet'],
  sug:['اقتراحات بكالوريا 2027','Suggestions Bac 2027','Bac 2027 suggestions'], 
@@ -42,6 +42,7 @@ const UN = {
 };
 // ---- the one choice ----
 let choosing = false, streams = false, pick = get('md-pick'); if (!pick) pick = get('md-level') === 'bem' ? 'bem' : get('md-stream6');
+if (pick && ![...BAC, ...MID, ...SEC].some(x => x[0] === pick) || pick === '3as') pick = '';
 const isBac = () => BAC.some(b => b[0] === pick);
 const grp = () => isBac() ? BAC.find(b => b[0] === pick)[1] : pick === 'bem' ? 'bem' : '';
 const lvl = () => !pick || isBac() ? 'bac' : pick;
@@ -64,8 +65,8 @@ const chooser = tag => pick && !choosing ? mine(tag) : streams
  : `<${tag} class="hh">${T(UI.who)}</${tag}><p class="hp">${T(UI.whoP)}</p><div class="ys">${[[UI.midG, ART.mid, MID],[UI.secG, ART.sec, SEC]].map(([h,a,l]) => card(h, a, l.map(([k,c],i) => row(k, T(YR[i]), c, k === pick || (k === '3as' && isBac()))).join(''))).join('')}</div>`;
 const unitsSec = () => { const l = myUnits(); if (!l.length) return pick ? '' : `<p class="mute" style="margin:0 0 32px">${T(UI.pickF)}</p>`; const b = pick === 'bem';
  return `<section class="sec"><h2>${T(b ? UI.seqs : UI.units)}</h2><div class="un${b ? ' three' : ''}">${l.map((u,i) => { const m = +get('md-quiz-' + u[0]) || 0; return `<a href="units/${u[0]}/"><img src="assets/units/${u[3]}" width="640" height="400" alt="" ${i > 1 ? 'loading="lazy"' : ''}><div><small>${T(b ? UI.seq : UI.unit).replace('{n}', i+1)}</small><b dir="ltr">${u[1]}</b>${u[1] === T(u[2]) ? '' : `<span>${T(u[2])}</span>`}<em class="${m >= 10 ? 'ok' : ''}">${m ? T(UI.mark).replace('{n}', m) : T(UI.nomark)}</em></div></a>`; }).join('')}</div></section>`; };
-const door = (h, p, a, b, hot) => `<a href="${h}"${hot ? ' class="hot"' : ''}>${svg(p)}<b>${T(a)}</b><span>${T(b)}</span></a>`;
-const big = () => `<div class="big">${door('#lessons','M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',UI.lessons,UI.bigL)}${door('#exams','M9 3h6v3H9zM6 5h12v16H6zM9 11h6M9 15h4',UI.exams,UI.bigE)}${door('daily/','M13 2L4 14h7l-1 8 9-12h-7z',UI.day,UI.bigD,true)}${myBooks().length ? door('#books','M4 4h4v16H4zM10 4h4v16h-4zM16.5 5l3.4-.8L23 19l-3.4.8z',UI.tBooks,UI.bigB) : door('daily/#hunt',SR,UI.hunt,UI.bigH)}</div>`;
+const door = (h, p, a, b, hot) => `<a href="${h}"${hot ? ' class="hot"' : ''}>${MD_DRAW(p)}<b>${T(a)}</b><span>${T(b)}</span></a>`;
+const big = () => `<div class="big">${door('#lessons','lessons',UI.lessons,UI.bigL)}${door('#exams','exams',UI.exams,UI.bigE)}${door('daily/','daily',UI.day,UI.bigD,true)}${myBooks().length ? door('#books','books',UI.tBooks,UI.bigB) : door('daily/#hunt','hunt',UI.hunt,UI.bigH)}</div>`;
 const tag = t => ` <span class="lvt">${t || MD_BOOKS.level(lvl(), lang)}</span>`; // every list says whose it is
 const examRow = e => { const m = examMark(e.id); return `<li><a href="exams/${e.id}/"><b>${T(e.name)}</b><span class="meta"><span class="lvt">${MD_BOOKS.who(e, lang)}</span>${m ? `<span class="ok">${T(UI.got).replace('{n}', m + (e.max ? '/' + e.max : ''))}</span>` : ''}</span><span class="go">${T(UI.online)}</span></a></li>`; };
 const examsSec = () => { const l = myExams(), b = myBooks().filter(x => x.k === 'exam' || x.k === 'key'); if (!l.length && !b.length) return '';
@@ -96,11 +97,11 @@ const V = {
  home(){ if (!pick || choosing) return chooser('h1') + teacher();
   const last = [...UN.sci, ...UN.lit, ...UN.bem].find(u => u[0] === get('md-last')), mineU = last && myUnits().some(u => u[0] === last[0]);
   return chooser('h1') + big() + (other() ? '' : '<p class="cds" id="cd"></p>') + (mineU ? `<a class="cont" href="units/${last[0]}/">${T(UI.cont).replace('{u}', `<bdi>&nbsp;${last[1]}</bdi>`)}</a>` : '')
-   + (other() ? lessonsSec() : unitsSec()) + teacher(); },
+   + (MD_ERR.due().length ? `<a class="cont" href="my/">${T(UI.due).replace('{n}', MD_ERR.due().length)}</a>` : '') + (other() ? lessonsSec() : unitsSec()) + teacher(); },
  // without a year nothing is listed: the pupil never sees another level's papers
- lessons(){ return page(UI.lessons) + chooser('h2') + (pick ? `<section class="sec">${lessonList()}</section>` : ''); },
- exams(){ return page(UI.exams) + chooser('h2') + (pick ? examsSec() + officialSec() : ''); },
- books(){ if (!pick) return page(UI.books, UI.booksP) + chooser('h2'); const all = myBooks();
+ lessons(){ return page(UI.lessons) + chooser('h2') + (pick && !choosing ? `<section class="sec">${lessonList()}</section>` : ''); },
+ exams(){ return page(UI.exams) + chooser('h2') + (pick && !choosing ? examsSec() + officialSec() : ''); },
+ books(){ if (!pick || choosing) return page(UI.books, UI.booksP) + chooser('h2'); const all = myBooks();
   return page(UI.books, UI.booksP) + chooser('h2') + ['key','exam','ex','write','lesson'].map(k => [k, all.filter(b => b.k === k)]).filter(x => x[1].length).map(([k,l]) => `<section class="sec"><h2>${MD_BOOKS.KINDS[k][I[lang]]}</h2>${MD_BOOKS.shelf(l, lang, '', true)}</section>`).join('') + (all.length ? '' : `<p class="hp">${T(UI.noB)}</p>`); }
 };
 const page = (h, p) => `<section class="uhead"><h1>${T(h)}</h1>${p ? `<p class="mute">${T(p)}</p>` : ''}</section>`;
@@ -119,32 +120,31 @@ function index(){ const lv = {bac:'Bac', bem:'BEM', '1as':'1AS', '2as':'2AS', '3
   ...MD_EXAMS.map(e => [T(e.name), 'exams/' + e.id + '/', `${lv[e.lv]} · ${T(UI.tEx)}`, all(e.name) + ' exam examen اختبار موضوع تصحيح حل']),
   ...MD_LIBRARY.map(b => [T(b.t), 'files/' + b.f + '.pdf', `${lv[b.lv]} · ${MD_BOOKS.KIND[b.k][I[lang]]}`, all(b.t) + ' ' + all(MD_BOOKS.KIND[b.k]) + ' ' + b.f.replace(/_/g,' ') + ' pdf كتاب تمارين']),
   ...['sci','lph','fl','bem'].flatMap(g => MD_OFFICIAL.list(g).map(p => [`${g === 'bem' ? 'BEM' : 'Bac'} ${p.y}`, `files/official/${g}-${p.y}.pdf`, T(MD_OFFICIAL.NAME[g]), p.t.map(t => t[0]).join(' ') + ' ' + all(MD_OFFICIAL.NAME[g]) + ' bac بكالوريا باك bem موضوع رسمي sujet official paper'])),
-  ...[[UI.off,'official/'],[UI.sug,'suggestions/'],[UI.plan,'plan/'],[UI.day,'daily/'],[UI.hunt,'daily/#hunt'],[UI.game,'arena/'],[UI.calc,'calc/'],[UI.par,'parents/']].map(([n,h]) => [T(n), h, '', all(n)])]; }
+  ...[[UI.off,'official/'],[UI.sug,'suggestions/'],[UI.plan,'plan/'],[UI.day,'daily/'],[UI.hunt,'daily/#hunt'],[UI.game,'arena/'],[UI.calc,'calc/'],[UI.par,'parents/'],[UI.errs,'my/'],[UI.rdy,'my/#ready'],[UI.lis,'listen/']].map(([n,h]) => [T(n), h, '', all(n)])]; }
 const nrm = s => s.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/[ًٌٍَُِّْ]/g,'');
 function search(){ IDX = IDX || index(); const w = nrm($('q').value).split(/\s+/).filter(Boolean); const hit = w.length ? IDX.filter(x => { const h = nrm(x[0] + ' ' + x[2] + ' ' + x[3]); return w.every(y => h.includes(y)); }) : IDX.slice(-6);
  $('res').innerHTML = hit.slice(0,12).map(x => `<li><a href="${x[1]}"><span><bdi>${x[0]}</bdi></span><small>${x[2]}</small></a></li>`).join('') || `<li class="mute" style="padding:12px">${T(UI.none)}</li>`; }
-const openS = q => { opener = document.activeElement; IDX = null; $('ov').classList.add('open'); $('q').value = q || ''; search(); $('q').focus(); };
-const closeS = () => { $('ov').classList.remove('open'); opener && opener.focus && opener.focus(); };
+const openS = q => { opener = document.activeElement; IDX = null; $('ov').classList.add('open'); MD_LAYER.open(shutS); $('q').value = q || ''; search(); $('q').focus(); };
+const shutS = () => { $('ov').classList.remove('open'); opener && opener.focus && opener.focus(); }, closeS = () => MD_LAYER.back();
 
 document.addEventListener('click', e => { const on = s => e.target.closest(s); let b;
- if (b = on('[data-pick]')) { const k = b.dataset.pick; if (k === '3as') { streams = true; paint(); } else choose(k); scrollTo(0, 0); (document.querySelector('.ys button') || document.querySelector('[data-choose]')).focus({preventScroll:true}); return; }
- if (on('[data-choose]') || on('[data-years]')) { choosing = !!pick; streams = false; paint(); scrollTo(0, 0); (document.querySelector('.ys [aria-pressed=true]') || document.querySelector('.ys button')).focus({preventScroll:true}); return; }
+ if (b = on('[data-pick]')) { const k = b.dataset.pick; if (k === '3as') { streams = true; paint(); MD_LAYER.open(() => { streams = false; paint(); }); } else { MD_LAYER.drop(); choose(k); } scrollTo(0, 0); (document.querySelector('.ys button') || document.querySelector('[data-choose]')).focus({preventScroll:true}); return; }
+ if (on('[data-years]')) { MD_LAYER.back(); return; }
+ if (on('[data-choose]')) { choosing = true; streams = false; paint(); MD_LAYER.open(() => { choosing = false; paint(); }); scrollTo(0, 0); (document.querySelector('.ys [aria-pressed=true]') || document.querySelector('.ys button')).focus({preventScroll:true}); return; }
  if (b = on('[data-l]')) { lang = b.dataset.l; set('md-lang', lang); paint(); return; }
  if (on('#theme')) { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; set('md-theme', r.dataset.theme); return; }
  if (on('[data-find]')) { openS(); return; }
  if (e.target === $('ov')) closeS();
- if (on('#res a') && on('#res a').getAttribute('href').startsWith('#')) closeS();
 });
 $('q').addEventListener('input', search);
 document.addEventListener('keydown', e => { const op = $('ov').classList.contains('open');
  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); op ? closeS() : openS(); }
  else if (op && e.key === 'Escape') closeS();
- else if (op && e.key === 'Enter' && e.target.id === 'q') { const a = document.querySelector('#res a'); if (a && $('q').value.trim()) location.href = a.href; }
+ else if (op && e.key === 'Enter' && e.target.id === 'q') { const a = document.querySelector('#res a'); if (a && $('q').value.trim()) a.click(); }
  else if (op && e.key === 'Tab') { const f = [$('q'), ...document.querySelectorAll('#res a')], i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } }
 });
 addEventListener('hashchange', () => { choosing = streams = false; paint(); scrollTo(0, 0); });
 const th = get('md-theme'); document.documentElement.dataset.theme = th || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 paint();
 const q0 = new URLSearchParams(location.search).get('q'); if (q0) openS(q0);
-
 })();

@@ -55,3 +55,7 @@ html[lang=fr] .bar .back:has(.flip)::before{content:'Retour'}html[lang=en] .bar 
 .bar .back .flip{order:-1;flex:none;width:20px;height:20px}
 .bar .back:has(.flip):hover{background:#fff}
 @media (max-width:560px){.bar .back:has(.flip) img{display:none}.bar .back:has(.flip){padding-inline:12px 14px}}
+/* drawings in the phone bar */
+.mtb .draw{width:32px;height:30px;flex:none}
+.mtb a,.mtb button{gap:1px!important}
+.mtb button .ic{width:28px;height:28px;stroke-width:2.6}

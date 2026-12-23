@@ -12,7 +12,7 @@ window.MD_SHELL = (title, render, after) => {
   after && after(T, lang);
  };
  document.addEventListener('click', e => {
-  const l = e.target.closest('[data-l]'); if (l && !l.closest('.msb')) { lang = l.dataset.l; set('md-lang', lang); paint(); return; }
+  const l = e.target.closest('[data-l]'); if (l && !l.closest('.msb')) { lang = l.dataset.l; set('md-lang', lang); const op = [...document.querySelectorAll('.ans')].filter(a => !a.hidden).map(a => a.id); paint(); op.forEach(i => { const a = document.getElementById(i), b = document.querySelector(`[aria-controls="${i}"]`); if (a && b) { a.hidden = false; b.setAttribute('aria-expanded', true); } }); return; }
   if (e.target.closest('#theme')) { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; set('md-theme', r.dataset.theme); return; }
   const b = e.target.closest('.ans-b'); if (b) { const a = document.getElementById(b.getAttribute('aria-controls')), o = a.hidden; a.hidden = !o; b.setAttribute('aria-expanded', o); }
  });
