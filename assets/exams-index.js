@@ -202,6 +202,66 @@ window.MD_EXAMS = [
   "max": 6
  },
  {
+  "id": "1am-school",
+  "lv": "1am",
+  "st": "all",
+  "units": [],
+  "name": [
+   "مدرستنا الجديدة",
+   "Notre nouveau collège",
+   "Our new school"
+  ],
+  "max": 6
+ },
+ {
+  "id": "1am-week",
+  "lv": "1am",
+  "st": "all",
+  "units": [],
+  "name": [
+   "أسبوع إلياس في المدرسة",
+   "La semaine d'Ilyes au collège",
+   "Ilyes's week at school"
+  ],
+  "max": 6
+ },
+ {
+  "id": "1am-weekend",
+  "lv": "1am",
+  "st": "all",
+  "units": [],
+  "name": [
+   "عطلة الأسبوع في المزرعة",
+   "Un week-end à la ferme",
+   "A weekend on the farm"
+  ],
+  "max": 6
+ },
+ {
+  "id": "1am-algeria",
+  "lv": "1am",
+  "st": "all",
+  "units": [],
+  "name": [
+   "مرحبًا بكم في الجزائر",
+   "Bienvenue en Algérie",
+   "Welcome to Algeria"
+  ],
+  "max": 5.5
+ },
+ {
+  "id": "1am-japan",
+  "lv": "1am",
+  "st": "all",
+  "units": [],
+  "name": [
+   "يوكي من اليابان",
+   "Yuki du Japon",
+   "Yuki from Japan"
+  ],
+  "max": 6
+ },
+ {
   "id": "2am-market",
   "lv": "2am",
   "st": "all",

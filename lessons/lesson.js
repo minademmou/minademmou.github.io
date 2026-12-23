@@ -6,7 +6,7 @@ const D = window.LESSON, LIST = window.LESSONS || [];
 const UI = {
  s1:['القاعدة','La règle','The rule'], s2:['أمثلة','Exemples','Examples'], s3:['أخطاء شائعة','Erreurs fréquentes','Common mistakes'], s4:['على نمط البكالوريا','Style Bac','Bac style'], s5:['تدرّب الآن','Entraîne-toi','Practise now'],
  thP:['الأداة','Outil','Pattern'], thR:['القاعدة','Règle','Rule'],
- min:['⏱ {n} دقائق','⏱ {n} minutes','⏱ {n} minutes'],
+ no:['الدرس {n}','Leçon {n}','Lesson {n}'], min:['⏱ {n} دقائق','⏱ {n} minutes','⏱ {n} minutes'],
  all:['🎓 كل الشعب','🎓 Toutes les filières','🎓 All streams'], lit:['🎓 آداب ولغات','🎓 Lettres et langues','🎓 Letters & languages'], sci:['🎓 الشعب العلمية','🎓 Filières scientifiques','🎓 Scientific streams'],
  gt:['التصريف','Conjugaison','Tenses & verb forms'], gc:['أدوات الربط','Connecteurs','Connectors'],
  qI:['أجب ثم اضغط "تحقّق". التصحيح يظهر فورًا.','Réponds puis appuie sur « Vérifier ». La correction s’affiche tout de suite.','Answer, then press "Check". The correction shows at once.'],
@@ -49,6 +49,8 @@ function formula(f){
   : p[0] === '*' ? `<span class="k u">${p.slice(1)}</span>` : `<span class="k">${p}</span>`).join('')}</div>`;
 }
 
+// the number this lesson has in the pupil's own list (same order as the home page)
+const NO = (() => { const st = stream(); return LIST.filter(x => lvOf(x) === LV && (LV !== 'bac' || st === 'all' || x.st === 'all' || x.st === st)).sort((a, b) => (a.g === 'c') - (b.g === 'c')).findIndex(x => x.id === ID) + 1; })();
 const VS = (() => { const m = location.hash.match(/^#vs=(\d{1,2})$/), n = (D.write || []).length + (D.choose || []).length; return m && +m[1] <= n ? `${+m[1]}/${n}` : ''; })();
 function page(){
  const nx = nextLesson();
@@ -60,7 +62,7 @@ function page(){
  <button class="rnd" id="theme" aria-label="Light / dark"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></button></div>
 </header>
 <div class="top">
- <div class="crumb">${U(me.g==='c'?'gc':'gt')} · ${L(D.crumb)}</div>
+ <div class="crumb">${NO ? `<b class="lno">${U('no', NO)}</b> ` : ''}${U(me.g==='c'?'gc':'gt')} · ${L(D.crumb)}</div>
  <h1 class="en${longT}">${D.title}</h1>
  <p>${L(D.lead)}</p>
  <div class="meta"><span class="chip">${U('min', D.time || 10)}</span><span class="chip st">${U(LV === 'bac' ? me.st : LV)}</span></div>
