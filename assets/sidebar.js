@@ -1,4 +1,4 @@
-// Side menu: one simple state, icon + title for everything. Hidden on phones by CSS (bottom tab bar there).
+// Side menu: icon + title for everything. Tablet and computer: always visible. Phone: a bottom bar on every page, its last button opens this menu as a drawer.
 (() => {
 if (window.__msb) return; window.__msb = 1;
 const BASE = new URL('../', document.currentScript.src).href;
@@ -16,7 +16,7 @@ const ITEMS = [
  ['home','home','',['الرئيسية','Accueil','Home']],
  ['bac','cap','units/',['البكالوريا','Bac','Bac']],
  ['bem','book','units/bem/',['BEM رابعة متوسط','BEM 4AM','BEM 4AM']],
- ['more','more','levels/',['مستويات أخرى','Autres niveaux','Other levels']],
+ ['more','more','levels/',['كل المستويات','Tous les niveaux','All levels']],
  0,
  ['lessons','list','#lessons',['دروس القواعد','Grammaire','Grammar lessons']],
  ['exams','exam','#exams',['اختبارات وحلول','Examens corrigés','Exams with keys']],
@@ -43,15 +43,39 @@ const nav = document.createElement('div'); // not <nav>: the Arena styles every 
 nav.className = 'msb'; nav.id = 'msb'; nav.setAttribute('role', 'navigation');
 const cpr = document.createElement('p'); cpr.className = 'cpr'; document.body.append(cpr); // one line at the bottom of every page
 document.body.appendChild(nav); document.body.classList.add('msb-on');
+const bar = document.createElement('div'), shade = document.createElement('div'); // phone only (CSS)
+bar.className = 'mtb'; bar.setAttribute('role', 'navigation'); shade.className = 'msb-shade'; document.body.append(shade, bar);
+const TAB = {home:'home', bac:'units', bem:'units', more:'units', lessons:'lessons', exams:'exams'};
+function tabs(l, on){
+ const p = get('md-pick') || (get('md-level') === 'bem' ? 'bem' : get('md-stream6')), oth = /^\d/.test(p), cur = TAB[on] || 'menu';
+ bar.setAttribute('aria-label', ['الشريط السفلي','Barre du bas','Bottom bar'][l]);
+ bar.innerHTML = [['home','home','',['الرئيسية','Accueil','Home']],
+  ['units','cap',oth ? 'levels/#' + p : p === 'bem' ? 'units/bem/' : 'units/' + (get('md-stream6') ? '#' + get('md-stream6') : ''),oth ? ['مستواي','Mon niveau','My level'] : ['الوحدات','Unités','Units']],
+  ['lessons','list','#lessons',['دروس','Leçons','Lessons']], ['exams','exam','#exams',['اختبارات','Examens','Exams']]]
+  .map(([k,ic,h,t]) => `<a href="${BASE + h}"${k === cur ? ' aria-current="page"' : ''}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[ic]}"/></svg><span>${t[l]}</span></a>`).join('')
+  + `<button type="button" aria-expanded="${document.body.classList.contains('msb-open')}" aria-controls="msb"${cur === 'menu' ? ' class="on"' : ''}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>${['القائمة','Menu','Menu'][l]}</span></button>`;
+}
+function drawer(open){ const b = document.body, was = b.classList.contains('msb-open'); if (open === was) return;
+ b.classList.toggle('msb-open', open); const btn = bar.querySelector('button'); btn.setAttribute('aria-expanded', open);
+ (open ? nav.querySelector('.msb-x') : btn).focus({preventScroll:true}); }
+bar.addEventListener('click', e => { if (e.target.closest('button')) drawer(true); else if (e.target.closest('a[href$="#lessons"],a[href$="#exams"]')) setTimeout(render); });
+shade.addEventListener('click', () => drawer(false));
+nav.addEventListener('click', e => { if (e.target.closest('.msb-x,a')) drawer(false); });
+addEventListener('keydown', e => { if (!document.body.classList.contains('msb-open')) return;
+ if (e.key === 'Escape') drawer(false);
+ else if (e.key === 'Tab') { const f = [...nav.querySelectorAll('button,a')], i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } } });
+matchMedia('(min-width:761px)').addEventListener('change', e => { if (e.matches) document.body.classList.remove('msb-open'); });
+addEventListener('pageshow', () => document.body.classList.remove('msb-open'));
 function render(){
  const l = I[document.documentElement.lang] ?? I[get('md-lang')] ?? 0, on = active(), s6 = get('md-stream6');
  cpr.innerHTML = `<span dir="ltr">© 2026 Mrs Mina Demmou</span> <a href="${BASE}rights/">${['حقوق الاستعمال','Droits d’utilisation','Rights of use'][l]}</a>`;
  nav.setAttribute('aria-label', ['القائمة','Menu','Menu'][l]);
- nav.innerHTML = `<a class="msb-logo" href="${BASE}"><img src="${BASE}assets/badge.png" width="68" height="68" alt=""><b>Mrs Mina</b></a><ul class="msb-menu">` + ITEMS.map(x => { if (!x) return '<li class="sep" role="presentation"></li>';
+ tabs(l, on);
+ nav.innerHTML = `<button type="button" class="msb-x" aria-label="${['إغلاق القائمة','Fermer le menu','Close the menu'][l]}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><a class="msb-logo" href="${BASE}"><img src="${BASE}assets/badge.png" width="68" height="68" alt=""><b>Mrs Mina</b></a><ul class="msb-menu">` + ITEMS.map(x => { if (!x) return '<li class="sep" role="presentation"></li>';
   const [k, ic, h, t] = x, ext = /^http/.test(h), href = ext ? h : BASE + h + (k === 'bac' && s6 ? '#' + s6 : '');
   return `<li><a href="${href}"${k === on ? ' class="on" aria-current="page"' : ''}${ext ? ' target="_blank" rel="noopener"' : ''}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[ic]}"/></svg><span>${t[l]}</span></a></li>`; }).join('') + '</ul>';
 }
-addEventListener('hashchange', render);
+addEventListener('hashchange', render); addEventListener('md-pick', render); // the home tells us when the level changes
 new MutationObserver(render).observe(document.documentElement, {attributes:true, attributeFilter:['lang']}); // follows the page's language buttons
 render();
 // Long copies carry the source (not on the official papers, they are not hers; short copies stay clean for dictionaries)
@@ -63,6 +87,6 @@ if (!/^official\//.test(rel)) document.addEventListener('copy', e => {
  e.clipboardData.setData('text/html', `${d.innerHTML}<p>© Mrs Mina Demmou · <a href="${url}">${url}</a></p>`); e.preventDefault();
 });
 // English mode: small Arabic line under every English text
-{ const V = 'v=d8931757', /* written by assets/subs/_src/build.js */ c = document.createElement('link'), j = document.createElement('script');
+{ const V = 'v=511a78b3', /* written by assets/subs/_src/build.js */ c = document.createElement('link'), j = document.createElement('script');
  c.rel = 'stylesheet'; c.href = `${BASE}assets/subs/subs.css?${V}`; j.src = `${BASE}assets/subs/subs.js?${V}`; j.dataset.dict = `${BASE}assets/subs/ar.json?${V}`; document.head.append(c, j); }
 })();

@@ -53,3 +53,5 @@
 .wrongs a,.fbk a{color:var(--acc);font-weight:700}
 .big1{padding:8px 16px}
 .card .row{margin-bottom:12px}
+.lvr{flex:1 1 100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.lvr b{grid-column:1/-1}.lvr button{padding:0 4px}
+.lvr small{display:block;margin-top:-4px;font-size:12px;opacity:.8}

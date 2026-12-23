@@ -55,7 +55,7 @@ h1,h2,h3{text-wrap:balance}
 .go{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:0;border-radius:14px;background:var(--acc);color:var(--onacc,#fff);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
 .go:hover{background:var(--acc2)}
 /* quick exercises */
-.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 0 14px;padding:0;list-style:none}
+.quick{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin:0 0 14px;padding:0;list-style:none}
 .quick li{display:flex;flex-direction:column;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
 .quick p{margin:0 0 8px}.quick .q{font-size:18px}.quick .task{font-size:14px;color:var(--mute);font-weight:600}
 .quick .ub{align-self:flex-start;margin-top:auto}
@@ -74,11 +74,11 @@ h1,h2,h3{text-wrap:balance}
 .less a:hover{color:var(--acc)}
 .less i{font-style:normal;color:var(--ok);font-weight:700}
 .less-h{margin:22px 0 4px;font-size:18px;color:var(--acc)}
-/* tools + teacher */
-.tools3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.tools3 a{display:flex;flex-direction:column;justify-content:center;min-height:92px;padding:14px 18px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:inherit;text-decoration:none}
-.tools3 b{font-size:18px}.tools3 span{color:var(--mute);font-weight:600;font-size:15px}
-.tools3 a:hover{border-color:var(--acc)}
+/* teacher */
+
+
+
+
 .teach{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding-top:24px;border-top:1px solid var(--line)}
 .teach img{border-radius:50%;background:#fbfaff}.teach div{flex:1 1 240px}
 .teach b{display:block;font:400 32px/1.1 'Great Vibes',cursive;color:var(--acc);direction:ltr;width:max-content}
@@ -93,22 +93,35 @@ h1,h2,h3{text-wrap:balance}
 .pal a{display:flex;justify-content:space-between;gap:14px;min-height:48px;align-items:center;padding:4px 12px;border-radius:10px;color:inherit;text-decoration:none;font-weight:600}
 .pal a:hover,.pal a:focus-visible{background:var(--accl)}
 .pal small{color:var(--mute);white-space:nowrap}
-/* phone tab bar */
-#tabs{position:fixed;inset-inline:0;bottom:0;z-index:40;display:none;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:var(--frame);color:var(--fink)}
-#tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border-radius:12px;color:inherit;font-size:13px;font-weight:700;text-decoration:none}
-#tabs a[aria-current]{background:var(--fink);color:#231938}
-:root[data-theme=dark] #tabs{border-top:1px solid var(--line)}
-@media (max-width:900px){.board{grid-template-columns:minmax(0,1fr)}.un,.un.three{grid-template-columns:repeat(2,minmax(0,1fr))}.quick{grid-template-columns:minmax(0,1fr)}.tools3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:760px){#tabs{display:grid}body{padding-bottom:96px}}
+@media (max-width:900px){.board{grid-template-columns:minmax(0,1fr)}.un,.un.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.less{grid-template-columns:minmax(0,1fr)}.un{gap:12px}.un div{padding:10px 12px 14px}.un b{font-size:17px}.who button{flex:1 1 calc(50% - 10px);padding:0 10px;font-size:16px}.rows a{flex-wrap:wrap}.rows b{flex:1 1 100%}.board{border-radius:22px}}
 /* visible dividers on the lilac ground; photos keep 8:5; English titles follow the page side */
 :root{--rule:color-mix(in srgb,var(--ink) 18%,transparent)}
 .un img{height:auto}
 [dir=rtl] .un b{text-align:right}
 .rows,.rows li,.less a,.teach{border-color:var(--rule)}
-.who button,.quick li,.tools3 a{border-color:var(--rule)}
+.who button,.quick li{border-color:var(--rule)}
 .who button[aria-pressed=true]{border-color:var(--acc)}
-/* daily challenge band */
-.dayb{background:var(--acc);color:#fff}.dayb h2{font-size:clamp(24px,3vw,32px)}
-.dayg{display:flex;flex-wrap:wrap;gap:10px}.dayb .go{background:#fbfaff;color:#4a2294}.dayb .go.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
-:root[data-theme=dark] .dayb{background:#4a2294}
+/* the choice: middle school and secondary school, each in its own box */
+.who{grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start}.who section{padding:18px;border-radius:20px;background:var(--panel,var(--card))}
+.who h3{margin:0 0 12px;font-size:20px;color:var(--ink)}.who p{margin:16px 0 8px;font-weight:700;color:var(--mute)}
+.who .lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.who .lv button{padding:0 4px;direction:ltr}.who small{display:block;margin-top:-4px;font-size:12px;opacity:.8}
+@media (max-width:900px){.who{grid-template-columns:minmax(0,1fr)}}@media (max-width:560px){.who section{padding:14px}}
+/* chosen level: one line; "change" opens the boxes again */
+.mine{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:8px 18px;border-radius:16px;background:var(--panel,var(--card))}
+.mine p{margin:0;font-size:18px}.mine b{color:var(--acc)}
+.mine button{flex:none;min-height:44px;padding:0 18px;border:2px solid var(--acc);border-radius:12px;background:none;color:var(--acc);font:inherit;font-weight:700;cursor:pointer}
+/* the four doors */
+.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 40px}
+.big a{display:flex;flex-direction:column;align-items:flex-start;min-height:132px;padding:16px;border-radius:20px;background:var(--card);border:1px solid var(--rule);color:inherit;text-decoration:none}
+.big .ic{width:30px;height:30px;margin-bottom:auto;color:var(--acc)}
+.big b{margin-top:12px;font-size:19px;line-height:1.3}.big span{color:var(--mute);font-weight:600;font-size:15px;line-height:1.4}
+.big a:hover{border-color:var(--acc)}
+.big .hot{background:var(--acc);border-color:var(--acc);color:#fff}.big .hot .ic,.big .hot span{color:#fff}
+:root[data-theme=dark] .big .hot{background:#4a2294;border-color:#4a2294}
+.board>:only-child{grid-column:1/-1}
+@media (max-width:900px){.big{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* level label: on every list and every exam */
+.lvt{display:inline-block;padding:2px 10px;border-radius:8px;background:var(--accl);color:var(--ink)!important;font:700 14px/1.7 var(--body,'Cairo',sans-serif);vertical-align:middle}
+.rows .meta{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+@media (max-width:560px){.rows .meta{flex:1}}

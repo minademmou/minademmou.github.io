@@ -6,7 +6,11 @@ window.MD_BOOKS = (() => {
  const forUnit = u => (window.MD_LIBRARY || []).filter(b => b.u.includes(u));
  const forLevel = (lv, st) => (window.MD_LIBRARY || []).filter(b => b.lv === lv && (!st || b.st === 'all' || b.st === st));
  const exams = (lv, st, unit) => (window.MD_EXAMS || []).filter(e => e.lv === lv && (!st || e.st === 'all' || e.st === st) && (!unit || e.units.includes(unit)));
- const shelf = (list, lang, base, all) => `<ul class="shelf${all ? ' all' : ''}"${all ? '' : ' tabindex="0"'}>${list.map(b => `<li><a class="book" href="${base}files/${b.f}.pdf" target="_blank" rel="noopener"><b>${b.t[I[lang]]}</b><small>${KIND[b.k][I[lang]]}، ${pages(b.p, lang)}</small><img src="${base}assets/covers/${b.f}.webp" width="${b.w}" height="${b.h}" loading="lazy" alt=""></a></li>`).join('').replace(/،/g, lang === 'ar' ? '،' : ',')}</ul>`;
+ // whose is it: "Bac 3AS · science streams", "BEM 4AM", "2AM"
+ const LVN = {bac:['باك 3AS','Bac 3AS','Bac 3AS'], bem:['BEM 4AM','BEM 4AM','BEM 4AM']}, STN = {sci:['الشعب العلمية','filières scientifiques','science streams'], lit:['آداب ولغات','lettres et langues','letters and languages'], all:['كل الشعب','toutes filières','all streams']};
+ const level = (lv, l) => LVN[lv] ? LVN[lv][I[l]] : lv.toUpperCase();
+ const who = (x, l) => level(x.lv, l) + (x.lv === 'bac' ? ' · ' + STN[x.st][I[l]] : '');
+ const shelf = (list, lang, base, all) => `<ul class="shelf${all ? ' all' : ''}"${all ? '' : ' tabindex="0"'}>${list.map(b => `<li><a class="book" href="${base}files/${b.f}.pdf" target="_blank" rel="noopener"><b>${b.t[I[lang]]}</b><small>${KIND[b.k][I[lang]]}، ${pages(b.p, lang)}</small>${b.lv === 'bac' && b.st !== 'all' ? `<small>${STN[b.st][I[lang]]}</small>` : ''}<img src="${base}assets/covers/${b.f}.webp" width="${b.w}" height="${b.h}" loading="lazy" alt=""></a></li>`).join('').replace(/،/g, lang === 'ar' ? '،' : ',')}</ul>`;
  const KINDS = {exam:['الاختبارات','Examens','Exams'], key:['التمارين والاختبارات مع الحل','Corrigés','Answer keys'], ex:['التمارين','Exercices','Exercises'], write:['الكتابة والفقرات','Écriture','Writing'], lesson:['الدروس','Leçons','Lessons']};
- return {KINDS, shelf, forUnit, forLevel, exams, KIND, pages};
+ return {who, level, KINDS, shelf, forUnit, forLevel, exams, KIND, pages};
 })();
