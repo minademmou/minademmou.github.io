@@ -164,5 +164,173 @@ window.MD_EXAMS = [
    "From letters to video calls"
   ],
   "max": 5
+ },
+ {
+  "id": "1am-friend",
+  "lv": "1am",
+  "st": "all",
+  "units": [],
+  "name": [
+   "صديقي الجديد",
+   "Mon nouvel ami",
+   "My new friend"
+  ],
+  "max": 6
+ },
+ {
+  "id": "1am-family",
+  "lv": "1am",
+  "st": "all",
+  "units": [],
+  "name": [
+   "عائلة سليم",
+   "La famille de Salim",
+   "Salim's family"
+  ],
+  "max": 5.5
+ },
+ {
+  "id": "1am-day",
+  "lv": "1am",
+  "st": "all",
+  "units": [],
+  "name": [
+   "يوم في حياة مروة",
+   "Une journée de Maroua",
+   "A day in Maroua's life"
+  ],
+  "max": 6
+ },
+ {
+  "id": "2am-market",
+  "lv": "2am",
+  "st": "all",
+  "units": [],
+  "name": [
+   "في السوق",
+   "Au marché",
+   "At the market"
+  ],
+  "max": 5.5
+ },
+ {
+  "id": "2am-health",
+  "lv": "2am",
+  "st": "all",
+  "units": [],
+  "name": [
+   "نصائح الطبيب",
+   "Les conseils du médecin",
+   "The doctor's advice"
+  ],
+  "max": 6
+ },
+ {
+  "id": "2am-trip",
+  "lv": "2am",
+  "st": "all",
+  "units": [],
+  "name": [
+   "رحلة إلى جانت",
+   "Voyage à Djanet",
+   "A trip to Djanet"
+  ],
+  "max": 5.5
+ },
+ {
+  "id": "3am-abilities",
+  "lv": "3am",
+  "st": "all",
+  "units": [],
+  "name": [
+   "موهبة إيناس",
+   "Le talent d'Inès",
+   "Ines and her talent"
+  ],
+  "max": 3.5
+ },
+ {
+  "id": "3am-discovery",
+  "lv": "3am",
+  "st": "all",
+  "units": [],
+  "name": [
+   "اكتشاف بالصدفة",
+   "Une découverte par hasard",
+   "A lucky discovery"
+  ],
+  "max": 4
+ },
+ {
+  "id": "3am-environment",
+  "lv": "3am",
+  "st": "all",
+  "units": [],
+  "name": [
+   "شاطئ بلا بلاستيك",
+   "Une plage sans plastique",
+   "A beach without plastic"
+  ],
+  "max": 4
+ },
+ {
+  "id": "1as-story",
+  "lv": "1as",
+  "st": "all",
+  "units": [],
+  "name": [
+   "الإناء المكسور",
+   "Le bol cassé",
+   "The broken bowl"
+  ],
+  "max": 5
+ },
+ {
+  "id": "1as-survey",
+  "lv": "1as",
+  "st": "all",
+  "units": [],
+  "name": [
+   "استبيان عن القراءة",
+   "Une enquête sur la lecture",
+   "A survey about reading"
+  ],
+  "max": 5
+ },
+ {
+  "id": "2as-peace",
+  "lv": "2as",
+  "st": "all",
+  "units": [],
+  "name": [
+   "نادي الوساطة",
+   "Le club de médiation",
+   "The mediation club"
+  ],
+  "max": 5
+ },
+ {
+  "id": "2as-resources",
+  "lv": "2as",
+  "st": "all",
+  "units": [],
+  "name": [
+   "كل قطرة مهمّة",
+   "Chaque goutte compte",
+   "Every drop counts"
+  ],
+  "max": 5
+ },
+ {
+  "id": "2as-disaster",
+  "lv": "2as",
+  "st": "all",
+  "units": [],
+  "name": [
+   "الأرض تهتزّ",
+   "La terre tremble",
+   "When the earth shakes"
+  ],
+  "max": 5
  }
 ];

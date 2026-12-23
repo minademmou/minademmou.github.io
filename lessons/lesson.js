@@ -16,13 +16,15 @@ const UI = {
  doneT:['✓ أكملت هذا الدرس','✓ Leçon terminée','✓ Lesson completed'],
  next:['الدرس التالي','Leçon suivante','Next lesson'], last:['أكملت كل دروس هذا القسم 🎉','Tu as fini toutes les leçons 🎉','You finished every lesson 🎉'],
  toBac:['← كل دروس البكالوريا','← Tous les cours du Bac','← All Bac lessons'], toBem:['← كل دروس المتوسط','← Tous les cours du BEM','← All BEM lessons'],
+ test:['كيف يأتي في الاختبار','Comment ça tombe à l’examen','How it comes in the exam'], toLv:['← دروس مستواك واختباراته','← Leçons et examens de ton niveau','← Lessons and exams of your level'],
+ '1am':['🎓 السنة الأولى متوسط','🎓 1re année moyenne','🎓 1st year middle school'], '2am':['🎓 السنة الثانية متوسط','🎓 2e année moyenne','🎓 2nd year middle school'], '3am':['🎓 السنة الثالثة متوسط','🎓 3e année moyenne','🎓 3rd year middle school'], '1as':['🎓 السنة الأولى ثانوي','🎓 1re année secondaire','🎓 1st year secondary school'], '2as':['🎓 السنة الثانية ثانوي','🎓 2e année secondaire','🎓 2nd year secondary school'],
  bem:['🎓 السنة الرابعة متوسط','🎓 4e année moyenne','🎓 4th year middle school'], toArena:['تدرّب أكثر في الساحة','Plus d’entraînement dans l’arène','More practice in the Arena'], print:['اطبع الدرس','Imprimer','Print the lesson']
 };
 const I = {ar:0, fr:1, en:2};
 let lang = 'ar'; try { const s = localStorage.getItem('md-lang'); if (s in I) lang = s; } catch (e) {}
 // In Arabic text, isolate each English run so the sentence keeps its right-to-left order.
 const bidi = s => lang === 'ar' && typeof s === 'string' && /[؀-ۿ]/.test(s) && !/<[a-z]/i.test(s)
- ? s.replace(/[A-Za-z][A-Za-z0-9'’…\/+\-– ]*[A-Za-z0-9'’…]|[A-Za-z]/g, m => `<bdi dir="ltr">${m}</bdi>`) : s;
+ ? s.replace(/[A-Za-z][A-Za-z0-9'’…\/+\-–, ]*[A-Za-z0-9'’…]|[A-Za-z]/g, m => `<bdi dir="ltr">${m}</bdi>`) : s;
 const L = a => bidi(a == null ? '' : Array.isArray(a) ? (a[I[lang]] ?? a[0] ?? '') : a);
 const U = (k, n) => bidi(String(UI[k][I[lang]] ?? UI[k][0]).replace('{n}', n));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -31,6 +33,7 @@ const KEY = 'md-done', ID = D.id;
 const answers = {}, typed = {};
 const me = LIST.find(x => x.id === ID) || {g:'t', st:'all', t:D.title};
 const LV = me.lv || 'bac', lvOf = x => x.lv || 'bac';
+const HOME = LV === 'bac' || LV === 'bem' ? '../../#' + LV : '../../levels/#' + LV, sec = i => i === 4 && LV !== 'bac' ? 'test' : 's' + i;
 // Bilingual translation line: shown only when it exists in the current language.
 const tr = a => { const v = Array.isArray(a) ? a[I[lang]] : a; return v ? `<span class="tr">${bidi(v)}</span>` : ''; };
 
@@ -51,7 +54,7 @@ function page(){
  const longT = D.title.length > 22 ? ' long' : '';
  return `<div class="wrap">
 <header class="bar">
- <a class="back" href="../../#${LV}"><svg class="ic flip" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><img src="../../assets/badge.png" width="40" height="40" alt=""><span>Mrs Mina</span></a>
+ <a class="back" href="${HOME}"><svg class="ic flip" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><img src="../../assets/badge.png" width="40" height="40" alt=""><span>Mrs Mina</span></a>
  <div class="tools"><div class="lang" role="group" aria-label="Language">${[['ar','ع'],['fr','FR'],['en','EN']].map(([k,n]) => `<button class="${k===lang?'on':''}" data-l="${k}" aria-pressed="${k===lang}">${n}</button>`).join('')}</div>
  <button class="rnd" id="theme" aria-label="Light / dark"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></button></div>
 </header>
@@ -59,10 +62,10 @@ function page(){
  <div class="crumb">${U(me.g==='c'?'gc':'gt')} · ${L(D.crumb)}</div>
  <h1 class="en${longT}">${D.title}</h1>
  <p>${L(D.lead)}</p>
- <div class="meta"><span class="chip">${U('min', D.time || 10)}</span><span class="chip st">${U(LV === 'bem' ? 'bem' : me.st)}</span></div>
+ <div class="meta"><span class="chip">${U('min', D.time || 10)}</span><span class="chip st">${U(LV === 'bac' ? me.st : LV)}</span></div>
 </div>
 <nav class="path" aria-label="Steps">
- ${['rule','ex','mis','bac','quiz'].map((h,i) => `<a href="#${h}" ${h==='quiz'?'id="pq"':''}><b>${i+1}</b><span>${U('s'+(i+1))}</span></a>`).join('')}
+ ${['rule','ex','mis','bac','quiz'].map((h,i) => `<a href="#${h}" ${h==='quiz'?'id="pq"':''}><b>${i+1}</b><span>${U(sec(i+1))}</span></a>`).join('')}
 </nav>
 <section class="card" id="rule"><h2><span class="n">1</span><span>${U('s1')}</span></h2><div class="rule">
  ${D.formula ? formula(D.formula) : ''}
@@ -76,9 +79,9 @@ function page(){
 <section class="card" id="mis"><h2><span class="n">3</span><span>${U('s3')}</span></h2>
  <div class="mis">${D.mistakes.map(m => `<div class="pair"><div class="en"><span>❌</span><span class="bad">${m[0]}</span></div><div class="en"><span>✅</span><span class="good">${m[1]}</span></div><small>${L(m[2])}</small></div>`).join('')}</div>
 </section>
-<section class="card bac" id="bac"><h2><span class="n">4</span><span>${U('s4')}</span></h2>
+<section class="card bac" id="bac"><h2><span class="n">4</span><span>${U(sec(4))}</span></h2>
  <p class="big">${L(D.bac.intro)}</p>
- <ol class="steps">${D.bac.steps.map(s => `<li>${L(s)}</li>`).join('')}</ol>
+ ${D.bac.steps.length ? `<ol class="steps">${D.bac.steps.map(s => `<li>${L(s)}</li>`).join('')}</ol>` : ''}
  <div class="model en">${D.bac.model.map(([k,v]) => `<div><b>${k}</b>${v}</div>`).join('')}</div>
 </section>
 <section class="card" id="quiz"><h2><span class="n">5</span><span>${U('s5')}</span></h2>
@@ -90,7 +93,7 @@ function page(){
 ${nx ? `<a class="card next" href="../${nx.id}/"><span><small>${U('next')}</small><b>${nx.t}</b></span><svg class="ic flip" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>`
      : `<div class="card next"><b>${U('last')}</b></div>`}
 <div class="end">
- <a class="btn sec" href="../../#${LV}">${U(LV === 'bem' ? 'toBem' : 'toBac')}</a>
+ <a class="btn sec" href="${HOME}">${U(LV === 'bac' ? 'toBac' : LV === 'bem' ? 'toBem' : 'toLv')}</a>
  ${LV === 'bac' ? `<a class="btn" href="../../arena/">${U('toArena')}</a>` : ''}
  <button class="btn sec" id="print">${U('print')}</button>
 </div>
