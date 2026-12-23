@@ -98,3 +98,10 @@ mark{background:#f4e6b8;color:inherit;border-radius:4px;padding:0 3px}
 .freq li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .freq i{grid-column:1/-1;height:8px;border-radius:4px;background:var(--acc);width:calc(var(--p)*100%)}
 .sg-h{margin:28px 4px 12px;font-size:24px}
+/* grammar lessons of the unit, above the tabs */
+.ul{margin-bottom:16px}.ul-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;margin-bottom:10px}.ul-h h2{margin:0}.ul-h>span{font-weight:700;color:var(--ok)}
+.ul ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:8px}
+.ul a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;height:100%;box-sizing:border-box;padding:8px 16px;border-radius:14px;background:var(--accl);color:inherit;font-weight:700;text-decoration:none}
+.ul a>span{flex:1}.ul a:hover{outline:2px solid var(--acc)}.ul a b{flex:none;color:var(--acc);display:flex}.ul a.ok{box-shadow:inset 0 0 0 2px var(--ok)}.ul a.ok b{color:var(--ok);font-size:20px}
+.ul #ulA{display:none;margin-top:10px}
+@media (max-width:640px){.ul:not(.all) li:nth-child(n+4){display:none}.ul #ulA{display:inline-flex}}

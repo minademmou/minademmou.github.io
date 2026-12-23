@@ -12,6 +12,8 @@ const UI = {
  write:['تدرّب على الكتابة','Entraîne-toi à écrire','Writing practice'], plan:['الخطة','Plan','Plan'],
  word:['الكلمة','Mot','Word'], meaning:['المعنى','Sens','Meaning'], example:['مثال','Exemple','Example'],
  mistake:['خطأ شائع','Erreur fréquente','Common mistake'], full:['الدرس الكامل مع اختبار','Leçon complète avec quiz','Full lesson with quiz'],
+ gl:['دروس القواعد في هذه الوحدة','Leçons de grammaire de cette unité','Grammar lessons in this unit'], glB:['دروس القواعد في هذا المقطع','Leçons de grammaire de cette séquence','Grammar lessons in this sequence'],
+ glD:['أنجزت {n} من {t}','{n} sur {t} terminées','Done: {n}/{t}'], glA:['أظهر كل الدروس ({n})','Voir toutes les leçons ({n})','Show all lessons ({n})'],
  show:['أظهر الحل','Voir la réponse','Show answer'], hide:['أخفِ الحل','Cacher','Hide answer'],
  showAll:['أظهر كل الحلول','Tout afficher','Show all answers'], hideAll:['أخفِ كل الحلول','Tout cacher','Hide all answers'],
  open:['افتح','Ouvrir','Open'], soon:['قيد التحضير','En préparation','Coming soon'], arena:['تدرّب في الساحة','S’entraîner dans l’arène','Practise in the Arena'],
@@ -106,6 +108,14 @@ function flashHTML(){
   <div class="fc-acts"><button class="ub" id="fcNo">${T(UI.dunno)}</button><button class="ub" id="fcYes">${T(UI.know)}</button></div>
   <p class="mute fc-left">${T(UI.left).replace('{n}', FC.queue.length)}</p></section>`;
 }
+// Grammar lessons of this unit, at the top of the page: not done first, 3 on a phone until "show all"
+let GALL = false;
+function lessonsCard(){
+ let d = []; try { d = JSON.parse(localStorage.getItem('md-done') || '[]'); } catch (e) {} if (!Array.isArray(d)) d = [];
+ const G = U.grammar.map(g => ({...g, ok:d.includes(g.id)})), n = G.filter(g => g.ok).length; G.sort((a, b) => a.ok - b.ok);
+ return `<section class="card ul${GALL ? ' all' : ''}"><div class="ul-h"><h2>${T(U.lv === 'bem' ? UI.glB : UI.gl)}</h2>${n ? `<span>${T(UI.glD).replace('{n}', n).replace('{t}', G.length)}</span>` : ''}</div>
+ <ul>${G.map(g => `<li><a class="${g.ok ? 'ok' : ''}" href="../../lessons/${g.id}/"><span class="en" dir="ltr">${g.t}</span><b aria-hidden="true">${g.ok ? '✓' : ic(GO).replace('class="ic"','class="ic flip"')}</b></a></li>`).join('')}</ul>${G.length > 3 && !GALL ? `<button class="ub" id="ulA">${T(UI.glA).replace('{n}', G.length)}</button>` : ''}</section>`;
+}
 const P = {
  lesson(){
   const L = U.lesson;
@@ -180,9 +190,11 @@ function paint(){
 </header>
 <main class="wrap">
  <nav class="crumbs" aria-label="Breadcrumb">${top} › <span>${unitL} ${U.n}</span> › <b aria-current="page">${T(UI.tabs[tab])}</b></nav>
- <section class="uhead"><span class="chip">🎓 ${chip}</span> <span class="chip">${unitL} ${U.n}</span><h1 class="en">${U.title}</h1><p class="theme">${T(U.theme)}</p><p class="tip">🧭 ${T(UI.tip)}</p><div class="share"><a class="ub sm" href="https://wa.me/?text=${encodeURIComponent(U.title + ' – Mrs Mina Demmou\n' + location.href.split('#')[0])}" target="_blank" rel="noopener">💬 ${T(UI.shareW)}</a><button class="ub sm" id="cpL">🔗 ${T(UI.copy)}</button><button class="ub sm" id="story">📸 ${T(UI.story)}</button></div></section>
+ <section class="uhead"><span class="chip">🎓 ${chip}</span> <span class="chip">${unitL} ${U.n}</span><h1 class="en">${U.title}</h1><p class="theme">${T(U.theme)}</p><p class="tip">🧭 ${T(UI.tip)}</p></section>
+ ${lessonsCard()}
  <div class="tabs" role="tablist" aria-label="${unitL}">${TABS.map(k => `<button role="tab" id="t-${k}" aria-controls="panel" aria-selected="${k===tab}" tabindex="${k===tab?0:-1}" data-t="${k}">${T(UI.tabs[k])}</button>`).join('')}</div>
  <div id="panel" role="tabpanel" aria-labelledby="t-${tab}" tabindex="0">${P[tab]()}</div>
+ <div class="share"><a class="ub sm" href="https://wa.me/?text=${encodeURIComponent(U.title + ' – Mrs Mina Demmou\n' + location.href.split('#')[0])}" target="_blank" rel="noopener">💬 ${T(UI.shareW)}</a><button class="ub sm" id="cpL">🔗 ${T(UI.copy)}</button><button class="ub sm" id="story">📸 ${T(UI.story)}</button></div>
  <a class="ub big backb" href="${HUB}">${ic(BACK).replace('class="ic"','class="ic flip"')} ${T(UI.back)}</a>
 </main>`;
 }
@@ -196,6 +208,7 @@ document.addEventListener('click', e => {
  const l = e.target.closest('[data-l]');
  if (l) { lang = l.dataset.l; try { localStorage.setItem('md-lang', lang); } catch (x) {} const op = [...document.querySelectorAll('.ans')].filter(a => !a.hidden).map(a => a.id); paint(); op.forEach(i => { const a = document.getElementById(i), b = document.querySelector(`[aria-controls="${i}"]`); if (a && b) { a.hidden = false; b.setAttribute('aria-expanded', true); b.textContent = T(UI.hide); } }); return; }
  if (e.target.closest('#theme')) { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('md-theme', r.dataset.theme); } catch (x) {} return; }
+ if (e.target.closest('#ulA')) { GALL = true; paint(); document.querySelectorAll('.ul a')[3]?.focus(); return; }
  const t = e.target.closest('[data-t]'); if (t) { setTab(t.dataset.t); return; }
  const b = e.target.closest('.ans-b');
  if (b) { const a = document.getElementById(b.getAttribute('aria-controls')); const open = a.hidden; a.hidden = !open; b.setAttribute('aria-expanded', open); b.textContent = T(open ? UI.hide : UI.show); return; }
