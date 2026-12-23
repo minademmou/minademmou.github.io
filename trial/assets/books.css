@@ -1,0 +1,26 @@
+/* Bookshelf: real covers (first page of each PDF) standing on a shelf. Used by home, units, levels. */
+.shelf{display:flex;align-items:flex-end;gap:20px;margin:0;padding:12px 8px 0;list-style:none;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;border-bottom:12px solid var(--frame2);border-radius:0 0 6px 6px}
+.shelf li{flex:0 0 auto;width:132px;scroll-snap-align:start}
+.book{display:block;color:inherit;text-decoration:none}
+.book img{display:block;width:100%;height:auto;border-radius:3px 6px 6px 3px;border-inline-start:4px solid rgba(35,25,56,.28);box-shadow:0 6px 10px -4px rgba(35,25,56,.45);transition:transform .3s cubic-bezier(.22,1,.36,1);background:#fbfaff}
+.book:hover img,.book:focus-visible img{transform:translateY(-8px)}
+.shelf-cap{display:flex;gap:20px;margin:0;padding:10px 8px 0;list-style:none}
+.book b{display:block;min-height:2.7em;margin-bottom:8px;font-size:14px;line-height:1.35}
+.book small{display:block;margin-bottom:8px;color:var(--mute);font-weight:600;font-size:13px}
+@media (max-width:560px){.shelf{gap:16px}.shelf li{width:116px}}
+@media (prefers-reduced-motion:reduce){.book img{transition:none}}
+/* full pages: every book visible, on as many shelves as needed */
+.shelf.all{flex-wrap:wrap;gap:24px 0;overflow:visible;padding-inline:0;border-bottom:0}
+.shelf.all li{width:152px;padding-inline:10px;border-bottom:12px solid var(--frame2)}
+@media (max-width:560px){.shelf.all li{width:50%}}
+/* official papers: year, themes, paper, key */
+.off{margin:0;padding:0;list-style:none}
+.off li{display:grid;grid-template-columns:64px minmax(0,1fr) auto auto;align-items:center;gap:8px 12px;padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.off b{font-size:21px;font-variant-numeric:tabular-nums}
+.off span{line-height:1.45}.off span>span{display:inline-block}
+.off small{display:block;color:var(--mute);font-weight:600}
+.off a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--acc);color:var(--onacc,#fff);font-weight:700;text-decoration:none}
+.off a.k{background:none;color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+.off a:hover{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:560px){.off li{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr)}.off li>span{grid-column:2/-1}.off b{grid-row:1/3}.off a{grid-row:2}}
+[dir=rtl] .off span>span{text-align:right}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rights of use – Mrs Mina Demmou</title>
+<link rel="icon" href="../assets/badge.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#231938">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../lessons/lesson.css?v=f131e62a">
+<link rel="stylesheet" href="../units/unit.css?v=2fb21e8c">
+<link rel="stylesheet" href="../assets/sidebar.css?v=e66f3fec">
+<style>
+.rl{list-style:none;margin:0;padding:0;display:grid;gap:10px}.rl li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}.rl li::before{content:"✓";font-weight:700;color:var(--acc)}.rl.no li::before{content:"✕"}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(() => {
+const UI = {
+ home:['الرئيسية','Accueil','Home'], title:['حقوق الاستعمال','Droits d’utilisation','Rights of use'],
+ lead:['الدروس والتمارين والاختبارات والحلول في هذا الموقع من إعداد الأستاذة Mrs Mina Demmou. استعمالها مجاني للدراسة، وهذه شروطها.','Les leçons, exercices, examens et corrigés de ce site sont préparés par Mrs Mina Demmou. Leur usage est gratuit pour étudier, aux conditions suivantes.','The lessons, exercises, exams and answer keys on this site are prepared by Mrs Mina Demmou. They are free to use for studying, on these terms.'],
+ yesT:['مسموح','Autorisé','Allowed'],
+ y1:['الدراسة والمراجعة بها، وتحميلها وطباعتها لاستعمالكم الشخصي.','Étudier et réviser avec, les télécharger et les imprimer pour votre usage personnel.','Studying and revising with them, and downloading and printing them for your own use.'],
+ y2:['استعمالها في القسم مع التلاميذ مجانًا، مع إبقاء الاسم ظاهرًا.','Les utiliser gratuitement en classe avec les élèves, en gardant le nom visible.','Using them in class with students for free, keeping the name visible.'],
+ y3:['مشاركة رابط الموقع مع أي شخص.','Partager le lien du site avec tout le monde.','Sharing the link to the site with anyone.'],
+ noT:['ممنوع دون إذن مكتوب','Interdit sans accord écrit','Not allowed without written permission'],
+ n1:['بيع الملفات أو وضعها في مجلة أو دورة مدفوعة.','Vendre les fichiers ou les mettre dans une revue ou une formation payante.','Selling the files, or putting them in a paid magazine or course.'],
+ n2:['إعادة نشرها في موقع أو صفحة أو مجموعة أخرى. شاركوا الرابط بدلًا من الملف.','Les republier sur un autre site, une page ou un groupe. Partagez plutôt le lien.','Republishing them on another site, page or group. Share the link instead of the file.'],
+ n3:['حذف الاسم أو الشعار أو العلامة المائية، أو نسبة العمل إلى شخص آخر.','Supprimer le nom, le logo ou le filigrane, ou attribuer le travail à quelqu’un d’autre.','Removing the name, logo or watermark, or crediting the work to someone else.'],
+ exT:['ما لا تشمله هذه الحقوق','Ce qui n’est pas concerné','What this does not cover'],
+ ex:['المواضيع الرسمية للبكالوريا وشهادة التعليم المتوسط، والنصوص المقتبسة من مصادر أخرى، والصور المذكور أصحابها: حقوقها لأصحابها.','Les sujets officiels du Bac et du BEM, les textes adaptés d’autres sources et les photos créditées : leurs droits appartiennent à leurs auteurs.','Official Bac and BEM papers, texts adapted from other sources and credited photos: their rights belong to their owners.'],
+ askT:['لطلب إذن أو للتبليغ عن نسخة مسروقة','Demander un accord ou signaler une copie','Ask for permission or report a copy'],
+ ask:['راسلوني على إنستغرام مع رابط الصفحة التي وجدتم فيها الملف.','Écrivez-moi sur Instagram avec le lien de la page où vous avez trouvé le fichier.','Message me on Instagram with the link to the page where you found the file.'],
+ insta:['راسلوني على إنستغرام','M’écrire sur Instagram','Message me on Instagram'],
+ sign:['أستاذة اللغة الإنجليزية','Professeure d’anglais','English teacher']
+};
+const I = {ar:0, fr:1, en:2};
+const get = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
+let lang = I[get('md-lang')] !== undefined ? get('md-lang') : 'ar';
+const T = a => a[I[lang]];
+function paint(){
+ const R = document.documentElement; R.lang = lang; R.dir = lang === 'ar' ? 'rtl' : 'ltr';
+ document.getElementById('app').innerHTML = `
+<header class="bar">
+ <a class="back" href="../" aria-label="${T(UI.home)}"><svg class="ic flip" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><img src="../assets/badge.png" width="40" height="40" alt=""><span>Mrs Mina</span></a>
+ <div class="tools"><div class="lang" role="group" aria-label="Language">${[['ar','ع'],['fr','FR'],['en','EN']].map(([k,n]) => `<button class="${k===lang?'on':''}" data-l="${k}" aria-pressed="${k===lang}">${n}</button>`).join('')}</div>
+ <button class="rnd" id="theme" aria-label="Light / dark"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></button></div>
+</header>
+<main class="wrap">
+ <nav class="crumbs" aria-label="Breadcrumb"><a href="../">${T(UI.home)}</a> › <b aria-current="page">${T(UI.title)}</b></nav>
+ <section class="uhead"><h1>${T(UI.title)}</h1><p class="tip">${T(UI.lead)}</p></section>
+ <section class="card"><h2>${T(UI.yesT)}</h2><ul class="rl"><li><span>${T(UI.y1)}</span></li><li><span>${T(UI.y2)}</span></li><li><span>${T(UI.y3)}</span></li></ul></section>
+ <section class="card"><h2>${T(UI.noT)}</h2><ul class="rl no"><li><span>${T(UI.n1)}</span></li><li><span>${T(UI.n2)}</span></li><li><span>${T(UI.n3)}</span></li></ul></section>
+ <section class="card"><h2>${T(UI.exT)}</h2><p>${T(UI.ex)}</p></section>
+ <section class="card"><h2>${T(UI.askT)}</h2><p>${T(UI.ask)}</p><a class="ub" href="https://www.instagram.com/mrs_mina.eng/" target="_blank" rel="noopener">${T(UI.insta)}</a></section>
+ <p class="mute" style="text-align:center"><span style="font:400 26px 'Great Vibes',cursive;color:var(--acc)" dir="ltr">Mrs Mina Demmou</span> · ${T(UI.sign)}</p>
+</main>`;
+}
+document.addEventListener('click', e => {
+ const l = e.target.closest('[data-l]'); if (l) { lang = l.dataset.l; try { localStorage.setItem('md-lang', lang); } catch (x) {} paint(); return; }
+ if (e.target.closest('#theme')) { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('md-theme', r.dataset.theme); } catch (x) {} }
+});
+try { const th = get('md-theme'); if (th) document.documentElement.dataset.theme = th; else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+paint();
+})();
+</script>
+<script src="../assets/sidebar.js?v=4e613373"></script>
+</body>
+</html>
