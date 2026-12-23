@@ -62,9 +62,6 @@ mark{background:#f4e6b8;color:inherit;border-radius:4px;padding:0 3px}
 /* ---- ideas 1 · 2 · 5 · 12 · 13 (21 Dec 2026) ---- */
 .share{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .ub.sm{min-height:40px;padding:0 14px;margin-top:0;font-size:14px}
-.say{display:inline-grid;place-items:center;width:34px;height:34px;margin-inline-start:6px;border:0;border-radius:50%;background:var(--accl);cursor:pointer;font-size:16px;vertical-align:middle;transition:transform .3s}
-.say:hover{transform:scale(1.1)}
-.card>.say{float:inline-end;margin:-4px 0 6px 6px}
 /* quiz */
 .qlist{margin:0;padding-inline-start:22px}
 .qz{margin-bottom:18px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
@@ -95,7 +92,7 @@ mark{background:#f4e6b8;color:inherit;border-radius:4px;padding:0 3px}
 .fc-acts .ub{margin-top:0}
 .fc-left{margin:0}
 .fc-done{text-align:center}
-@media (prefers-reduced-motion:reduce){.fc,.say{transition:none}}
+@media (prefers-reduced-motion:reduce){.fc{transition:none}}
 
 .freq{list-style:none;margin:0;padding:0}
 .freq li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}

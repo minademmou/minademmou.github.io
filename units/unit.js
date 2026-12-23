@@ -28,7 +28,6 @@ const UI = {
  flip:['اضغط على البطاقة لترى المعنى','Touche la carte pour voir le sens','Tap the card to see the meaning'],
  know:['أعرفها ✓','Je sais ✓','I know it ✓'], dunno:['لا أعرفها ↻','Je ne sais pas ↻','Not yet ↻'],
  left:['{n} بطاقة متبقية','{n} cartes restantes','{n} cards left'], doneC:['أتقنت كل الكلمات 🎉','Tu connais tous les mots 🎉','You know all the words 🎉'], restart:['ابدأ من جديد','Recommencer','Start again'],
- listen:['استمع','Écouter','Listen'],
  shareW:['شارك عبر واتساب','Partager sur WhatsApp','Share on WhatsApp'], copy:['انسخ الرابط','Copier le lien','Copy the link'], copied:['تم النسخ ✓','Copié ✓','Copied ✓'],
  story:['صورة لقصة إنستغرام','Image pour story Instagram','Instagram story image'], making:['جاري التحضير…','Préparation…','Preparing…'],
  tip:['ابدأ بـ "الدرس"، ثم "المفردات" و"القواعد"، ثم حلّ "التمارين" قبل أن تنظر إلى الحل.','Commence par « Leçon », puis « Vocabulaire » et « Grammaire », puis fais les « Exercices » avant de regarder la réponse.','Start with "Lesson", then "Vocabulary" and "Grammar", then do the "Exercises" before you look at the answers.']
@@ -43,17 +42,7 @@ const file = f => `../../files/${f}.pdf`;
 const ic = d => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const BACK = 'M19 12H5M11 6l-6 6 6 6', DL = 'M12 4v11m-5-5 5 5 5-5M5 20h14', GO = 'M5 12h14M13 6l6 6-6 6';
 
-// ---- listen (browser speech, English) ----
-const CAN_SPEAK = 'speechSynthesis' in window;
 const plain = h => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent.replace(/\s+/g,' ').trim(); };
-const SAY = [];
-const say = h => CAN_SPEAK ? `<button class="say" data-say="${SAY.push(plain(h))-1}" aria-label="${T(UI.listen)}" title="${T(UI.listen)}">🔊</button>` : '';
-function speak(text){
- const ss = window.speechSynthesis; ss.cancel();
- const u = new SpeechSynthesisUtterance(text); u.lang = 'en-GB'; u.rate = .92;
- const v = ss.getVoices().find(v => /^en-GB/i.test(v.lang)) || ss.getVoices().find(v => /^en/i.test(v.lang)); if (v) u.voice = v;
- ss.speak(u);
-}
 // ---- quiz /20 built from the unit's own data ----
 const norm = s => String(s).toLowerCase().replace(/<[^>]+>/g,'').replace(/[’']/g,"'").replace(/[·.,;:!?“”"()]/g,' ').replace(/\s+/g,' ').trim();
 const shuffle = a => { a = a.slice(); for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
@@ -114,7 +103,7 @@ function flashHTML(){
  const [w,a,e] = U.vocab[FC.queue[0]];
  return `<section class="fc-wrap"><button class="fc${FC.flipped?' on':''}" id="fcCard" aria-live="polite">
   <span class="fc-f en">${w}</span>${FC.flipped ? `<span class="fc-b" dir="rtl" lang="ar">${a}</span><span class="fc-e en">${e}</span>` : `<span class="fc-h">${T(UI.flip)}</span>`}</button>
-  <div class="fc-acts">${say(w.replace(/ \/ .*/,''))}<button class="ub" id="fcNo">${T(UI.dunno)}</button><button class="ub" id="fcYes">${T(UI.know)}</button></div>
+  <div class="fc-acts"><button class="ub" id="fcNo">${T(UI.dunno)}</button><button class="ub" id="fcYes">${T(UI.know)}</button></div>
   <p class="mute fc-left">${T(UI.left).replace('{n}', FC.queue.length)}</p></section>`;
 }
 const P = {
@@ -122,7 +111,7 @@ const P = {
   const L = U.lesson;
   return `<section class="card"><p class="en lead">${L.intro}</p>${ar(L.ar)}</section>
   <section class="card"><h2>${T(UI.read)} · <span class="en">${L.text.title}</span></h2>
-   ${say(L.text.body.join(' '))}<div class="en text">${L.text.body.map(p => `<p>${p}</p>`).join('')}</div>${ar(L.text.ar)}</section>
+   <div class="en text">${L.text.body.map(p => `<p>${p}</p>`).join('')}</div>${ar(L.text.ar)}</section>
   <section class="card"><h2>${T(UI.ideas)}</h2><ul class="ideas">${L.ideas.map(([e,a]) => `<li><span class="en">${e}</span>${ar(a)}</li>`).join('')}</ul></section>
   <aside class="remember"><b>💡 ${T(UI.remember)}</b><p class="en">${L.remember[0]}</p>${ar(L.remember[1])}</aside>
   <section class="card"><h2>✍️ ${T(UI.write)}</h2><p class="en"><b>${L.write.task}</b></p>${ar(L.write.ar)}
@@ -131,14 +120,14 @@ const P = {
  vocab(){
   const fc = FC ? flashHTML() : '';
   return `<div class="tools2"><button class="ub" id="fcT" aria-pressed="${!!FC}">${T(FC ? UI.table : UI.cards)}</button></div>${fc}<section class="card"${FC ? ' hidden' : ''}><div class="tw"><table class="vt"><thead><tr><th>${T(UI.word)}</th><th>${T(UI.meaning)}</th><th>${T(UI.example)}</th></tr></thead><tbody>
-   ${U.vocab.map(([w,a,e]) => `<tr><td class="en"><b>${w}</b> ${say(w.replace(/ \/ .*/,''))}</td><td dir="rtl" lang="ar">${a}</td><td class="en">${e}</td></tr>`).join('')}</tbody></table></div></section>
+   ${U.vocab.map(([w,a,e]) => `<tr><td class="en"><b>${w}</b></td><td dir="rtl" lang="ar">${a}</td><td class="en">${e}</td></tr>`).join('')}</tbody></table></div></section>
   <section class="card"><h2><span class="en">${U.morph.title}</span> · ${U.morph.ar}</h2><ul class="ideas">${U.morph.rows.map(([e,a]) => `<li><b class="en">${e}</b>${ar(a)}</li>`).join('')}</ul></section>
-  <aside class="remember"><b>🔊 <span class="en">${U.phon.title}</span></b><p class="en">${U.phon.rule}</p>${ar(U.phon.ar)}</aside>`;
+  <aside class="remember"><b>🔤 <span class="en">${U.phon.title}</span></b><p class="en">${U.phon.rule}</p>${ar(U.phon.ar)}</aside>`;
  },
  grammar(){
   return U.grammar.map(g => `<section class="card gcard"><h2 class="en">${g.t}</h2>
    <p class="en">${g.rule}</p>${ar(g.ar)}
-   <p class="en exl">${g.ex} ${say(g.ex)}</p>
+   <p class="en exl">${g.ex}</p>
    <div class="mis"><b>⚠️ ${T(UI.mistake)}</b><p class="en"><s>${g.mistake[0]}</s></p><p class="en ok">✓ ${g.mistake[1]}</p></div>
    <a class="ub" href="../../lessons/${g.id}/">${T(UI.full)} ${ic(GO).replace('class="ic"','class="ic flip"')}</a></section>`).join('');
  },
@@ -172,7 +161,6 @@ const P = {
 
 function paint(){
  document.querySelectorAll('[data-qt]').forEach(i => QA[+i.dataset.qt] = i.value);
- SAY.length = 0;
  const R = document.documentElement;
  R.lang = lang; R.dir = lang === 'ar' ? 'rtl' : 'ltr';
  document.title = `${U.title} – Mrs Mina Demmou`;
@@ -211,7 +199,6 @@ document.addEventListener('click', e => {
  const t = e.target.closest('[data-t]'); if (t) { setTab(t.dataset.t); return; }
  const b = e.target.closest('.ans-b');
  if (b) { const a = document.getElementById(b.getAttribute('aria-controls')); const open = a.hidden; a.hidden = !open; b.setAttribute('aria-expanded', open); b.textContent = T(open ? UI.hide : UI.show); return; }
- const sv = e.target.closest('[data-say]'); if (sv) { speak(SAY[+sv.dataset.say]); return; }
  const qo = e.target.closest('[data-qi]'); if (qo && !QDONE) { QA[+qo.dataset.qi] = qo.dataset.qv; qo.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b===qo)); return; }
  if (e.target.closest('#qMark')) { document.querySelectorAll('[data-qt]').forEach(i => QA[+i.dataset.qt] = i.value); QDONE = true;
   const sc = QZ.reduce((n,q,i) => n + (QA[i] && (q.k==='mc' ? QA[i]===q.a : norm(QA[i])===norm(q.a)) ? 2 : 0), 0);

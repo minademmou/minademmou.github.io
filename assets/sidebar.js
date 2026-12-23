@@ -37,7 +37,7 @@ document.addEventListener('click', e => { const a = LAY.length && e.target.close
 // My mistakes: every wrong answer of an exam, lesson, unit test, dictation or daily challenge. It comes back after 1, 3 and 7 days; three good answers and it is gone.
 const DAY = () => Math.floor((Date.now() + 36e5) / 864e5), STEP = [1, 3, 7];
 window.MD_ERR = {
- all(){ try { const l = JSON.parse(get('md-errors') || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } },
+ all(){ try { const l = JSON.parse(get('md-errors') || '[]'); return Array.isArray(l) ? l.filter(x => x && x.k !== 'say') : []; /* old dictation mistakes needed the voice, now removed */ } catch (e) { return []; } },
  save(l){ try { localStorage.setItem('md-errors', JSON.stringify(l.slice(-150))); } catch (e) {} },
  add(x){ const l = this.all().filter(y => y.i !== x.i); l.push({...x, s:0, d:DAY() + 1}); this.save(l); },   // {i:id, q:question, a:answer, o:choices?, u:page, n:where from}
  mark(i, ok){ const l = this.all(), x = l.find(y => y.i === i); if (!x) return; if (!ok) { x.s = 0; x.d = DAY() + 1; } else if (++x.s >= STEP.length) l.splice(l.indexOf(x), 1); else x.d = DAY() + STEP[x.s]; this.save(l); },
@@ -58,7 +58,6 @@ const ITEMS = [
  ['plan','cal','plan/',['خطة المراجعة','Plan de révision','Revision plan']],
  ['my','note','my/',['دفتر أخطائي','Mes erreurs','My mistakes']],
  ['ready','gauge','my/#ready',['هل أنا جاهز؟','Suis-je prêt ?','Am I ready?']],
- ['listen','ear','listen/',['اسمع واكتب','Écoute et écris','Listen and write']],
  ['daily','bolt','daily/',['تحدّي اليوم','Défi du jour','Daily challenge']],
  ['game','play','arena/',['لعبة الساحة','Jeu de l’arène','Arena game']],
  ['calc','calc','calc/',['احسب معدلك','Calcule ta moyenne','Average calculator']],
@@ -131,6 +130,6 @@ if (!/^official\//.test(rel)) document.addEventListener('copy', e => {
  e.clipboardData.setData('text/html', `${d.innerHTML}<p>© Mrs Mina Demmou · <a href="${url}">${url}</a></p>`); e.preventDefault();
 });
 // English mode: small Arabic line under every English text
-{ const V = 'v=d24effc8', /* written by assets/subs/_src/build.js */ c = document.createElement('link'), j = document.createElement('script');
+{ const V = 'v=2ce39fb4', /* written by assets/subs/_src/build.js */ c = document.createElement('link'), j = document.createElement('script');
  c.rel = 'stylesheet'; c.href = `${BASE}assets/subs/subs.css?${V}`; j.src = `${BASE}assets/subs/subs.js?${V}`; j.dataset.dict = `${BASE}assets/subs/ar.json?${V}`; document.head.append(c, j); }
 })();

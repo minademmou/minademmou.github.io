@@ -124,7 +124,7 @@ const I={ar:0,fr:1,en:2},LANGS=[["ar","ع"],["fr","FR"],["en","EN"]];
 let lang="ar";try{const s=localStorage.getItem("md-lang");if(s in I)lang=s}catch(e){}
 const U={
  h1:["ساحة تدريب البكالوريا","Arène d’anglais du Bac","Bac English Arena"],
- nb:["هذه اللعبة من مستوى البكالوريا. لمستواك:","Ce jeu est de niveau Bac. Pour ton niveau :","This game is at Bac level. For your level:"],nb1:["تحدّي اليوم","Défi du jour","Daily challenge"],nb2:["اسمع واكتب","Écoute et écris","Listen and write"],
+ nb:["هذه اللعبة من مستوى البكالوريا. لمستواك:","Ce jeu est de niveau Bac. Pour ton niveau :","This game is at Bac level. For your level:"],nb1:["تحدّي اليوم","Défi du jour","Daily challenge"],
  hsub:["تدرّب كأنك في البكالوريا، والتصحيح فوري.","Entraîne-toi comme au Bac. Chaque réponse est corrigée tout de suite.","Train like the Bac. Every answer is checked at once."],
  xp:["نقاط","points","XP"],streak:["متتالية","série","streak"],best:["أفضل سباق","meilleur sprint","best sprint"],back:["رجوع →","← Retour","← Back"],
  civ:["الحضارات القديمة","Civilisations anciennes","Ancient Civilizations"],eth:["أخلاقيات العمل","Éthique des affaires","Ethics in Business"],
@@ -450,7 +450,7 @@ function sprint(){
 const chrome=()=>{
  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  $("#h1").textContent=u("h1");
- {const k=(()=>{try{return localStorage.getItem("md-pick")||""}catch(e){return ""}})(),n=$("#notbac");n.hidden=!/^(\d|bem)/.test(k);if(!n.hidden)n.innerHTML=`${esc(u("nb"))} <a href="../daily/">${esc(u("nb1"))}</a> · <a href="../listen/">${esc(u("nb2"))}</a>`}
+ {const k=(()=>{try{return localStorage.getItem("md-pick")||""}catch(e){return ""}})(),n=$("#notbac");n.hidden=!/^(\d|bem)/.test(k);if(!n.hidden)n.innerHTML=`${esc(u("nb"))} <a href="../daily/">${esc(u("nb1"))}</a>`}
  $("#hsub").innerHTML=esc(u("hsub"))+(lang!=="ar"?` <span class="ar">${esc(U.hsub[0])}</span>`:"");
  document.querySelectorAll("[data-u]").forEach(e=>e.textContent=u(e.dataset.u));
  $("#lang").innerHTML=LANGS.map(([k,n])=>`<button data-l="${k}" aria-pressed="${k===lang}">${n}</button>`).join("");
@@ -469,7 +469,7 @@ const h=(location.hash||"").slice(1).split("-");if(D[h[0]])unit=h[0];if(["read",
 chrome();run();
 }
 </script>
-<script src="../assets/sidebar.js?v=a922c7e9"></script>
+<script src="../assets/sidebar.js?v=848952fa"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ff8ab38763de4cad9e555119818681f2"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
