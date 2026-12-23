@@ -48,3 +48,14 @@
 
 .cpr{margin:0;padding:18px 16px 22px;text-align:center;font:400 14px/1.6 var(--body,'Cairo','Source Sans 3',system-ui,sans-serif);color:var(--mute,#5d5470)}
 .cpr a{color:inherit;display:inline-block;padding:6px;text-underline-offset:3px}
+/* back button on every page: arrow + word (CSS, so it survives every repaint); sidebar.js sends it to the page the pupil came from */
+.bar .back:has(.flip){order:-1;gap:6px;min-height:44px;padding-inline:12px 8px;border-radius:14px;background:var(--fink,#f3eefc);color:#231938}
+.bar .back:has(.flip)::before{content:'رجوع';font:700 16px/1 var(--body,'Cairo','Source Sans 3',sans-serif);white-space:nowrap}
+html[lang=fr] .bar .back:has(.flip)::before{content:'Retour'}html[lang=en] .bar .back:has(.flip)::before{content:'Back'}
+.bar .back .flip{order:-1;flex:none;width:20px;height:20px}
+.bar .back:has(.flip):hover{background:#fff}
+@media (max-width:560px){.bar .back:has(.flip) img{display:none}.bar .back:has(.flip){padding-inline:12px 14px}}
+/* drawings in the phone bar */
+.mtb .draw{width:32px;height:30px;flex:none}
+.mtb a,.mtb button{gap:1px!important}
+.mtb button .ic{width:28px;height:28px;stroke-width:2.6}

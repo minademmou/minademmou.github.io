@@ -55,3 +55,12 @@
 .card .row{margin-bottom:12px}
 .lvr{flex:1 1 100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.lvr b{grid-column:1/-1}.lvr button{padding:0 4px}
 .lvr small{display:block;margin-top:-4px;font-size:12px;opacity:.8}
+/* listen/ and my/ */
+.lsay{display:grid;grid-template-columns:2fr 1fr;gap:10px;align-items:stretch}.lsay button{margin:0;min-height:58px;justify-content:center}
+#tx{width:100%;margin:6px 0 12px;padding:14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:inherit;font:600 20px/1.5 'Source Sans 3',sans-serif;text-align:left}
+.vsb{font-weight:700}
+.errs,.rdy{list-style:none;margin:0;padding:0}
+.errs li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.errs li>div{flex:1;min-width:0}.errs p{margin:0}.errs .ws{font-size:18px}
+.rdy a{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:14px 0;color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}.rdy a>i{grid-column:1/-1;height:12px;border-radius:99px;background:var(--line);overflow:hidden}.rdy i i{display:block;height:100%;background:var(--acc)}
+a.big1{display:block;text-align:center;text-decoration:none}
+#mv .card a:not([class]):not(.rdy a){color:var(--acc);font-weight:700}

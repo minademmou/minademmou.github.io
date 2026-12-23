@@ -206,7 +206,7 @@ function setTab(k, focus){
 
 document.addEventListener('click', e => {
  const l = e.target.closest('[data-l]');
- if (l) { lang = l.dataset.l; try { localStorage.setItem('md-lang', lang); } catch (x) {} paint(); return; }
+ if (l) { lang = l.dataset.l; try { localStorage.setItem('md-lang', lang); } catch (x) {} const op = [...document.querySelectorAll('.ans')].filter(a => !a.hidden).map(a => a.id); paint(); op.forEach(i => { const a = document.getElementById(i), b = document.querySelector(`[aria-controls="${i}"]`); if (a && b) { a.hidden = false; b.setAttribute('aria-expanded', true); b.textContent = T(UI.hide); } }); return; }
  if (e.target.closest('#theme')) { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('md-theme', r.dataset.theme); } catch (x) {} return; }
  const t = e.target.closest('[data-t]'); if (t) { setTab(t.dataset.t); return; }
  const b = e.target.closest('.ans-b');
@@ -215,6 +215,7 @@ document.addEventListener('click', e => {
  const qo = e.target.closest('[data-qi]'); if (qo && !QDONE) { QA[+qo.dataset.qi] = qo.dataset.qv; qo.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b===qo)); return; }
  if (e.target.closest('#qMark')) { document.querySelectorAll('[data-qt]').forEach(i => QA[+i.dataset.qt] = i.value); QDONE = true;
   const sc = QZ.reduce((n,q,i) => n + (QA[i] && (q.k==='mc' ? QA[i]===q.a : norm(QA[i])===norm(q.a)) ? 2 : 0), 0);
+  QZ.forEach((q,i) => { if (window.MD_ERR && !(QA[i] && (q.k==='mc' ? QA[i]===q.a : norm(QA[i])===norm(q.a)))) MD_ERR.add({i:`u:${U.id}:${q.q}`, u:`units/${U.id}/`, n:U.title || U.id, q:q.q, a:q.a, ...(q.k==='mc' ? {o:q.o} : {})}); });
   try { if (sc > (+localStorage.getItem(bestKey()) || 0)) localStorage.setItem(bestKey(), sc); } catch (x) {}
   paint(); document.querySelector('.qscore')?.scrollIntoView({block:'center'}); return; }
  if (e.target.closest('#qAgain')) { makeQuiz(); paint(); return; }

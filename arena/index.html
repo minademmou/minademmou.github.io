@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bac English Arena</title>
+<link rel="canonical" href="https://minademmou.github.io/arena/">
 <link rel="icon" href="../assets/badge.png">
 <script>try{var t=localStorage.getItem('md-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="claude:search" content="An interactive revision game for Algerian Bac English students in the Ancient Civilizations and Ethics in Business units. Students rewrite sentences with instant feedback, sort words by their -ed, -s and stress sounds, build word forms and opposites, assemble a paragraph from ready-made blocks with a live word counter, and take a timed Bac sprint marked out of 20. Purple and gold, phone-friendly, with Arabic hints.">
@@ -27,7 +28,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .home{color:#fff;text-decoration:none;font-weight:700;border:2px solid #fff;border-radius:12px;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="../assets/sidebar.css?v=81b4bc68">
+<link rel="stylesheet" href="../assets/sidebar.css?v=ac26db16">
 </head>
 <body>
 <style>
@@ -108,8 +109,9 @@ select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px
 .score{font-family:Fredoka;font-size:clamp(56px,12vw,96px);color:var(--p);line-height:1}
 .timer{font-family:Fredoka;font-size:22px;color:var(--g)}
 .note{color:var(--mute);font-size:14px}
+.notbac{margin:0 0 14px;padding:14px 18px;border-radius:16px;border:2px solid var(--p);background:var(--card)}.notbac a{display:inline-block;padding:8px 4px;color:var(--p);font-weight:700}
 </style>
-<main><section class="panel" id="stage" aria-live="polite"></section>
+<main><p class="notbac" id="notbac" hidden></p><section class="panel" id="stage" aria-live="polite"></section>
 <p class="note" data-u="foot"></p></main>
 
 <script src="units.js?v=b807b803"></script>
@@ -122,8 +124,9 @@ const I={ar:0,fr:1,en:2},LANGS=[["ar","ع"],["fr","FR"],["en","EN"]];
 let lang="ar";try{const s=localStorage.getItem("md-lang");if(s in I)lang=s}catch(e){}
 const U={
  h1:["ساحة تدريب البكالوريا","Arène d’anglais du Bac","Bac English Arena"],
+ nb:["هذه اللعبة من مستوى البكالوريا. لمستواك:","Ce jeu est de niveau Bac. Pour ton niveau :","This game is at Bac level. For your level:"],nb1:["تحدّي اليوم","Défi du jour","Daily challenge"],nb2:["اسمع واكتب","Écoute et écris","Listen and write"],
  hsub:["تدرّب كأنك في البكالوريا، والتصحيح فوري.","Entraîne-toi comme au Bac. Chaque réponse est corrigée tout de suite.","Train like the Bac. Every answer is checked at once."],
- xp:["نقاط","points","XP"],streak:["متتالية","série","streak"],best:["أفضل سباق","meilleur sprint","best sprint"],back:["← الموقع","← Le site","← Website"],
+ xp:["نقاط","points","XP"],streak:["متتالية","série","streak"],best:["أفضل سباق","meilleur sprint","best sprint"],back:["رجوع →","← Retour","← Back"],
  civ:["الحضارات القديمة","Civilisations anciennes","Ancient Civilizations"],eth:["أخلاقيات العمل","Éthique des affaires","Ethics in Business"],
  edu:["التعليم في العالم","L’éducation dans le monde","Education in the World"],saf:["Safety First","Safety First","Safety First"],ast:["علم الفلك","Astronomie","Astronomy"],
  m_read:["فهم النص","Compréhension écrite","Reading"],s_read:["نص وأسئلة مثل البكالوريا","texte et questions du Bac","a text with Bac questions"],
@@ -447,6 +450,7 @@ function sprint(){
 const chrome=()=>{
  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  $("#h1").textContent=u("h1");
+ {const k=(()=>{try{return localStorage.getItem("md-pick")||""}catch(e){return ""}})(),n=$("#notbac");n.hidden=!/^(\d|bem)/.test(k);if(!n.hidden)n.innerHTML=`${esc(u("nb"))} <a href="../daily/">${esc(u("nb1"))}</a> · <a href="../listen/">${esc(u("nb2"))}</a>`}
  $("#hsub").innerHTML=esc(u("hsub"))+(lang!=="ar"?` <span class="ar">${esc(U.hsub[0])}</span>`:"");
  document.querySelectorAll("[data-u]").forEach(e=>e.textContent=u(e.dataset.u));
  $("#lang").innerHTML=LANGS.map(([k,n])=>`<button data-l="${k}" aria-pressed="${k===lang}">${n}</button>`).join("");
@@ -465,7 +469,7 @@ const h=(location.hash||"").slice(1).split("-");if(D[h[0]])unit=h[0];if(["read",
 chrome();run();
 }
 </script>
-<script src="../assets/sidebar.js?v=a0046d01"></script>
+<script src="../assets/sidebar.js?v=024bb22e"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ff8ab38763de4cad9e555119818681f2"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

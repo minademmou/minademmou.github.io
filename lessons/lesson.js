@@ -18,7 +18,7 @@ const UI = {
  toBac:['← كل دروس البكالوريا','← Tous les cours du Bac','← All Bac lessons'], toBem:['← كل دروس المتوسط','← Tous les cours du BEM','← All BEM lessons'],
  test:['كيف يأتي في الاختبار','Comment ça tombe à l’examen','How it comes in the exam'], toLv:['← دروس مستواك واختباراته','← Leçons et examens de ton niveau','← Lessons and exams of your level'],
  '1am':['🎓 السنة الأولى متوسط','🎓 1re année moyenne','🎓 1st year middle school'], '2am':['🎓 السنة الثانية متوسط','🎓 2e année moyenne','🎓 2nd year middle school'], '3am':['🎓 السنة الثالثة متوسط','🎓 3e année moyenne','🎓 3rd year middle school'], '1as':['🎓 السنة الأولى ثانوي','🎓 1re année secondaire','🎓 1st year secondary school'], '2as':['🎓 السنة الثانية ثانوي','🎓 2e année secondaire','🎓 2nd year secondary school'],
- bem:['🎓 السنة الرابعة متوسط','🎓 4e année moyenne','🎓 4th year middle school'], toArena:['تدرّب أكثر في الساحة','Plus d’entraînement dans l’arène','More practice in the Arena'], print:['اطبع الدرس','Imprimer','Print the lesson']
+ bem:['🎓 السنة الرابعة متوسط','🎓 4e année moyenne','🎓 4th year middle school'], toArena:['تدرّب أكثر في الساحة','Plus d’entraînement dans l’arène','More practice in the Arena'], wa:['تحدَّ صديقك على واتساب','Défie un ami sur WhatsApp','Challenge a friend on WhatsApp'], vs:['صديقك جمع {n} في هذا التدريب. هل تغلبه؟','Ton ami a eu {n} à cet exercice. Feras-tu mieux ?','Your friend scored {n} here. Can you beat that?'], msg:['جبت {n} في هذا الدرس، تقدر تغلبني؟','J’ai eu {n} à cette leçon, tu peux me battre ?','I got {n} in this lesson. Can you beat me?'], print:['اطبع الدرس','Imprimer','Print the lesson']
 };
 const I = {ar:0, fr:1, en:2};
 let lang = 'ar'; try { const s = localStorage.getItem('md-lang'); if (s in I) lang = s; } catch (e) {}
@@ -49,6 +49,7 @@ function formula(f){
   : p[0] === '*' ? `<span class="k u">${p.slice(1)}</span>` : `<span class="k">${p}</span>`).join('')}</div>`;
 }
 
+const VS = (() => { const m = location.hash.match(/^#vs=(\d{1,2})$/), n = (D.write || []).length + (D.choose || []).length; return m && +m[1] <= n ? `${+m[1]}/${n}` : ''; })();
 function page(){
  const nx = nextLesson();
  const longT = D.title.length > 22 ? ' long' : '';
@@ -86,8 +87,9 @@ function page(){
 </section>
 <section class="card" id="quiz"><h2><span class="n">5</span><span>${U('s5')}</span></h2>
  <p class="big">${L(D.quizIntro) || U('qI')}</p>
+ ${VS ? `<p class="big"><b>${U('vs', VS)}</b></p>` : ''}
  <div id="qs"></div>
- <div class="score" id="score" hidden><b id="sc"></b><span id="scT"></span><button class="btn sec" id="again">${U('again')}</button></div>
+ <div class="score" id="score" hidden><b id="sc"></b><span id="scT"></span><button class="btn sec" id="again">${U('again')}</button><button class="btn" id="wa">${U('wa')}</button></div>
  <div class="tick" id="tick">${U('doneT')}</div>
 </section>
 ${nx ? `<a class="card next" href="../${nx.id}/"><span><small>${U('next')}</small><b>${nx.t}</b></span><svg class="ic flip" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>`
@@ -110,6 +112,7 @@ function drawQuiz(){
  (D.choose || []).forEach((_,i) => answers['c'+i] && showC(i));
  total();
 }
+const book = (k, q, a, o) => window.MD_ERR && MD_ERR.add({i:`l:${ID}:${k}`, u:`lessons/${ID}/`, n:D.title, q, a, ...(o ? {o} : {})});
 function showW(i){
  const r = answers['w'+i], q = D.write[i], fb = document.getElementById('fb'+i);
  fb.className = 'fb ' + (r.ok ? 'ok' : 'no');
@@ -147,16 +150,17 @@ document.addEventListener('click', e => {
  const l = e.target.closest('[data-l]');
  if (l) { lang = l.dataset.l; try { localStorage.setItem('md-lang', lang); } catch (x) {} paint(); return; }
  if (e.target.closest('#theme')) { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('md-theme', r.dataset.theme); } catch (x) {} return; }
+ if (e.target.closest('#wa')) { const n = Object.values(answers).filter(a => a.ok).length; open('https://wa.me/?text=' + encodeURIComponent(`${D.title}\n${UI.msg[I[lang]].replace('{n}', document.getElementById('sc').textContent)}\n${location.origin + location.pathname}#vs=${n}`), '_blank', 'noopener'); return; }
  if (e.target.closest('#print')) { print(); return; }
  const c = e.target.closest('[data-check]');
  if (c) { const i = +c.dataset.check, v = document.getElementById('in'+i).value; if (!v.trim()) return;
-  typed[i] = v; answers['w'+i] = {ok: D.write[i].ok.some(a => norm(a) === norm(v))}; showW(i); total(); return; }
+  typed[i] = v; answers['w'+i] = {ok: D.write[i].ok.some(a => norm(a) === norm(v))}; if (!answers['w'+i].ok) book('w'+i, D.write[i].q, esc(D.write[i].show || D.write[i].ok[0])); showW(i); total(); return; }
  const m = e.target.closest('[data-mc]');
- if (m && !m.disabled) { const i = +m.dataset.mc, j = +m.dataset.j; answers['c'+i] = {j, ok: j === D.choose[i].a}; showC(i); total(); return; }
+ if (m && !m.disabled) { const i = +m.dataset.mc, j = +m.dataset.j; answers['c'+i] = {j, ok: j === D.choose[i].a}; if (j !== D.choose[i].a) book('c'+i, D.choose[i].s, esc(D.choose[i].o[D.choose[i].a]), D.choose[i].o.map(esc)); showC(i); total(); return; }
  if (e.target.closest('#again')) { for (const k in answers) delete answers[k]; for (const k in typed) delete typed[k]; drawQuiz(); document.getElementById('in0')?.focus(); }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id?.startsWith('in')) document.querySelector(`[data-check="${e.target.id.slice(2)}"]`)?.click(); });
 
 try { const th = localStorage.getItem('md-theme'); if (th) document.documentElement.dataset.theme = th; else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'; } catch (e) {}
-paint();
+paint(); if (VS) document.getElementById('quiz').scrollIntoView();
 })();
