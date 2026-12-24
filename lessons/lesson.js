@@ -24,7 +24,7 @@ const I = {ar:0, fr:1, en:2};
 let lang = 'ar'; try { const s = localStorage.getItem('md-lang'); if (s in I) lang = s; } catch (e) {}
 // In Arabic text, isolate each English run so the sentence keeps its right-to-left order.
 const bidi = s => lang === 'ar' && typeof s === 'string' && /[؀-ۿ]/.test(s) && !/<[a-z]/i.test(s)
- ? s.replace(/[A-Za-z][A-Za-z0-9'’…\/+\-–, ]*[A-Za-z0-9'’…]|[A-Za-z]/g, m => `<bdi dir="ltr">${m}</bdi>`) : s;
+ ? s.replace(/(: )([A-Za-z][^؀-ۿ.:"()←]*(?:, [^؀-ۿ.:"(),←]+){3,})\.?$|"[A-Za-z][^"؀-ۿ]*"|[A-Za-z][A-Za-z0-9'’…\/+\-–, ]*(?:→ [A-Za-z][A-Za-z0-9'’…\/+\-–, ]*)+[A-Za-z0-9'’…]|[A-Za-z][A-Za-z0-9'’…\/+\-–, ]*[A-Za-z0-9'’…][!?]?|[A-Za-z]/g, (m, c, l) => l ? `${c}<bdi dir="ltr" class="wl">${l}</bdi>` : `<bdi dir="ltr">${m}</bdi>`).replace(/→(?![^<]*<\/bdi>)/g, '←') : s; // right-to-left: the arrow points left
 const L = a => bidi(a == null ? '' : Array.isArray(a) ? (a[I[lang]] ?? a[0] ?? '') : a);
 const U = (k, n) => bidi(String(UI[k][I[lang]] ?? UI[k][0]).replace('{n}', n));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

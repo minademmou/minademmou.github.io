@@ -3,7 +3,7 @@
 (() => {
 const E = window.EXAM;
 const UI = {
- back:['رجوع','Retour','Back'], text:['النص','Le texte','The text'],
+ back:['رجوع','Retour','Back'], text:['النص','Le texte','The text'], close:['أغلق','Fermer','Close'],
  intro:['أجب على الورقة أو في رأسك، ثم افتح الحل لكل سؤال. أسئلة الصواب والخطأ والاختيار تُصحَّح فورًا.','Réponds sur papier ou dans ta tête, puis ouvre la correction. Vrai/faux et QCM sont corrigés tout de suite.','Answer on paper or in your head, then open the key. True/false and multiple choice are marked at once.'],
  show:['أظهر الحل','Voir la correction','Show the key'], hide:['أخفِ الحل','Cacher','Hide the key'],
  auto:['علامتك في أسئلة الاختيار: {n} من {t}','Ta note aux questions à choix : {n} sur {t}','Your mark on choice questions: {n} of {t}'],
@@ -48,6 +48,21 @@ function item(it, pi, ii){
    return `<li><span>${s}</span><span class="tfb">${['T','F'].map(v => `<button data-c="${sid}" data-v="${v}" data-a="${a}"${p!=null?' disabled':''} class="${p!=null ? (v===a?'ok':(p===v?'no':'')) : ''}">${v}</button>`).join('')}</span></li>`; }).join('')}</ol></li>`;
  return `<li><p class="en"><b>${it.t}</b>${pts}</p>${it.q ? `<div class="en q">${it.q}</div>` : ''}${key(it.a)}</li>`;
 }
+// Phones: once the text is off the screen, a button opens it over the question; closing returns to the same place
+const fx = document.createElement('button'), sh = document.createElement('div'); let shOpen = false;
+fx.className = 'fxt'; fx.hidden = true; sh.className = 'fxs'; sh.hidden = true; document.body.append(fx, sh);
+const paras = () => E.text.paras.map((p,i) => `<p><b class="pn">§${i+1}</b> ${p}</p>`).join('');
+const fxShow = () => { const t = document.getElementById('etxt'); fx.hidden = shOpen || !t || t.getBoundingClientRect().bottom > 120; };
+const fxPaint = () => { fx.innerHTML = `${ic('M12 7v13M12 7c-2-2-5-2.500-9-2.500V17c4 0 7 .5 9 3 2-2.500 5-3 9-3V4.500c-4 0-7 .5-9 2.500z')}<span>${T(UI.text)}</span>`; fxShow(); };
+function fxOpen(){
+ shOpen = true; sh.innerHTML = `<div class="fxb" role="dialog" aria-modal="true" aria-label="${T(UI.text)}"><div class="fxh"><b class="en">${E.text.title}</b><button data-fxc>${T(UI.close)}</button></div><div class="en text exam-text fxp" tabindex="0">${paras()}</div></div>`;
+ sh.hidden = false; document.documentElement.classList.add('fxon'); fxShow(); sh.querySelector('[data-fxc]').focus({preventScroll:true});
+ MD_LAYER.open(() => { shOpen = false; sh.hidden = true; document.documentElement.classList.remove('fxon'); fxShow(); fx.focus({preventScroll:true}); });
+}
+fx.addEventListener('click', fxOpen);
+sh.addEventListener('click', e => { if (e.target === sh || e.target.closest('[data-fxc]')) MD_LAYER.back(); });
+document.addEventListener('keydown', e => { if (!shOpen) return; if (e.key === 'Escape') MD_LAYER.back(); if (e.key === 'Tab') { e.preventDefault(); (document.activeElement.matches('.fxp') ? sh.querySelector('[data-fxc]') : sh.querySelector('.fxp')).focus(); } });
+addEventListener('scroll', fxShow, {passive:true}); addEventListener('resize', fxShow);
 function autoScore(){
  let n = 0, t = 0;
  E.parts.forEach((p,pi) => p.items.forEach((it,ii) => {
@@ -75,7 +90,7 @@ function paint(){
  <section class="uhead"><span class="chip">🎓 ${T(E.stream)}</span> <span class="chip">⏱ ${E.time || '2h30'}</span><h1 class="en">${E.title}</h1>${mode ? "" : `<p class="tip">🧭 ${T(UI.intro)}</p>`}
   <div class="exb"><a class="ub" href="../../files/exams/${E.id}_Paper.pdf" download>${ic(DL)} ${T(UI.pdf)}</a><a class="ub" href="../../files/exams/${E.id}_Key.pdf" download>${ic(DL)} ${T(UI.pdfk)}</a><button class="ub pri" data-mode>${mode ? T(UI.mkOff) : T(UI.mk)}</button></div>
   ${mode ? `<p class="tip">${T(UI.mkI)}</p>` : vs !== null && vs <= sc.t ? `<p class="tip vsb">${T(UI.vs).replace('{n}', vs).replace('{t}', sc.t)}${sc.n > vs ? ` <b>${T(UI.won)}</b>` : ''}</p>` : ''}</section>
- <section class="card">${mode ? `<details><summary><b>${T(UI.text)}</b></summary>` : ""}<h2>📖 ${T(UI.text)} · <span class="en">${E.text.title}</span></h2><div class="en text exam-text">${E.text.paras.map((p,i) => `<p><b class="pn">§${i+1}</b> ${p}</p>`).join('')}</div>${mode ? '</details>' : ''}</section>
+ <section class="card" id="etxt">${mode ? `<details><summary><b>${T(UI.text)}</b></summary>` : ""}<h2>📖 ${T(UI.text)} · <span class="en">${E.text.title}</span></h2><div class="en text exam-text">${paras()}</div>${mode ? '</details>' : ''}</section>
  ${E.parts.map((p,pi) => `<section class="card"><h2 class="en">${p.h}</h2><ol class="exl2 exam-q">${p.items.map((it,ii) => item(it,pi,ii)).join('')}</ol></section>`).join('')}
  ${mode ? '' : `<section class="card qscore" aria-live="polite"><span>${T(UI.auto).replace('{n}', sc.n).replace('{t}', sc.t)}</span>${best ? `<p>${T(UI.best).replace('{n}', best).replace('{t}', sc.t)}</p>` : ''}${Object.keys(picked).length ? `<div class="exb"><button class="ub pri" data-wa>${T(UI.wa)}</button><button class="ub" data-again>${T(UI.again)}</button></div>` : ''}</section>`}
  <section class="card"><h2 class="en">${E.writing.h || 'Part Two: Written Expression (05 pts)'}</h2>${E.writing.topics.map(t => `<p class="en">${t}</p>`).join('')}
@@ -84,6 +99,7 @@ function paint(){
  <p class="mute">${T(E.pdf ? UI.keyBy : UI.mine)}</p>
  <a class="ub big backb" href="${E.back}">${ic(BACK).replace('class="ic"','class="ic flip"')} ${T(UI.back)}</a>
 </main>`;
+ fxPaint();
 }
 document.addEventListener('click', e => {
  const l = e.target.closest('[data-l]'); if (l) { lang = l.dataset.l; try { localStorage.setItem('md-lang', lang); } catch (x) {} keepKeys(() => {}); return; }

@@ -279,7 +279,7 @@ function rw(list,idx,done){
  <input type="text" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${u("ph")}">
  <div class="row"><button class="go" id="chk">${u("check")}</button><button id="show">${u("show")}</button><button id="nx">${u("next")}</button></div>
  <div class="fb" id="fb"></div>`;
- const inp=$("#ans"),fb=$("#fb");inp.value=start+" ";inp.focus();
+ const inp=$("#ans"),fb=$("#fb");inp.value=start+" ";if(!matchMedia("(pointer:coarse)").matches)inp.focus({preventScroll:true});
  const model=capFix(ans[0],a,start);
  const tell=(ok)=>{fb.className="fb "+(ok?"ok":"no");fb.innerHTML=`<b>${ok?u("ok10"):u("notyet")}</b> ${u("model")} <i>${esc(model)}</i><div class="hint">${u("rule")} <span class="en">${esc(tip)}</span> ${ar?`<span class="ar">· ${esc(ar)}</span>`:""}</div>`};
  let tried=false;
@@ -469,7 +469,7 @@ const h=(location.hash||"").slice(1).split("-");if(D[h[0]])unit=h[0];if(["read",
 chrome();run();
 }
 </script>
-<script src="../assets/sidebar.js?v=747efaf1"></script>
+<script src="../assets/sidebar.js?v=d35be275"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ff8ab38763de4cad9e555119818681f2"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

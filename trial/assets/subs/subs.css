@@ -1,8 +1,0 @@
-/* small Arabic line under English text (EN mode) */
-.sub-ar{display:block;direction:rtl;unicode-bidi:isolate;text-align:left;margin-top:2px;font:600 .72em/1.55 Cairo,sans-serif;font-size:max(12px,.72em);color:inherit!important;opacity:.78;letter-spacing:0;text-decoration:none;text-transform:none}
-.sub-ar.mid{text-align:center}
-.sub-w{display:inline-block;min-width:0}
-@media print{.sub-ar{opacity:1}}
-
-.chip:has(>.sub-ar){display:inline-block;vertical-align:top;line-height:1.35;border-radius:18px;padding-block:5px}
-[lang=en] .text:has(.sub-ar)+.ua{display:none} /* full lines are there, the Arabic summary is not needed */
