@@ -9,8 +9,8 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#231938">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
-<link rel="stylesheet" href="../lessons/lesson.css?v=d08cc2d0">
-<link rel="stylesheet" href="../units/unit.css?v=1a33c527">
+<link rel="stylesheet" href="../lessons/lesson.css?v=9b278716">
+<link rel="stylesheet" href="../units/unit.css?v=ba2f7003">
 <link rel="stylesheet" href="../assets/sidebar.css?v=ac26db16">
 <style>
 .pform{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:end}
@@ -34,6 +34,15 @@
 .bar2{height:10px;flex:1 1 220px;border-radius:99px;background:var(--line);overflow:hidden}
 .bar2 i{display:block;height:100%;background:var(--acc);transition:width .4s}
 @media (max-width:560px){.wk{grid-template-columns:auto minmax(0,1fr)}.chk{grid-column:1/-1}}
+.wk-o{display:none}
+@media screen and (max-width:900px){
+.weeks{gap:8px}.wk{grid-template-columns:auto minmax(0,1fr) 44px;padding:14px}.wk.now>div{grid-column:2/-1}.wk .chk{grid-column:1/-1;min-height:44px}
+.wk-o{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--accl);color:var(--acc);cursor:pointer}
+.wk-o svg{transition:transform .25s}.wk.open .wk-o svg{transform:rotate(180deg)}
+.wk:not(.now):not(.open){padding:8px 12px;align-items:center;cursor:pointer}
+.wk:not(.now):not(.open) :is(ul,.chk){display:none}.wk:not(.now):not(.open) .dates{margin:0}
+.wk.done h3::after{content:' ✓';color:var(--ok)}
+}
 @media print{.bar,.pform,.chk,.msb{display:none!important}.wk{box-shadow:none;border:1px solid #ccc}}
 </style>
 </head>
@@ -58,6 +67,7 @@ const UI = {
  r3:['راجع البطاقات التي قلت فيها "لا أعرفها"','Revois les cartes « Je ne sais pas »','Go over the cards you marked "Not yet"'],
  open:['افتح الوحدة','Ouvrir l’unité','Open the unit'], mocks:['المواضيع التجريبية','Sujets blancs','Mock exams'],
  done:['أنهيته ✓','Terminé ✓','Done ✓'], prog:['أنهيت {d} من {w}','{d} semaines sur {n} terminées','{d} of {n} weeks done'],
+ det:['تفاصيل الأسبوع','Détails de la semaine','Details of week'],
  now:['هذا الأسبوع','Cette semaine','This week'], over:['انتهى الوقت. بالتوفيق في الامتحان! 🍀','Le temps est écoulé. Bonne chance ! 🍀','Time is up. Good luck in the exam! 🍀'],
  print:['اطبع الخطة','Imprimer le plan','Print the plan'], home:['الرئيسية','Accueil','Home'],
  bem:['BEM · السنة الرابعة متوسط','BEM · 4e année moyenne','BEM · 4th year middle school']
@@ -76,11 +86,14 @@ let lang = I[get('md-lang')] !== undefined ? get('md-lang') : 'ar';
 const T = a => Array.isArray(a) ? a[I[lang]] : a;
 let who = get('md-pick') === 'bem' || (!get('md-pick') && get('md-level') === 'bem') ? 'bem' : /^\d/.test(get('md-pick')) ? '' : (get('md-stream6') || 'se');
 let date = get('md-plan-date') || EXAMS[who === 'bem' ? 'bem' : 'bac'];
+const opened = new Set(); // weeks unfolded on a phone
 let done = {}; try { done = JSON.parse(get('md-plan-done') || '{}'); } catch (e) {}
 // Arabic number agreement for weeks: 1 أسبوع · 2 أسبوعان · 3–10 أسابيع · 11+ أسبوعًا
 const arW = n => n===1 ? 'أسبوع واحد' : n===2 ? 'أسبوعان' : (n>=3 && n<=10) ? n + ' أسابيع' : n + ' أسبوعًا';
 const fmt = d => d.toLocaleDateString(lang === 'ar' ? 'ar-DZ' : lang === 'fr' ? 'fr-FR' : 'en-GB', {day:'numeric', month:'long'});
 
+// A tick is saved under the week's own Sunday (se|2026-12-20), so it stays with that week when the plan moves on.
+const iso = d => [d.getFullYear(), d.getMonth()+1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-');
 function build(){ if (!who) return {W:0, weeks:[]};
  const list = who === 'bem' ? UNITS.bem : UNITS[STREAMS.find(s => s[0]===who)[1]];
  const start = new Date(); start.setHours(0,0,0,0); start.setDate(start.getDate() - start.getDay()); // this week's Sunday
@@ -90,13 +103,14 @@ function build(){ if (!who) return {W:0, weeks:[]};
  const rev = W >= 6 ? 2 : W >= 3 ? 1 : 0, study = W - rev, weeks = [];
  for (let i = 0; i < study; i++) { const u = list[Math.min(list.length-1, Math.floor(i * list.length / study))]; weeks.push({u}); }
  for (let i = 0; i < rev; i++) weeks.push({rev:true});
- weeks.forEach((w,i) => { w.from = new Date(start.getTime() + i*7*864e5); w.to = new Date(w.from.getTime() + 6*864e5); });
+ weeks.forEach((w,i) => { const day = n => new Date(start.getFullYear(), start.getMonth(), start.getDate() + n); w.from = day(i*7); w.to = day(i*7 + 6); w.id = who + '|' + iso(w.from); });
  return {W, weeks};
 }
 function paint(){
  const R = document.documentElement; R.lang = lang; R.dir = lang === 'ar' ? 'rtl' : 'ltr';
- const {W, weeks} = build(), key = who + '|' + date;
- const d = weeks.filter((_,i) => done[key + '|' + i]).length;
+ const {W, weeks} = build();
+ const past = weeks.length ? Object.keys(done).filter(k => done[k] && /^\w+\|\d{4}-\d\d-\d\d$/.test(k) && k.startsWith(who + '|') && k < weeks[0].id).length : 0; // finished weeks no longer listed
+ const d = past + weeks.filter(w => done[w.id]).length, n = past + weeks.length;
  const opts = [...(who ? [] : [['', T(UI.pickL)]]), ['bem', T(UI.bem)], ...STREAMS.map(s => [s[0], T(s[2])])];
  document.getElementById('app').innerHTML = `
 <header class="bar">
@@ -114,25 +128,29 @@ function paint(){
   <p class="mute" style="grid-column:1/-1">${T(UI.approx)}</p>
  </section>
  ${!who ? `<section class="card"><p>${T(UI.noPlan)}</p><p><a class="ub" href="../my/#ready">${T(UI.goReady)}</a></p></section>` : !W ? `<section class="card"><p>${T(UI.over)}</p></section>` : `
- <section class="card sum"><b>${T(UI.weeks).replace('{n}', W).replace('{w}', arW(W))}</b><span class="bar2" aria-hidden="true"><i style="width:${Math.round(d/weeks.length*100)}%"></i></span><span>${T(UI.prog).replace('{d}', d).replace('{n}', weeks.length).replace('{w}', arW(weeks.length))}</span></section>
- <ol class="weeks">${weeks.map((w,i) => { const id = key + '|' + i, isDone = !!done[id], now = i === 0;
-  return `<li class="wk${w.rev?' rev':''}${now?' now':''}${isDone?' done':''}"><span class="wk-n">${T(UI.week)}<b>${i+1}</b></span><div>
+ <section class="card sum"><b>${T(UI.weeks).replace('{n}', W).replace('{w}', arW(W))}</b><span class="bar2" aria-hidden="true"><i style="width:${Math.round(d/n*100)}%"></i></span><span>${T(UI.prog).replace('{d}', d).replace('{n}', n).replace('{w}', arW(n))}</span></section>
+ <ol class="weeks">${weeks.map((w,i) => { const id = w.id, isDone = !!done[id], now = i === 0;
+  return `<li class="wk${w.rev?' rev':''}${now?' now':''}${isDone?' done':''}${opened.has(i)?' open':''}"><span class="wk-n">${T(UI.week)}<b>${i+1}</b></span><div>
    <h3>${w.rev ? T(UI.revW) : `<span dir="ltr">${w.u[1]}</span>`}${now ? ` · <small>${T(UI.now)}</small>` : ''}</h3><p class="dates">${fmt(w.from)} – ${fmt(w.to)}</p>
    <ul>${w.rev ? [UI.r1,UI.r2,UI.r3].map(x => `<li>${T(x)}</li>`).join('') + (who!=='bem' ? `<li><a href="../units/sci-ethics/#tests">${T(UI.mocks)}</a></li>` : '')
      : [UI.t1,UI.t2,UI.t3,UI.t4].map(x => `<li>${T(x)}</li>`).join('') + `<li><a href="../units/${w.u[0]}/">${T(UI.open)}</a></li>`}</ul></div>
+   ${now ? '' : `<button class="wk-o" data-o="${i}" aria-expanded="${opened.has(i)}" aria-label="${T(UI.det)} ${i+1}"><svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>`}
    <label class="chk"><input type="checkbox" data-w="${id}"${isDone?' checked':''}> ${T(UI.done)}</label></li>`; }).join('')}</ol>`}
 </main>`;
 }
 document.addEventListener('change', e => {
- if (e.target.id === 'who') { if (!e.target.value) return; who = e.target.value; set('md-pick', who); if (who === 'bem') set('md-level','bem'); else { set('md-level','bac'); set('md-stream6', who); set('md-stream', STREAMS.find(s => s[0]===who)[1]); }
+ if (e.target.id === 'who') { if (!e.target.value) return; opened.clear(); who = e.target.value; set('md-pick', who); if (who === 'bem') set('md-level','bem'); else { set('md-level','bac'); set('md-stream6', who); set('md-stream', STREAMS.find(s => s[0]===who)[1]); }
   if (!get('md-plan-date')) date = EXAMS[who === 'bem' ? 'bem' : 'bac']; paint(); return; }
- if (e.target.id === 'date' && e.target.value) { date = e.target.value; set('md-plan-date', date); paint(); return; }
- const w = e.target.closest('[data-w]'); if (w) { done[w.dataset.w] = w.checked; set('md-plan-done', JSON.stringify(done)); paint(); document.querySelector(`[data-w="${CSS.escape(w.dataset.w)}"]`)?.focus(); }
+ if (e.target.id === 'date' && e.target.value) { opened.clear(); date = e.target.value; set('md-plan-date', date); paint(); return; }
+ const w = e.target.closest('[data-w]'); if (w) { done[w.dataset.w] = w.checked; set('md-plan-done', JSON.stringify(done)); paint(); document.querySelector(`[data-w="${CSS.escape(w.dataset.w)}"]`)?.focus({preventScroll:true}); }
 });
 document.addEventListener('click', e => {
  const l = e.target.closest('[data-l]'); if (l) { lang = l.dataset.l; set('md-lang', lang); paint(); return; }
  if (e.target.closest('#theme')) { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; set('md-theme', r.dataset.theme); return; }
  if (e.target.closest('#print')) print();
+ const k = e.target.closest('.wk:not(.now)'), o = k && k.querySelector('[data-o]');
+ if (o && matchMedia('(max-width:900px)').matches && (!k.classList.contains('open') || e.target.closest('.wk-o,.wk-n,h3,.dates'))) {
+  const on = k.classList.toggle('open'); o.setAttribute('aria-expanded', on); opened[on ? 'add' : 'delete'](+o.dataset.o); }
 });
 try { const th = get('md-theme'); if (th) document.documentElement.dataset.theme = th; else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'; } catch (e) {}
 paint();

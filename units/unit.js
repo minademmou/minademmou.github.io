@@ -197,7 +197,21 @@ function paint(){
  <div class="share"><a class="ub sm" href="https://wa.me/?text=${encodeURIComponent(U.title + ' – Mrs Mina Demmou\n' + location.href.split('#')[0])}" target="_blank" rel="noopener">💬 ${T(UI.shareW)}</a><button class="ub sm" id="cpL">🔗 ${T(UI.copy)}</button><button class="ub sm" id="story">📸 ${T(UI.story)}</button></div>
  <a class="ub big backb" href="${HUB}">${ic(BACK).replace('class="ic"','class="ic flip"')} ${T(UI.back)}</a>
 </main>`;
+ slim();
 }
+
+// Phones: the seven sections stay reachable in one line under the top bar once the big buttons are scrolled away.
+const S2 = document.createElement('nav'); S2.className = 'tabs2'; S2.hidden = true; document.body.append(S2);
+function slim(){
+ S2.setAttribute('aria-label', U.title);
+ S2.innerHTML = TABS.map(k => `<button data-t2="${k}"${k===tab?' aria-current="true"':''}>${T(UI.tabs[k])}</button>`).join('');
+ slimShow(); slimMid();
+}
+function slimShow(){ const off = document.querySelector('.tabs').getBoundingClientRect().bottom < 128; /* 128 = lower edge of the slim bar */ if (off === S2.hidden) { S2.hidden = !off; if (off) slimMid(); } }
+function slimMid(){ const c = S2.querySelector('[aria-current]'); if (c && !S2.hidden) { const a = c.getBoundingClientRect(), b = S2.getBoundingClientRect(); S2.scrollLeft += a.left + a.width/2 - b.left - b.width/2; } }
+addEventListener('scroll', slimShow, {passive:true}); addEventListener('resize', slimShow);
+S2.addEventListener('click', e => { const b = e.target.closest('[data-t2]'); if (!b) return; setTab(b.dataset.t2);
+ scrollTo({top: document.getElementById('panel').getBoundingClientRect().top + scrollY - 136, behavior:'instant'}); slimShow(); slimMid(); S2.querySelector('[aria-current]').focus({preventScroll:true}); });
 
 function setTab(k, focus){
  tab = k; history.replaceState(null, '', '#' + k); paint();
