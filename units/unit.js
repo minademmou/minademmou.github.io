@@ -156,7 +156,7 @@ const P = {
   const row = (q,i) => { const ok = QDONE && QA[i] != null && (q.k==='mc' ? QA[i]===q.a : norm(QA[i])===norm(q.a));
    const res = QDONE ? `<p class="qres ${ok?'ok':'no'}">${ok ? '✓ '+T(UI.right) : '✗ '+T(UI.wrongIs)+' <span class="'+(q.k==='mc'?'':'en')+'">'+q.a+'</span>'}</p>` : '';
    if (q.k==='mc') return `<li class="qz"><p>${T(UI.qMean)} <b class="en">${q.q}</b>${lang==='ar'?'؟':' ?'}</p><div class="qopts">${q.o.map(o => `<button data-qi="${i}" data-qv="${o.replace(/"/g,'&quot;')}" aria-pressed="${QA[i]===o}"${QDONE?' disabled':''}>${o}</button>`).join('')}</div>${res}</li>`;
-   return `<li class="qz"><p class="en">${q.q}</p><input class="qin en" data-qt="${i}" value="${(QA[i]||'').replace(/"/g,'&quot;')}" placeholder="${T(UI.qType)}" autocomplete="off" spellcheck="false"${QDONE?' disabled':''} dir="ltr">${res}</li>`; };
+   return `<li class="qz"><p class="en" id="ql${i}">${q.q}</p><input class="qin en" aria-labelledby="ql${i}" data-qt="${i}" value="${(QA[i]||'').replace(/"/g,'&quot;')}" placeholder="${T(UI.qType)}" autocomplete="off" spellcheck="false"${QDONE?' disabled':''} dir="ltr">${res}</li>`; };
   return `<section class="card"><p>${T(UI.qIntro)}</p>${best ? `<p class="mute">${T(UI.best).replace('{n}',best)}</p>` : ''}</section>`
    + (QDONE ? `<section class="card qscore" aria-live="polite"><span>${T(UI.yourMark)}</span><b>${score}/20</b><p>${T(score>=18?UI.m18:score>=12?UI.m12:UI.m0)}</p></section>` : '')
    + `<section class="card"><ol class="qlist">${QZ.map(row).join('')}</ol>${QDONE ? `<button class="ub big" id="qAgain">${T(UI.again)}</button>` : `<button class="ub big" id="qMark">${T(UI.mark)}</button>`}</section>`;

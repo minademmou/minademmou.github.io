@@ -105,8 +105,8 @@ ${nx ? `<a class="card next" href="../${nx.id}/"><span><small>${U('next')}</smal
 }
 
 function drawQuiz(){
- let h = (D.write || []).map((q,i) => `<div class="q"><p class="en s">${q.q}</p>
-  <div class="row"><input type="text" id="in${i}" placeholder="${esc(q.ph || '')}" autocomplete="off" spellcheck="false" value="${esc(typed[i] ?? '')}"><button class="btn" data-check="${i}">${U('check')}</button></div>
+ let h = (D.write || []).map((q,i) => `<div class="q"><p class="en s" id="ql${i}">${q.q}</p>
+  <div class="row"><input type="text" id="in${i}" aria-labelledby="ql${i}" placeholder="${esc(q.ph || '')}" autocomplete="off" spellcheck="false" value="${esc(typed[i] ?? '')}"><button class="btn" data-check="${i}">${U('check')}</button></div>
   <div class="fb" id="fb${i}"></div></div>`).join('');
  h += (D.choose || []).map((q,i) => `<div class="q"><p class="en s">${q.s}</p><div class="opts">${q.o.map((o,j) => `<button data-mc="${i}" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="fb" id="fm${i}"></div></div>`).join('');
  document.getElementById('qs').innerHTML = h;

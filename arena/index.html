@@ -48,6 +48,18 @@ nav button{display:flex;flex-direction:column;align-items:flex-start;text-align:
 nav button small{font-weight:400;color:var(--mute);font-size:13px}
 nav button[aria-pressed=true]{background:var(--pd);color:#fff;border-color:var(--pd)}
 nav button[aria-pressed=true] small{color:#E9DDFB}
+@media (max-width:640px){
+header{padding-top:12px}
+.top{justify-content:space-between;gap:10px}
+.home{order:-2}.lang{order:-1}
+.top>div:not([class]){flex:1 1 100%}
+.brand{font-size:24px;line-height:1.2}[dir=rtl] .brand{text-align:right}header h1{font-size:30px}.sub{margin:4px 0 0}
+.stats{flex:1 1 100%;flex-wrap:nowrap;gap:8px;margin:0 0 14px}
+.stat{flex:1 1 auto;min-width:min-content;display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 6px;font-size:14px}.stat b{font-size:20px}
+.units{flex-wrap:nowrap;gap:6px}.units button{flex:1 1 auto;min-width:min-content;padding:8px 6px;font-size:15px;line-height:1.25}
+nav{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+}
+@media (max-width:345px){.units{gap:4px}.units button{padding:8px 4px;font-size:14px}}
 </style>
 <header>
  <div class="top">
@@ -126,7 +138,7 @@ const U={
  h1:["ساحة تدريب البكالوريا","Arène d’anglais du Bac","Bac English Arena"],
  nb:["هذه اللعبة من مستوى البكالوريا. لمستواك:","Ce jeu est de niveau Bac. Pour ton niveau :","This game is at Bac level. For your level:"],nb1:["تحدّي اليوم","Défi du jour","Daily challenge"],
  hsub:["تدرّب كأنك في البكالوريا، والتصحيح فوري.","Entraîne-toi comme au Bac. Chaque réponse est corrigée tout de suite.","Train like the Bac. Every answer is checked at once."],
- xp:["نقاط","points","XP"],streak:["متتالية","série","streak"],best:["أفضل سباق","meilleur sprint","best sprint"],back:["رجوع →","← Retour","← Back"],
+ xp:["نقاط","points","XP"],streak:["متتالية","série","streak"],best:["أفضل سباق","meilleur sprint","best sprint"],back:["→ رجوع","← Retour","← Back"],
  civ:["الحضارات القديمة","Civilisations anciennes","Ancient Civilizations"],eth:["أخلاقيات العمل","Éthique des affaires","Ethics in Business"],
  edu:["التعليم في العالم","L’éducation dans le monde","Education in the World"],saf:["Safety First","Safety First","Safety First"],ast:["علم الفلك","Astronomie","Astronomy"],
  m_read:["فهم النص","Compréhension écrite","Reading"],s_read:["نص وأسئلة مثل البكالوريا","texte et questions du Bac","a text with Bac questions"],
@@ -276,7 +288,7 @@ function rw(list,idx,done){
  <div class="bar"><i style="width:${idx/list.length*100}%"></i></div>
  <div class="ab"><span class="tag">a)</span></div><p class="a">${esc(a)}</p>
  <label for="ans" class="ab"><span class="tag">b)</span> <span class="start">${esc(start)} …</span></label>
- <input type="text" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${u("ph")}">
+ <input type="text" id="ans" aria-label="${u("ph")}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${u("ph")}">
  <div class="row"><button class="go" id="chk">${u("check")}</button><button id="show">${u("show")}</button><button id="nx">${u("next")}</button></div>
  <div class="fb" id="fb"></div>`;
  const inp=$("#ans"),fb=$("#fb");inp.value=start+" ";if(!matchMedia("(pointer:coarse)").matches)inp.focus({preventScroll:true});
@@ -469,7 +481,7 @@ const h=(location.hash||"").slice(1).split("-");if(D[h[0]])unit=h[0];if(["read",
 chrome();run();
 }
 </script>
-<script src="../assets/sidebar.js?v=d35be275"></script>
+<script src="../assets/sidebar.js?v=91402de1"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ff8ab38763de4cad9e555119818681f2"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
