@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revision plan – Mrs Mina Demmou</title>
+<link rel="canonical" href="https://minademmou.github.io/plan/">
+<link rel="icon" href="../assets/badge.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#231938">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../lessons/lesson.css?v=d08cc2d0">
+<link rel="stylesheet" href="../units/unit.css?v=1a33c527">
+<link rel="stylesheet" href="../assets/sidebar.css?v=ac26db16">
+<style>
+.pform{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:end}
+.pform label{display:flex;flex-direction:column;gap:6px;font-weight:700}
+.pform select,.pform input{min-height:46px;padding:0 12px;border:2px solid var(--line);border-radius:14px;background:var(--card);font:inherit;color:inherit}
+.weeks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.wk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start;padding:16px 18px;border-radius:20px;background:var(--card);box-shadow:var(--sh)}
+.wk.now{outline:3px solid var(--acc)}
+.wk.done{opacity:.6}
+.wk-n{display:grid;place-items:center;min-width:64px;min-height:56px;padding:6px 8px;border-radius:16px;background:var(--accl);color:var(--acc);font:700 14px Cairo,'Fredoka',sans-serif;text-align:center;line-height:1.15}
+.wk-n b{font:700 22px 'Fredoka',sans-serif}
+.wk.rev .wk-n{background:var(--frame);color:#fff}
+.wk h3{margin:0 0 2px;font-size:18px}
+.wk .dates{margin:0 0 8px;color:var(--mute);font-weight:600;font-size:14px}
+.wk ul{margin:0;padding-inline-start:20px}
+.wk li{margin:2px 0}
+.wk a{color:var(--acc);font-weight:700}
+.chk{display:flex;align-items:center;gap:6px;font-weight:700;white-space:nowrap;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--acc)}
+.sum{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.bar2{height:10px;flex:1 1 220px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar2 i{display:block;height:100%;background:var(--acc);transition:width .4s}
+@media (max-width:560px){.wk{grid-template-columns:auto minmax(0,1fr)}.chk{grid-column:1/-1}}
+@media print{.bar,.pform,.chk,.msb{display:none!important}.wk{box-shadow:none;border:1px solid #ccc}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(() => {
+const UI = {
+ title:['خطة المراجعة','Plan de révision','Revision plan'],
+ lead:['اختر مستواك وتاريخ امتحانك، فيوزّع الموقع وحداتك على الأسابيع المتبقية. الأسبوعان الأخيران للمراجعة العامة والمواضيع التجريبية.','Choisis ton niveau et la date de ton examen : le site répartit tes unités sur les semaines qui restent. Les deux dernières semaines sont pour la révision générale et les sujets blancs.','Choose your level and exam date: the site spreads your units over the weeks left. The last two weeks are for general revision and mock exams.'],
+ pickL:['اختر','Choisis','Choose'], noPlan:['هذه الخطة لتلاميذ شهادة المتوسط والبكالوريا. لمستواك، شاهد ما أنجزته وبماذا تبدأ:','Ce plan est pour le BEM et le Bac. Pour ton niveau, vois où tu en es et par quoi commencer :','This plan is for the BEM and the Bac. For your level, see where you are and what to start with:'], goReady:['هل أنا جاهز؟','Suis-je prêt ?','Am I ready?'],
+ level:['المستوى والشعبة','Niveau et filière','Level and stream'], date:['تاريخ الامتحان','Date de l’examen','Exam date'],
+ approx:['تاريخ تقريبي حتى تعلن الوزارة التاريخ الرسمي.','Date approximative jusqu’à l’annonce officielle.','Approximate date until the official one is announced.'],
+ week:['الأسبوع','Semaine','Week'], weeks:['باقي {w}','{n} semaines restantes','{n} weeks left'],
+ unitW:['{u}','{u}','{u}'], revW:['مراجعة عامة','Révision générale','General revision'],
+ t1:['الأحد–الإثنين: "الدرس" و"المفردات" (مع البطاقات)','Dim–lun : « Leçon » et « Vocabulaire » (avec les cartes)','Sun–Mon: "Lesson" and "Vocabulary" (with flashcards)'],
+ t2:['الثلاثاء–الأربعاء: "القواعد" ودروسها الكاملة','Mar–mer : « Grammaire » et ses leçons','Tue–Wed: "Grammar" and its full lessons'],
+ t3:['الخميس: "التمارين" ثم "اختبر نفسك"','Jeu : « Exercices » puis « Teste-toi »','Thu: "Exercises" then "Test yourself"'],
+ t4:['الجمعة–السبت: فقرة كتابية واحدة + راحة','Ven–sam : un paragraphe écrit + repos','Fri–Sat: one written paragraph + rest'],
+ r1:['أعد "اختبر نفسك" في كل الوحدات','Refais « Teste-toi » dans toutes les unités','Redo "Test yourself" in every unit'],
+ r2:['حلّ موضوعًا تجريبيًا كاملًا في ساعتين ونصف','Fais un sujet blanc complet en 2h30','Do a full mock exam in 2h30'],
+ r3:['راجع البطاقات التي قلت فيها "لا أعرفها"','Revois les cartes « Je ne sais pas »','Go over the cards you marked "Not yet"'],
+ open:['افتح الوحدة','Ouvrir l’unité','Open the unit'], mocks:['المواضيع التجريبية','Sujets blancs','Mock exams'],
+ done:['أنهيته ✓','Terminé ✓','Done ✓'], prog:['أنهيت {d} من {w}','{d} semaines sur {n} terminées','{d} of {n} weeks done'],
+ now:['هذا الأسبوع','Cette semaine','This week'], over:['انتهى الوقت. بالتوفيق في الامتحان! 🍀','Le temps est écoulé. Bonne chance ! 🍀','Time is up. Good luck in the exam! 🍀'],
+ print:['اطبع الخطة','Imprimer le plan','Print the plan'], home:['الرئيسية','Accueil','Home'],
+ bem:['BEM · السنة الرابعة متوسط','BEM · 4e année moyenne','BEM · 4th year middle school']
+};
+const STREAMS = [['se','sci',['Bac · علوم تجريبية','Bac · Sciences expérimentales','Bac · Experimental sciences']],['m','sci',['Bac · رياضيات','Bac · Mathématiques','Bac · Mathematics']],['tm','sci',['Bac · تقني رياضي','Bac · Technique mathématique','Bac · Technical maths']],['ge','sci',['Bac · تسيير واقتصاد','Bac · Gestion et économie','Bac · Management & economics']],['lp','lit',['Bac · آداب وفلسفة','Bac · Lettres et philosophie','Bac · Letters & philosophy']],['fl','lit',['Bac · لغات أجنبية','Bac · Langues étrangères','Bac · Foreign languages']]];
+const UNITS = {
+ sci:[['sci-ethics','Ethics in Business'],['sci-safety','Safety First'],['sci-astronomy','Astronomy'],['sci-family','We Are a Family']],
+ lit:[['lit-ancient','Ancient Civilizations'],['lit-ethics','Ethics in Business'],['lit-education','Education in the World'],['lit-family','We Are a Family']],
+ bem:[['bem-1','Landmarks & Figures'],['bem-2','Personality & Experiences'],['bem-3','Community & Citizenship']]
+};
+const EXAMS = {bac:'2027-06-06', bem:'2027-05-18'}; // approximate (same as the home page)
+const I = {ar:0, fr:1, en:2};
+const get = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
+const set = (k,v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+let lang = I[get('md-lang')] !== undefined ? get('md-lang') : 'ar';
+const T = a => Array.isArray(a) ? a[I[lang]] : a;
+let who = get('md-pick') === 'bem' || (!get('md-pick') && get('md-level') === 'bem') ? 'bem' : /^\d/.test(get('md-pick')) ? '' : (get('md-stream6') || 'se');
+let date = get('md-plan-date') || EXAMS[who === 'bem' ? 'bem' : 'bac'];
+let done = {}; try { done = JSON.parse(get('md-plan-done') || '{}'); } catch (e) {}
+// Arabic number agreement for weeks: 1 أسبوع · 2 أسبوعان · 3–10 أسابيع · 11+ أسبوعًا
+const arW = n => n===1 ? 'أسبوع واحد' : n===2 ? 'أسبوعان' : (n>=3 && n<=10) ? n + ' أسابيع' : n + ' أسبوعًا';
+const fmt = d => d.toLocaleDateString(lang === 'ar' ? 'ar-DZ' : lang === 'fr' ? 'fr-FR' : 'en-GB', {day:'numeric', month:'long'});
+
+function build(){ if (!who) return {W:0, weeks:[]};
+ const list = who === 'bem' ? UNITS.bem : UNITS[STREAMS.find(s => s[0]===who)[1]];
+ const start = new Date(); start.setHours(0,0,0,0); start.setDate(start.getDate() - start.getDay()); // this week's Sunday
+ const end = new Date(date + 'T08:00:00');
+ const W = Math.floor((end - start) / (7*864e5));
+ if (W < 1) return {W:0, weeks:[]};
+ const rev = W >= 6 ? 2 : W >= 3 ? 1 : 0, study = W - rev, weeks = [];
+ for (let i = 0; i < study; i++) { const u = list[Math.min(list.length-1, Math.floor(i * list.length / study))]; weeks.push({u}); }
+ for (let i = 0; i < rev; i++) weeks.push({rev:true});
+ weeks.forEach((w,i) => { w.from = new Date(start.getTime() + i*7*864e5); w.to = new Date(w.from.getTime() + 6*864e5); });
+ return {W, weeks};
+}
+function paint(){
+ const R = document.documentElement; R.lang = lang; R.dir = lang === 'ar' ? 'rtl' : 'ltr';
+ const {W, weeks} = build(), key = who + '|' + date;
+ const d = weeks.filter((_,i) => done[key + '|' + i]).length;
+ const opts = [...(who ? [] : [['', T(UI.pickL)]]), ['bem', T(UI.bem)], ...STREAMS.map(s => [s[0], T(s[2])])];
+ document.getElementById('app').innerHTML = `
+<header class="bar">
+ <a class="back" href="../" aria-label="${T(UI.home)}"><svg class="ic flip" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><img src="../assets/badge.png" width="40" height="40" alt=""><span>Mrs Mina</span></a>
+ <div class="tools"><div class="lang" role="group" aria-label="Language">${[['ar','ع'],['fr','FR'],['en','EN']].map(([k,n]) => `<button class="${k===lang?'on':''}" data-l="${k}" aria-pressed="${k===lang}">${n}</button>`).join('')}</div>
+ <button class="rnd" id="theme" aria-label="Light / dark"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></button></div>
+</header>
+<main class="wrap">
+ <nav class="crumbs" aria-label="Breadcrumb"><a href="../">${T(UI.home)}</a> › <b aria-current="page">${T(UI.title)}</b></nav>
+ <section class="uhead"><h1>🗓️ ${T(UI.title)}</h1><p class="tip">${T(UI.lead)}</p></section>
+ <section class="card pform">
+  <label>${T(UI.level)}<select id="who">${opts.map(([k,n]) => `<option value="${k}"${k===who?' selected':''}>${n}</option>`).join('')}</select></label>
+  <label>${T(UI.date)}<input type="date" id="date" value="${date}"></label>
+  <button class="ub" id="print">🖨️ ${T(UI.print)}</button>
+  <p class="mute" style="grid-column:1/-1">${T(UI.approx)}</p>
+ </section>
+ ${!who ? `<section class="card"><p>${T(UI.noPlan)}</p><p><a class="ub" href="../my/#ready">${T(UI.goReady)}</a></p></section>` : !W ? `<section class="card"><p>${T(UI.over)}</p></section>` : `
+ <section class="card sum"><b>${T(UI.weeks).replace('{n}', W).replace('{w}', arW(W))}</b><span class="bar2" aria-hidden="true"><i style="width:${Math.round(d/weeks.length*100)}%"></i></span><span>${T(UI.prog).replace('{d}', d).replace('{n}', weeks.length).replace('{w}', arW(weeks.length))}</span></section>
+ <ol class="weeks">${weeks.map((w,i) => { const id = key + '|' + i, isDone = !!done[id], now = i === 0;
+  return `<li class="wk${w.rev?' rev':''}${now?' now':''}${isDone?' done':''}"><span class="wk-n">${T(UI.week)}<b>${i+1}</b></span><div>
+   <h3>${w.rev ? T(UI.revW) : `<span dir="ltr">${w.u[1]}</span>`}${now ? ` · <small>${T(UI.now)}</small>` : ''}</h3><p class="dates">${fmt(w.from)} – ${fmt(w.to)}</p>
+   <ul>${w.rev ? [UI.r1,UI.r2,UI.r3].map(x => `<li>${T(x)}</li>`).join('') + (who!=='bem' ? `<li><a href="../units/sci-ethics/#tests">${T(UI.mocks)}</a></li>` : '')
+     : [UI.t1,UI.t2,UI.t3,UI.t4].map(x => `<li>${T(x)}</li>`).join('') + `<li><a href="../units/${w.u[0]}/">${T(UI.open)}</a></li>`}</ul></div>
+   <label class="chk"><input type="checkbox" data-w="${id}"${isDone?' checked':''}> ${T(UI.done)}</label></li>`; }).join('')}</ol>`}
+</main>`;
+}
+document.addEventListener('change', e => {
+ if (e.target.id === 'who') { if (!e.target.value) return; who = e.target.value; set('md-pick', who); if (who === 'bem') set('md-level','bem'); else { set('md-level','bac'); set('md-stream6', who); set('md-stream', STREAMS.find(s => s[0]===who)[1]); }
+  if (!get('md-plan-date')) date = EXAMS[who === 'bem' ? 'bem' : 'bac']; paint(); return; }
+ if (e.target.id === 'date' && e.target.value) { date = e.target.value; set('md-plan-date', date); paint(); return; }
+ const w = e.target.closest('[data-w]'); if (w) { done[w.dataset.w] = w.checked; set('md-plan-done', JSON.stringify(done)); paint(); document.querySelector(`[data-w="${CSS.escape(w.dataset.w)}"]`)?.focus(); }
+});
+document.addEventListener('click', e => {
+ const l = e.target.closest('[data-l]'); if (l) { lang = l.dataset.l; set('md-lang', lang); paint(); return; }
+ if (e.target.closest('#theme')) { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; set('md-theme', r.dataset.theme); return; }
+ if (e.target.closest('#print')) print();
+});
+try { const th = get('md-theme'); if (th) document.documentElement.dataset.theme = th; else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+paint();
+})();
+</script>
+<script src="../assets/sidebar.js?v=d35be275"></script>
+</body>
+</html>

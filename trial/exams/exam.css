@@ -1,0 +1,51 @@
+/* Interactive Bac mock exams (on top of lesson.css + unit.css) */
+.exam-text p{margin:0 0 12px}
+.exam-text u{text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--acc)}
+.pn{color:var(--acc);margin-inline-end:4px}
+.pts{color:var(--mute);font-weight:600}
+.exam-q{list-style:none;padding-inline-start:0}
+.exam-q>li{margin-bottom:20px}
+.exam-q .q{padding:10px 14px;border-radius:14px;background:var(--panel);margin:6px 0}
+.tf{margin:6px 0 0;padding-inline-start:22px}
+.tf li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.tfb{display:flex;gap:6px;flex:none}
+.tfb button,.qopts button{min-width:46px}
+.tfb button{min-height:42px;border:2px solid var(--line);border-radius:12px;background:var(--card);font:inherit;font-weight:800;cursor:pointer}
+.tfb button.ok,.qopts button.ok{background:var(--okl);border-color:var(--ok);color:var(--ok)}
+.tfb button.no,.qopts button.no{background:var(--nol);border-color:var(--no);color:var(--no)}
+.tfb button:disabled,.qopts button:disabled{cursor:default}
+.ans p{margin:0 0 8px}
+
+.selr{list-style:none;margin:6px 0 0;padding:0}
+.selr li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.selr li>span{flex:1 1 180px}
+.selr select{min-height:44px;max-width:100%;padding:0 10px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font:inherit}
+.selr em{font-style:normal;font-weight:700}
+.selr .ok em{color:var(--ok)}.selr .no em{color:var(--no)}
+.selr .ok select{border-color:var(--ok)}.selr .no select{border-color:var(--no)}
+.exam-text p{max-width:75ch}
+@media print{.ans-b,.share,.qscore,.msb,.tip{display:none!important}.ans[hidden]{display:none!important}.selr select{appearance:none;border:0;border-bottom:1px solid #999;border-radius:0;color:transparent}}
+.exb{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.exb .ub{flex:1 1 140px;justify-content:center;min-height:50px}
+.exb .pri{flex-basis:100%;background:var(--acc);color:var(--onacc,#fff);border-color:var(--acc)}
+.vsb{font-weight:700}
+.mkb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.mkb button{min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.mkb button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--onacc,#fff)}
+.mkw{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.mkw select{min-height:46px;padding:0 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font:inherit;direction:ltr}
+.mks p{margin:0}.mks b{font-size:34px;color:var(--acc)}.mks span{font-weight:700}
+@media print{.exb{display:none!important}}
+/* "The text" button and sheet, phones only */
+.fxt,.fxs{display:none}
+@media (max-width:900px){
+ .fxt:not([hidden]){position:fixed;left:12px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 18px;border:2px solid var(--card);border-radius:24px;background:var(--acc);color:var(--onacc,#fff);font:700 16px var(--body);box-shadow:var(--sh);cursor:pointer}
+ .fxt .ic{width:22px;height:22px}
+ .fxs:not([hidden]){position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;background:rgba(20,13,36,.55)}
+ .fxb{display:flex;flex-direction:column;width:100%;max-height:78vh;max-height:78dvh;border-radius:24px 24px 0 0;background:var(--card);color:var(--ink);font-family:var(--body)}
+ .fxh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+ .fxh button{flex:none;min-height:46px;padding:6px 18px;border:2px solid var(--acc);border-radius:14px;background:var(--card);color:var(--acc);font:inherit;font-weight:700;cursor:pointer}
+ .fxp{overflow-y:auto;overscroll-behavior:contain;padding:14px 16px calc(20px + env(safe-area-inset-bottom));font-size:17px;line-height:1.65}
+ .fxon{overflow:hidden}
+}
+@media print{.fxt,.fxs{display:none!important}}

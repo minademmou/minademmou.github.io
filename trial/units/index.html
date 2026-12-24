@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bac – Mrs Mina Demmou</title>
+<link rel="canonical" href="https://minademmou.github.io/units/">
+<link rel="icon" href="../assets/badge.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#231938">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../lessons/lesson.css?v=d08cc2d0">
+<link rel="stylesheet" href="unit.css?v=1a33c527">
+<style>
+.streams{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:22px}
+.streams button{min-height:60px;padding:10px 16px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-weight:700;font-size:17px;cursor:pointer;text-align:start;transition:transform .3s,background .3s}
+.streams button:hover{transform:translateY(-2px)}
+.streams button[aria-pressed=true]{background:var(--acc);color:var(--onacc,#fff);border-color:var(--acc)}
+.units{display:grid;gap:12px}
+.ucard{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:22px;background:var(--card);box-shadow:var(--sh);text-decoration:none;color:inherit;transition:transform .3s}
+.ucard:hover{transform:translateY(-2px)}
+.ucard .num{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--accl);color:var(--acc);font:700 22px var(--head)}
+.ucard h3{font-size:19px}[dir=rtl] .ucard h3{text-align:right}
+.ucard p{margin:2px 0 0;color:var(--mute);font-weight:600}
+.ucard .go{margin-inline-start:auto;color:var(--acc)}
+h2.sec{font-size:20px;margin:6px 4px 12px}
+.mystr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;padding:10px 16px;border-radius:18px;background:var(--panel);box-shadow:var(--sh);font-size:17px}
+.mystr p{margin:0}.mystr b{color:var(--acc)}
+.mystr button{flex:none;min-height:46px;padding:6px 20px;border:2px solid var(--acc);border-radius:14px;background:var(--card);color:var(--acc);font:inherit;font-weight:700;cursor:pointer}
+</style>
+<link rel="stylesheet" href="../assets/sidebar.css?v=ac26db16">
+</head>
+<body>
+<div id="app"></div>
+<script>
+(() => {
+const UI = {
+ back:['رجوع','Retour','Back'], home:['الرئيسية','Accueil','Home'], bac:['البكالوريا','Bac','Bac'],
+ pick:['اختر شعبتك','Choisis ta filière','Choose your stream'], my:['شعبتي:','Ma filière :','My stream:'], chg:['غيّر','Changer','Change'], yours:['وحداتك','Tes unités','Your units'], unit:['الوحدة','Unité','Unit'],
+ tip:['اختر شعبتك مرة واحدة، وسيتذكّرها الموقع في زيارتك القادمة.','Choisis ta filière une fois : le site s’en souviendra.','Choose your stream once: the site will remember it next time.']
+};
+const STREAMS = [
+ ['se','sci',['علوم تجريبية','Sciences expérimentales','Experimental sciences']],
+ ['m','sci',['رياضيات','Mathématiques','Mathematics']],
+ ['tm','sci',['تقني رياضي','Technique mathématique','Technical maths']],
+ ['ge','sci',['تسيير واقتصاد','Gestion et économie','Management & economics']],
+ ['lp','lit',['آداب وفلسفة','Lettres et philosophie','Letters & philosophy']],
+ ['fl','lit',['لغات أجنبية','Langues étrangères','Foreign languages']]
+];
+const UNITS = {
+ sci:[['sci-ethics','Ethics in Business',['أخلاقيات العمل','Éthique dans les affaires','Ethics in Business']],
+      ['sci-safety','Safety First',['الإشهار والمستهلك والسلامة','Publicité, consommateurs et sécurité','Advertising, Consumers and Safety']],
+      ['sci-astronomy','Astronomy',['علم الفلك والمجموعة الشمسية','Astronomie et système solaire','Astronomy and the Solar System']],
+      ['sci-family','We Are a Family',['المشاعر والعواطف','Sentiments et émotions','Feelings and Emotions']]],
+ lit:[['lit-ancient','Ancient Civilizations',['الحضارات القديمة','Civilisations anciennes','Exploring the Past']],
+      ['lit-ethics','Ethics in Business',['أخلاقيات العمل','Éthique dans les affaires','Ethics in Business']],
+      ['lit-education','Education in the World',['التعليم في العالم','L’éducation dans le monde','Education in the World']],
+      ['lit-family','We Are a Family',['المشاعر والعواطف','Sentiments et émotions','Feelings and Emotions']]]
+};
+const I = {ar:0, fr:1, en:2};
+let lang = 'ar'; try { const s = localStorage.getItem('md-lang'); if (s in I) lang = s; } catch (e) {}
+let st = location.hash.slice(1); if (!STREAMS.some(s => s[0] === st)) { try { st = localStorage.getItem('md-stream6') || ''; } catch (e) { st = ''; } }
+let picking = false;
+const T = a => Array.isArray(a) ? a[I[lang]] : a;
+const ic = d => `<svg class="ic flip" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+function paint(){
+ const R = document.documentElement; R.lang = lang; R.dir = lang === 'ar' ? 'rtl' : 'ltr';
+ const S = STREAMS.find(s => s[0] === st);
+ document.getElementById('app').innerHTML = `
+<header class="bar">
+ <a class="back" href="../" aria-label="${T(UI.home)}">${ic('M19 12H5M11 6l-6 6 6 6')}<img src="../assets/badge.png" width="40" height="40" alt=""><span>Mrs Mina</span></a>
+ <div class="tools"><div class="lang" role="group" aria-label="Language">${[['ar','ع'],['fr','FR'],['en','EN']].map(([k,n]) => `<button class="${k===lang?'on':''}" data-l="${k}" aria-pressed="${k===lang}">${n}</button>`).join('')}</div>
+ <button class="rnd" id="theme" aria-label="Light / dark"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></button></div>
+</header>
+<main class="wrap">
+ <nav class="crumbs" aria-label="Breadcrumb"><a href="../">${T(UI.home)}</a> › <b aria-current="page">${T(UI.bac)}${S ? ' › ' + T(S[2]) : ''}</b></nav>
+ <section class="uhead"><h1>${T(UI.bac)}${S ? ' · ' + T(S[2]) : ''}</h1></section>
+ ${S && !picking ? `<div class="mystr"><p>${T(UI.my)} <b>${T(S[2])}</b></p><button data-chg>${T(UI.chg)}</button></div>` : `<h2 class="sec">${T(UI.pick)}</h2><div class="streams">${STREAMS.map(([k,,n]) => `<button data-s="${k}" aria-pressed="${k===st}">${T(n)}</button>`).join('')}</div>`}
+ ${S && !picking ? `<h2 class="sec">${T(UI.yours)}</h2><div class="units">${UNITS[S[1]].map(([id,t,th],i) => `<a class="ucard" href="${id}/"><span class="num">${i+1}</span><div><h3 class="en">${t}</h3><p>${T(th)}</p></div><span class="go">${ic('M5 12h14M13 6l6 6-6 6')}</span></a>`).join('')}</div>` : ''}
+ <a class="ub big backb" href="../">${ic('M19 12H5M11 6l-6 6 6 6')} ${T(UI.back)}</a>
+</main>`;
+}
+document.addEventListener('click', e => {
+ const l = e.target.closest('[data-l]'); if (l) { lang = l.dataset.l; try { localStorage.setItem('md-lang', lang); } catch (x) {} paint(); return; }
+ if (e.target.closest('#theme')) { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('md-theme', r.dataset.theme); } catch (x) {} return; }
+ if (e.target.closest('[data-chg]')) { picking = true; paint(); MD_LAYER.open(() => { picking = false; history.replaceState(history.state, '', '#' + st); paint(); document.querySelector('[data-chg]').focus({preventScroll:true}); }); document.querySelector('[aria-pressed=true][data-s]').focus({preventScroll:true}); return; }
+ const s = e.target.closest('[data-s]');
+ if (s) { st = s.dataset.s;  const g = STREAMS.find(x => x[0] === st)[1];
+  try { localStorage.setItem('md-stream6', st); localStorage.setItem('md-stream', g); localStorage.setItem('md-level', 'bac'); localStorage.setItem('md-pick', st); } catch (x) {}
+  if (picking) { MD_LAYER.back(); return; } // closes the choice, see [data-chg]
+  history.replaceState(null, '', '#' + st); paint(); document.querySelector('[data-chg]').focus({preventScroll:true}); scrollTo(0, 0); }
+});
+try { const th = localStorage.getItem('md-theme'); if (th) document.documentElement.dataset.theme = th; else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+paint();
+})();
+</script>
+<script src="../assets/sidebar.js?v=d35be275"></script>
+</body>
+</html>
