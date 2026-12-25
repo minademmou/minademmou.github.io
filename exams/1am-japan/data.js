@@ -190,5 +190,9 @@ window.EXAM = {
    "Write a reply to Yuki (5 or 6 lines).<br><i>Notes: name and age · town and country · family · food you like / don't like · a question for Yuki</i>"
   ],
   "model": "<p>Hi Yuki,</p><p>Thank you for your message. My name is Anis and I am twelve. I live in Tlemcen, in Algeria. My father is a teacher and my mother is a dentist. I like couscous and dates, but I don't like fish. I go to school on foot. Have you got a brother or a sister?</p><p>Your new friend, Anis</p>"
- }
+ },
+ "kb": [
+  431,
+  407
+ ]
 };

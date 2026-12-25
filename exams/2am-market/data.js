@@ -185,5 +185,9 @@ window.EXAM = {
    "Your class makes a book of recipes. Write the recipe of your favourite dish or drink (6 to 8 lines).<br><i>Notes: name · ingredients (some / a kilo of…) · steps (first / then / after that / finally)</i>"
   ],
   "model": "<p>My favourite drink is lemonade. To make it, you need four lemons, some sugar, a litre of water and some mint. First, wash the lemons and cut them. Then, press them and put the juice in a big bottle. After that, add the water and five spoons of sugar and mix well. Finally, put some mint and some ice. Don't add too much sugar: it is bad for your teeth. Enjoy it!</p>"
- }
+ },
+ "kb": [
+  423,
+  402
+ ]
 };

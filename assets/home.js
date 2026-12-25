@@ -34,12 +34,7 @@ const MID = [['1am','1AM'],['2am','2AM'],['3am','3AM'],['bem','4AM · BEM']], SE
 // our own drawings: a school bag for middle school, a graduation cap on books for secondary school
 const ART = {mid:'<svg class="art" viewBox="0 0 96 72" aria-hidden="true"><path d="M36 16v-4a9 9 0 0 1 18 0v4" fill="none" stroke="#e6dbfb" stroke-width="5"/><rect x="22" y="15" width="46" height="51" rx="14" fill="#f3eefc"/><path d="M22 34h46" stroke="#b79bf0" stroke-width="4"/><rect x="30" y="42" width="30" height="18" rx="6" fill="#b79bf0"/><rect x="41" y="30" width="8" height="11" rx="3" fill="#e3ab45"/><g transform="rotate(18 80 40)"><path d="M75 22h10v30l-5 9-5-9z" fill="#e3ab45"/><path d="M75 52h10l-5 9z" fill="#f3eefc"/><rect x="75" y="17" width="10" height="7" rx="2" fill="#b79bf0"/></g></svg>',
  sec:'<svg class="art" viewBox="0 0 96 72" aria-hidden="true"><rect x="16" y="56" width="62" height="11" rx="3" fill="#b79bf0"/><rect x="22" y="44" width="54" height="11" rx="3" fill="#f3eefc"/><path d="M28 49.500h30" stroke="#b79bf0" stroke-width="2.500"/><path d="M30 25v11c8 7 28 7 36 0V25" fill="#cdb8f6"/><path d="M48 6l36 14-36 14-36-14z" fill="#f3eefc"/><path d="M48 20l30 6v13" fill="none" stroke="#e3ab45" stroke-width="3" stroke-linecap="round"/><circle cx="78" cy="42" r="4" fill="#e3ab45"/></svg>'};
-const FAM = ['We Are a Family',['المشاعر والعواطف','Sentiments et émotions','Feelings and emotions'],'family.svg'], ETH = ['Ethics in Business',['أخلاقيات العمل','Éthique dans les affaires','Business ethics'],'ethics.webp'];
-const UN = {
- sci:[['sci-ethics',...ETH],['sci-safety','Safety First',['الإشهار والمستهلك','Publicité et consommateurs','Adverts and consumers'],'safety.webp'],['sci-astronomy','Astronomy',['علم الفلك','Astronomie','Space and planets'],'astronomy.webp'],['sci-family',...FAM]],
- lit:[['lit-ancient','Ancient Civilizations',['الحضارات القديمة','Civilisations anciennes','Exploring the past'],'ancient.webp'],['lit-ethics',...ETH],['lit-education','Education in the World',['التعليم في العالم','L’éducation dans le monde','Schools around the world'],'education.webp'],['lit-family',...FAM]],
- bem:[['bem-1','Landmarks & Figures',['المعالم والشخصيات','Monuments et personnages','Landmarks and famous people'],'bem-1.webp'],['bem-2','Personality & Experiences',['شخصيتي وتجاربي','Personnalité et expériences','My life experiences'],'bem-2.webp'],['bem-3','Community & Citizenship',['مجتمعي والمواطنة','Communauté et citoyenneté','Being a good citizen'],'bem-3.webp']]
-};
+const UN = window.MD_UNITS; // assets/find.js
 // ---- the one choice ----
 let choosing = false, streams = false, pick = get('md-pick'); if (!pick) pick = get('md-level') === 'bem' ? 'bem' : get('md-stream6');
 if (pick && ![...BAC, ...MID, ...SEC].some(x => x[0] === pick) || pick === '3as') pick = '';
@@ -64,11 +59,11 @@ const chooser = tag => pick && !choosing ? mine(tag) : streams
  ? `<${tag} class="hh">${T(UI.whoS)}</${tag}><p class="hp">${T(UI.y3)}</p><div class="ys one">${card(UI.secG, ART.sec, BAC.map(b => row(b[0], T(b[2]), '', b[0] === pick)).join('') + `<button class="up" data-years><svg class="ic flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>${T(UI.years)}</button>`)}</div>`
  : `<${tag} class="hh">${T(UI.who)}</${tag}><p class="hp">${T(UI.whoP)}</p><div class="ys">${[[UI.midG, ART.mid, MID],[UI.secG, ART.sec, SEC]].map(([h,a,l]) => card(h, a, l.map(([k,c],i) => row(k, T(YR[i]), c, k === pick || (k === '3as' && isBac()))).join(''))).join('')}</div>`;
 const unitsSec = () => { const l = myUnits(); if (!l.length) return pick ? '' : `<p class="mute" style="margin:0 0 32px">${T(UI.pickF)}</p>`; const b = pick === 'bem';
- return `<section class="sec"><h2>${T(b ? UI.seqs : UI.units)}</h2><div class="un${b ? ' three' : ''}">${l.map((u,i) => { const m = +get('md-quiz-' + u[0]) || 0; return `<a href="units/${u[0]}/"><img src="assets/units/${u[3]}" width="640" height="400" alt="" ${i > 1 ? 'loading="lazy"' : ''}><div><small>${T(b ? UI.seq : UI.unit).replace('{n}', i+1)}</small><b dir="ltr">${u[1]}</b>${u[1] === T(u[2]) ? '' : `<span>${T(u[2])}</span>`}<em class="${m >= 10 ? 'ok' : ''}">${m ? T(UI.mark).replace('{n}', m) : T(UI.nomark)}</em></div></a>`; }).join('')}</div></section>`; };
+ return `<section class="sec"><h2>${T(b ? UI.seqs : UI.units)}</h2><div class="un${b ? ' three' : ''}">${l.map((u,i) => { const m = +get('md-quiz-' + u[0]) || 0; return `<a href="units/${u[0]}/"><img src="assets/units/${u[3]}" width="640" height="400" alt="" ${i > 1 ? 'loading="lazy"' : ''}><div><small>${T(b ? UI.seq : UI.unit).replace('{n}', i+1)}</small><b dir="ltr">${u[1]}</b>${u[4] ? `<i class="bkt" dir="ltr">${u[4]}</i>` : ''}${u[1] === T(u[2]) ? '' : `<span>${T(u[2])}</span>`}<em class="${m >= 10 ? 'ok' : ''}">${m ? T(UI.mark).replace('{n}', m) : T(UI.nomark)}</em></div></a>`; }).join('')}</div></section>`; };
 const door = (h, p, a, b, hot) => `<a href="${h}"${hot ? ' class="hot"' : ''}>${MD_DRAW(p)}<b>${T(a)}</b><span>${T(b)}</span></a>`;
 const big = () => `<div class="big">${door('#lessons','lessons',UI.lessons,UI.bigL)}${door('#exams','exams',UI.exams,UI.bigE)}${door('daily/','daily',UI.day,UI.bigD,true)}${myBooks().length ? door('#books','books',UI.tBooks,UI.bigB) : door('daily/#hunt','hunt',UI.hunt,UI.bigH)}</div>`;
 const tag = t => ` <span class="lvt">${t || MD_BOOKS.level(lvl(), lang)}</span>`; // every list says whose it is
-const examRow = e => { const m = examMark(e.id); return `<li><a class="ro" href="exams/${e.id}/"><b>${T(e.name)}</b><span class="meta"><span class="lvt">${MD_BOOKS.who(e, lang)}</span>${m ? `<span class="ok">${T(UI.got).replace('{n}', m + (e.max ? '/' + e.max : ''))}</span>` : ''}</span><span class="go">${T(UI.online)}</span></a><p class="dl">${[['Paper', UI.dlP], ['Key', UI.dlK]].map(([f, n]) => `<a href="files/exams/${e.id}_${f}.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>${T(n)}</a>`).join('')}</p></li>`; };
+const examRow = e => { const m = examMark(e.id); return `<li><a class="ro" href="exams/${e.id}/"><b>${T(e.name)}</b><span class="meta"><span class="lvt">${MD_BOOKS.who(e, lang)}</span>${m ? `<span class="ok">${T(UI.got).replace('{n}', m + (e.max ? '/' + e.max : ''))}</span>` : ''}</span><span class="go">${T(UI.online)}</span></a><p class="dl">${[['Paper', UI.dlP], ['Key', UI.dlK]].map(([f, n]) => `<a href="files/exams/${e.id}_${f}.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>${T(n)}<bdi class="kb">${MD_SIZE(e.kb[f === 'Key' ? 1 : 0], lang)}</bdi></span></a>`).join('')}</p></li>`; };
 const examsSec = () => { const l = myExams(), b = myBooks().filter(x => x.k === 'exam' || x.k === 'key'); if (!l.length && !b.length) return '';
  return `<section class="sec">${l.length ? `<ul class="rows">${l.map(examRow).join('')}</ul>` : ''}${b.length ? `<h2 style="margin:36px 0 12px">${T(UI.pdfEx)}</h2>${MD_BOOKS.shelf(b, lang, '', true)}` : ''}</section>`; };
 const officialSec = () => { const g = MD_OFFICIAL.group(pick); return g ? `<section class="sec"><div class="sec-h"><h2>${T(UI.off)}${tag((g === 'bem' ? '' : MD_BOOKS.level('bac', lang) + ' · ') + T(MD_OFFICIAL.NAME[g]))}</h2><a href="official/#${g}">${T(UI.offAll)}</a></div>${MD_OFFICIAL.rows(MD_OFFICIAL.list(g).slice(0,6), lang, '')}</section>` : ''; };
@@ -96,7 +91,7 @@ setInterval(countdown, 60000);
 const V = {
  home(){ if (!pick || choosing) return chooser('h1') + teacher();
   const last = [...UN.sci, ...UN.lit, ...UN.bem].find(u => u[0] === get('md-last')), mineU = last && myUnits().some(u => u[0] === last[0]);
-  return chooser('h1') + big() + (other() ? '' : '<p class="cds" id="cd"></p>') + (mineU ? `<a class="cont" href="units/${last[0]}/">${T(UI.cont).replace('{u}', `<bdi>&nbsp;${last[1]}</bdi>`)}</a>` : '')
+  return chooser('h1') + big() + (other() ? '' : '<p class="cds" id="cd"></p>') + (mineU ? `<a class="cont" href="units/${last[0]}/">${T(UI.cont).replace('{u}', `&nbsp;<bdi>${last[1]}</bdi>`)}</a>` : '')
    + (MD_ERR.due().length ? `<a class="cont" href="my/">${T(UI.due).replace('{n}', MD_ERR.due().length)}</a>` : '') + (other() ? lessonsSec() : unitsSec()) + teacher(); },
  // without a year nothing is listed: the pupil never sees another level's papers
  lessons(){ return page(UI.lessons) + chooser('h2') + (pick && !choosing ? `<section class="sec">${lessonList()}</section>` : ''); },
@@ -109,23 +104,8 @@ function route(){ const h = location.hash.slice(1); if (h === 'bac') location.re
 function paint(){
  const R = document.documentElement; R.lang = lang; R.dir = lang === 'ar' ? 'rtl' : 'ltr'; const v = route();
  $('app').innerHTML = `<header class="wrap" style="padding-bottom:0"><div class="bar"><a class="back" href="#home">${v === 'home' ? '' : `<svg class="ic flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>`}<img src="assets/badge.png" width="44" height="44" alt=""><span>Mrs Mina Demmou</span></a><div class="tools"><button class="rnd" data-find aria-label="${T(UI.find)}">${svg(SR)}</button><div class="lang" role="group" aria-label="Language">${[['ar','ع'],['fr','FR'],['en','EN']].map(([k,n]) => `<button class="${k===lang?'on':''}" data-l="${k}" aria-pressed="${k===lang}">${n}</button>`).join('')}</div><button class="rnd" id="theme" aria-label="Light / dark">${svg('M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z')}</button></div></div></header><main class="wrap" style="padding-top:0">${V[v]()}</main>`;
- $('q').placeholder = T(UI.find); countdown();
+ countdown();
 }
-
-// ---- search: lessons, units, exams, books, pages ----
-let IDX = null, opener = null;
-function index(){ const lv = {bac:'Bac', bem:'BEM', '1as':'1AS', '2as':'2AS', '3am':'3AM', '2am':'2AM', '1am':'1AM'}, all = a => Array.isArray(a) ? a.join(' ') : a;
- return [...window.LESSONS.map(x => [x.t, 'lessons/' + x.id + '/', `${lv[x.lv || 'bac']} · ${T(UI.lessons)}`, x.id.replace(/-/g,' ') + ' grammar قواعد درس']),
-  ...Object.entries(UN).flatMap(([g,l]) => l.map(u => [u[1], 'units/' + u[0] + '/', `${g === 'bem' ? 'BEM' : 'Bac'} · ${T(u[2])}`, all(u[2]) + ' unit وحدة vocabulary مفردات'])),
-  ...MD_EXAMS.map(e => [T(e.name), 'exams/' + e.id + '/', `${lv[e.lv]} · ${T(UI.tEx)}`, all(e.name) + ' exam examen اختبار موضوع تصحيح حل']),
-  ...MD_LIBRARY.map(b => [T(b.t), 'files/' + b.f + '.pdf', `${lv[b.lv]} · ${MD_BOOKS.KIND[b.k][I[lang]]}`, all(b.t) + ' ' + all(MD_BOOKS.KIND[b.k]) + ' ' + b.f.replace(/_/g,' ') + ' pdf كتاب تمارين']),
-  ...['sci','lph','fl','bem'].flatMap(g => MD_OFFICIAL.list(g).map(p => [`${g === 'bem' ? 'BEM' : 'Bac'} ${p.y}`, `files/official/${g}-${p.y}.pdf`, T(MD_OFFICIAL.NAME[g]), p.t.map(t => t[0]).join(' ') + ' ' + all(MD_OFFICIAL.NAME[g]) + ' bac بكالوريا باك bem موضوع رسمي sujet official paper'])),
-  ...[[UI.off,'official/'],[UI.sug,'suggestions/'],[UI.plan,'plan/'],[UI.day,'daily/'],[UI.hunt,'daily/#hunt'],[UI.game,'arena/'],[UI.calc,'calc/'],[UI.par,'parents/'],[UI.errs,'my/'],[UI.rdy,'my/#ready']].map(([n,h]) => [T(n), h, '', all(n)])]; }
-const nrm = s => s.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/[ًٌٍَُِّْ]/g,'');
-function search(){ IDX = IDX || index(); const w = nrm($('q').value).split(/\s+/).filter(Boolean); const hit = w.length ? IDX.filter(x => { const h = nrm(x[0] + ' ' + x[2] + ' ' + x[3]); return w.every(y => h.includes(y)); }) : IDX.slice(-6);
- $('res').innerHTML = hit.slice(0,12).map(x => `<li><a href="${x[1]}"><span><bdi>${x[0]}</bdi></span><small>${x[2]}</small></a></li>`).join('') || `<li class="mute" style="padding:12px">${T(UI.none)}</li>`; }
-const openS = q => { opener = document.activeElement; IDX = null; $('ov').classList.add('open'); MD_LAYER.open(shutS); $('q').value = q || ''; search(); $('q').focus(); };
-const shutS = () => { $('ov').classList.remove('open'); opener && opener.focus && opener.focus(); }, closeS = () => MD_LAYER.back();
 
 document.addEventListener('click', e => { const on = s => e.target.closest(s); let b;
  if (b = on('[data-pick]')) { const k = b.dataset.pick; if (k === '3as') { streams = true; paint(); MD_LAYER.open(() => { streams = false; paint(); }); } else { MD_LAYER.drop(); choose(k); } scrollTo(0, 0); (document.querySelector('.ys button') || document.querySelector('[data-choose]')).focus({preventScroll:true}); return; }
@@ -133,19 +113,10 @@ document.addEventListener('click', e => { const on = s => e.target.closest(s); l
  if (on('[data-choose]')) { choosing = true; streams = false; paint(); MD_LAYER.open(() => { choosing = false; paint(); }); scrollTo(0, 0); (document.querySelector('.ys [aria-pressed=true]') || document.querySelector('.ys button')).focus({preventScroll:true}); return; }
  if (b = on('[data-l]')) { lang = b.dataset.l; set('md-lang', lang); paint(); return; }
  if (on('#theme')) { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; set('md-theme', r.dataset.theme); return; }
- if (on('[data-find]')) { openS(); return; }
- if (e.target === $('ov')) closeS();
-});
-$('q').addEventListener('input', search);
-document.addEventListener('keydown', e => { const op = $('ov').classList.contains('open');
- if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); op ? closeS() : openS(); }
- else if (op && e.key === 'Escape') closeS();
- else if (op && e.key === 'Enter' && e.target.id === 'q') { const a = document.querySelector('#res a'); if (a && $('q').value.trim()) a.click(); }
- else if (op && e.key === 'Tab') { const f = [$('q'), ...document.querySelectorAll('#res a')], i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } }
 });
 addEventListener('hashchange', () => { choosing = streams = false; paint(); scrollTo(0, 0); });
 const th = get('md-theme'); document.documentElement.dataset.theme = th || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 paint();
-const q0 = new URLSearchParams(location.search).get('q'); if (q0) openS(q0);
+const q0 = new URLSearchParams(location.search).get('q'); if (q0) MD_FIND(q0);
 if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 })();

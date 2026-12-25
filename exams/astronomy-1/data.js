@@ -225,5 +225,9 @@ window.EXAM = {
    "<b>Topic Two:</b> A fake phone charger caused a fire in your neighbourhood. Write a speech of about 80 to 120 words to warn people against counterfeit electrical goods."
   ],
   "model": "<p><b>Let's Clean the Sky!</b></p><p>Many people believe that space debris is far away and does not concern us. In my opinion, they are wrong. Every day, we use satellites to watch TV, find our way and know the weather. If a piece of metal hit one of them, we would lose these services immediately.</p><p>Moreover, debris is a real danger for astronauts, who risk their lives for science. That is why countries should work together. They must stop leaving dead satellites in orbit, and they have to invest in clean technology such as robots and nets.</p><p>To conclude, space belongs to everybody. If we protect it today, our children will explore it tomorrow.</p>"
- }
+ },
+ "kb": [
+  443,
+  424
+ ]
 };

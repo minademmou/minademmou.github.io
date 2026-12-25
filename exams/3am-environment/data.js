@@ -154,5 +154,9 @@ window.EXAM = {
    "Your class wants to protect the environment in your area. Write an article or a poster (8 to 10 lines).<br><i>Notes: the problem · why it is dangerous · what you have done · what people must / mustn't do</i>"
   ],
   "model": "<p>Our river is in danger! For many years, people have thrown rubbish into the water. It is dirtier than before and many fish have died. This is dangerous for animals and for us, because farmers use this water. Our class has cleaned the river twice since September. We have also planted trees near it. Now, we need your help. You mustn't throw plastic or oil into the water. You must use the bins. If we work together, our river will be clean again.</p>"
- }
+ },
+ "kb": [
+  420,
+  400
+ ]
 };

@@ -181,5 +181,9 @@ window.EXAM = {
    "Your friend in England wants to know about Algeria. Write an email (5 or 6 lines).<br><i>Notes: where it is · capital · flag · currency · languages · a place you like</i>"
   ],
   "model": "<p>Dear Oliver,</p><p>My country is Algeria. It is a big country in North Africa. The capital city is Algiers. Our flag is green and white with a red star and crescent. We speak Arabic and Tamazight. The currency is the dinar. I like the beaches in Jijel because they are beautiful. Come and visit us!</p><p>Best wishes, Samy</p>"
- }
+ },
+ "kb": [
+  416,
+  404
+ ]
 };

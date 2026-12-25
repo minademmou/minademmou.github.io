@@ -9,7 +9,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#231938">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
-<link rel="stylesheet" href="../lessons/lesson.css?v=80de29ab">
+<link rel="stylesheet" href="../lessons/lesson.css?v=773206cb">
 <style>
 .tabsx{display:flex;gap:8px;margin:18px 0}
 .tabsx button{flex:1;min-height:48px;border-radius:99px;border:0;background:var(--card);box-shadow:var(--sh);font:700 17px var(--body);color:var(--ink);cursor:pointer}
@@ -19,7 +19,8 @@ select{width:100%;margin-bottom:12px}
 .rows{display:grid;gap:8px}
 .r{display:grid;grid-template-columns:minmax(0,1fr) 64px 84px;gap:8px;align-items:center;padding:8px 10px;border-radius:14px;background:var(--panel)}
 .r.off label{color:var(--mute)}.r.off input[type=number]{opacity:.45}
-.r label{font-weight:700;display:flex;gap:8px;align-items:center}
+.r label{font-weight:700;display:flex;gap:10px;align-items:center;min-height:46px}
+.r input[type=checkbox]{flex:none;width:24px;height:24px;margin:0;accent-color:var(--acc)}.r label:has([type=checkbox]){cursor:pointer}
 .r input[type=number]{width:100%;text-align:center;direction:ltr}
 .r .coef{color:var(--acc)}
 .hdr{display:grid;grid-template-columns:minmax(0,1fr) 64px 84px;gap:8px;font-size:13px;color:var(--mute);padding:0 10px}
@@ -29,7 +30,7 @@ select{width:100%;margin-bottom:12px}
 .warn{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--nol);color:var(--ink);font-size:15px}
 .extra{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:8px;align-items:center;margin-top:10px}
 </style>
-<link rel="stylesheet" href="../assets/sidebar.css?v=ac26db16">
+<link rel="stylesheet" href="../assets/sidebar.css?v=80a936d7">
 </head>
 <body>
 <div class="wrap">
@@ -69,7 +70,7 @@ const T={crumb:["أدوات","Outils","Tools"],h1:["احسب معدلك","Calcul
  warn:["تنبيه: المعاملات مأخوذة من مواقع تعليمية جزائرية، وبعضها يختلف من مصدر لآخر. إذا كانت معاملاتك مختلفة، غيّرها في الخانة. المعدل هنا تقديري فقط، والنتائج الرسمية على موقع الديوان الوطني للامتحانات والمسابقات.","Attention : coefficients tirés de sites éducatifs algériens, certains varient selon la source. Modifie-les si besoin. Moyenne indicative ; les résultats officiels sont sur le site de l’ONEC.","Note: coefficients come from Algerian education sites and a few differ between sources. Change them if yours are different. This is an estimate; official results are on the ONEC website."]};
 const I={ar:0,fr:1,en:2};let lang="ar";try{const s=localStorage.getItem("md-lang");if(s in I)lang=s}catch(e){}
 const L=a=>a[I[lang]],t=k=>L(T[k]);
-let lv="bac",stream="se";try{if(localStorage.getItem("md-level")==="bem")lv="bem";const ms={lit:"lp",sci:"se"}[localStorage.getItem("md-stream")];if(ms)stream=ms}catch(e){}
+let lv="bac",stream="se";try{if(localStorage.getItem("md-level")==="bem"||/^([123]am|bem)$/.test(localStorage.getItem("md-pick")||""))lv="bem";const ms={lit:"lp",sci:"se"}[localStorage.getItem("md-stream")];if(ms)stream=ms}catch(e){}
 let state={};try{state=JSON.parse(localStorage.getItem("md-calc")||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem("md-calc",JSON.stringify(state))}catch(e){}};
 const key=()=>lv==="bac"?"bac-"+stream:"bem";
@@ -108,7 +109,7 @@ try{const th=localStorage.getItem("md-theme");if(th)document.documentElement.dat
 draw();
 }
 </script>
-<script src="../assets/sidebar.js?v=91402de1"></script>
+<script src="../assets/sidebar.js?v=0f76307b"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ff8ab38763de4cad9e555119818681f2"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

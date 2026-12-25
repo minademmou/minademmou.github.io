@@ -190,5 +190,9 @@ window.EXAM = {
    "Write a paragraph (5 or 6 lines) about your weekend.<br><i>Notes: where you go · with whom · what you do in the morning / afternoon · what you eat · do you like it?</i>"
   ],
   "model": "<p>On Friday, I visit my grandparents with my family. They live in a small village. In the morning, I help my grandmother in the garden. At noon, we eat couscous together. In the afternoon, I play football with my cousins. We don't use our phones. I like my weekend because everybody is happy.</p>"
- }
+ },
+ "kb": [
+  424,
+  410
+ ]
 };

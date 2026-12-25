@@ -15,6 +15,7 @@
 .tabs button[aria-selected=true]{background:var(--acc);color:var(--onacc,#fff);box-shadow:var(--sh)}
 
 .card h2{font-size:20px;margin-bottom:10px}
+.card h2.txh{display:block}.txh>span{display:block}.txh>span:first-child{margin-bottom:2px;font-size:16px;color:var(--acc)}.txh .en{direction:ltr;text-align:left} /* the word "text" on one line, the English title under it */
 .card h3{font-size:17px;margin:14px 0 4px}
 .lead{font-size:18px;margin:0 0 6px}
 .text p{margin:0 0 10px}
@@ -110,5 +111,7 @@ mark{background:#f4e6b8;color:inherit;border-radius:4px;padding:0 3px}
 .ul ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:8px}
 .ul a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;height:100%;box-sizing:border-box;padding:8px 16px;border-radius:14px;background:var(--accl);color:inherit;font-weight:700;text-decoration:none}
 .ul a>span{flex:1}.ul a:hover{outline:2px solid var(--acc)}.ul a b{flex:none;color:var(--acc);display:flex}.ul a.ok{box-shadow:inset 0 0 0 2px var(--ok)}.ul a.ok b{color:var(--ok);font-size:20px}
-.ul #ulA{display:none;margin-top:10px}
-@media (max-width:640px){.ul:not(.all) li:nth-child(n+4){display:none}.ul #ulA{display:inline-flex}}
+.ul-b{display:none}.ul-b .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:640px){.ul{padding:0;overflow:hidden}.ul .ul-h,.ul:not(.all) ul{display:none}.ul ul{padding:2px 14px 14px}
+.ul-b{display:flex;align-items:center;gap:8px;width:100%;min-height:54px;padding:8px 18px;border:0;background:transparent;color:var(--acc);font:inherit;font-weight:700;text-align:start;cursor:pointer}
+.ul-b span{flex:1}.ul-b small{flex:none;color:var(--mute);font-weight:700}.ul-b small.ok{color:var(--ok)}.ul-b .ic{flex:none;transition:transform .2s}.ul.all .ul-b .ic{transform:rotate(180deg)}.ul-b:focus-visible{outline-offset:-4px}}

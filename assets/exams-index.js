@@ -12,6 +12,10 @@ window.MD_EXAMS = [
    "الفساد، العدوّ الخفيّ",
    "La corruption",
    "Corruption, the hidden enemy"
+  ],
+  "kb": [
+   447,
+   424
   ]
  },
  {
@@ -26,10 +30,18 @@ window.MD_EXAMS = [
    "الأخلاق أساس الثقة",
    "L’éthique et la confiance",
    "Ethics, a key to trust"
+  ],
+  "kb": [
+   445,
+   423
   ]
  },
  {
   "id": "safety-1",
+  "kb": [
+   437,
+   411
+  ],
   "lv": "bac",
   "st": "sci",
   "units": [
@@ -44,6 +56,10 @@ window.MD_EXAMS = [
  },
  {
   "id": "astronomy-1",
+  "kb": [
+   443,
+   424
+  ],
   "lv": "bac",
   "st": "sci",
   "units": [
@@ -58,6 +74,10 @@ window.MD_EXAMS = [
  },
  {
   "id": "ancient-1",
+  "kb": [
+   438,
+   416
+  ],
   "lv": "bac",
   "st": "lit",
   "units": [
@@ -72,6 +92,10 @@ window.MD_EXAMS = [
  },
  {
   "id": "ethics-lit-1",
+  "kb": [
+   443,
+   423
+  ],
   "lv": "bac",
   "st": "lit",
   "units": [
@@ -86,6 +110,10 @@ window.MD_EXAMS = [
  },
  {
   "id": "education-1",
+  "kb": [
+   434,
+   415
+  ],
   "lv": "bac",
   "st": "lit",
   "units": [
@@ -100,6 +128,10 @@ window.MD_EXAMS = [
  },
  {
   "id": "family-1",
+  "kb": [
+   439,
+   418
+  ],
   "lv": "bac",
   "st": "all",
   "units": [
@@ -115,6 +147,10 @@ window.MD_EXAMS = [
  },
  {
   "id": "bem-2-exam",
+  "kb": [
+   418,
+   402
+  ],
   "lv": "bem",
   "st": "all",
   "units": [
@@ -129,6 +165,10 @@ window.MD_EXAMS = [
  },
  {
   "id": "bem-3-exam",
+  "kb": [
+   433,
+   417
+  ],
   "lv": "bem",
   "st": "all",
   "units": [
@@ -143,6 +183,10 @@ window.MD_EXAMS = [
  },
  {
   "id": "3am-past",
+  "kb": [
+   430,
+   413
+  ],
   "lv": "3am",
   "st": "all",
   "units": [],
@@ -155,6 +199,10 @@ window.MD_EXAMS = [
  },
  {
   "id": "1as-letters",
+  "kb": [
+   424,
+   405
+  ],
   "lv": "1as",
   "st": "all",
   "units": [],
@@ -167,6 +215,10 @@ window.MD_EXAMS = [
  },
  {
   "id": "1am-friend",
+  "kb": [
+   422,
+   407
+  ],
   "lv": "1am",
   "st": "all",
   "units": [],
@@ -179,6 +231,10 @@ window.MD_EXAMS = [
  },
  {
   "id": "1am-family",
+  "kb": [
+   429,
+   407
+  ],
   "lv": "1am",
   "st": "all",
   "units": [],
@@ -191,6 +247,10 @@ window.MD_EXAMS = [
  },
  {
   "id": "1am-day",
+  "kb": [
+   417,
+   404
+  ],
   "lv": "1am",
   "st": "all",
   "units": [],
@@ -203,6 +263,10 @@ window.MD_EXAMS = [
  },
  {
   "id": "1am-school",
+  "kb": [
+   420,
+   408
+  ],
   "lv": "1am",
   "st": "all",
   "units": [],
@@ -215,6 +279,10 @@ window.MD_EXAMS = [
  },
  {
   "id": "1am-week",
+  "kb": [
+   424,
+   408
+  ],
   "lv": "1am",
   "st": "all",
   "units": [],
@@ -227,6 +295,10 @@ window.MD_EXAMS = [
  },
  {
   "id": "1am-weekend",
+  "kb": [
+   424,
+   410
+  ],
   "lv": "1am",
   "st": "all",
   "units": [],
@@ -239,6 +311,10 @@ window.MD_EXAMS = [
  },
  {
   "id": "1am-algeria",
+  "kb": [
+   416,
+   404
+  ],
   "lv": "1am",
   "st": "all",
   "units": [],
@@ -251,6 +327,10 @@ window.MD_EXAMS = [
  },
  {
   "id": "1am-japan",
+  "kb": [
+   431,
+   407
+  ],
   "lv": "1am",
   "st": "all",
   "units": [],
@@ -263,6 +343,10 @@ window.MD_EXAMS = [
  },
  {
   "id": "2am-market",
+  "kb": [
+   423,
+   402
+  ],
   "lv": "2am",
   "st": "all",
   "units": [],
@@ -275,6 +359,10 @@ window.MD_EXAMS = [
  },
  {
   "id": "2am-health",
+  "kb": [
+   421,
+   404
+  ],
   "lv": "2am",
   "st": "all",
   "units": [],
@@ -287,6 +375,10 @@ window.MD_EXAMS = [
  },
  {
   "id": "2am-trip",
+  "kb": [
+   429,
+   411
+  ],
   "lv": "2am",
   "st": "all",
   "units": [],
@@ -299,6 +391,10 @@ window.MD_EXAMS = [
  },
  {
   "id": "3am-abilities",
+  "kb": [
+   417,
+   400
+  ],
   "lv": "3am",
   "st": "all",
   "units": [],
@@ -311,6 +407,10 @@ window.MD_EXAMS = [
  },
  {
   "id": "3am-discovery",
+  "kb": [
+   431,
+   409
+  ],
   "lv": "3am",
   "st": "all",
   "units": [],
@@ -323,6 +423,10 @@ window.MD_EXAMS = [
  },
  {
   "id": "3am-environment",
+  "kb": [
+   420,
+   400
+  ],
   "lv": "3am",
   "st": "all",
   "units": [],
@@ -335,6 +439,10 @@ window.MD_EXAMS = [
  },
  {
   "id": "1as-story",
+  "kb": [
+   425,
+   408
+  ],
   "lv": "1as",
   "st": "all",
   "units": [],
@@ -347,6 +455,10 @@ window.MD_EXAMS = [
  },
  {
   "id": "1as-survey",
+  "kb": [
+   443,
+   404
+  ],
   "lv": "1as",
   "st": "all",
   "units": [],
@@ -359,6 +471,10 @@ window.MD_EXAMS = [
  },
  {
   "id": "2as-peace",
+  "kb": [
+   430,
+   401
+  ],
   "lv": "2as",
   "st": "all",
   "units": [],
@@ -371,6 +487,10 @@ window.MD_EXAMS = [
  },
  {
   "id": "2as-resources",
+  "kb": [
+   426,
+   410
+  ],
   "lv": "2as",
   "st": "all",
   "units": [],
@@ -383,6 +503,10 @@ window.MD_EXAMS = [
  },
  {
   "id": "2as-disaster",
+  "kb": [
+   430,
+   405
+  ],
   "lv": "2as",
   "st": "all",
   "units": [],

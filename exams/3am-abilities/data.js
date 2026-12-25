@@ -149,5 +149,9 @@ window.EXAM = {
    "The school magazine wants to present a talented pupil. Write 8 to 10 lines about a friend or about yourself.<br><i>Notes: name / age · personality · can / could · how often · future plans</i>"
   ],
   "model": "<p>My friend Ilyes is fourteen. He is a kind and hard-working boy. When he was seven, he could already repair small toys. Now, he can build simple robots. He always reads about science and he often watches videos about machines. He goes to the science club twice a week. He is never bored because he always has a new idea. In the future, he would like to be an engineer. I am proud of him because he is patient and he helps everybody.</p>"
- }
+ },
+ "kb": [
+  417,
+  400
+ ]
 };

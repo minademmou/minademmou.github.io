@@ -11,7 +11,7 @@
 .msb-menu a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:12px;font-weight:700;font-size:16px;line-height:1.25;transition:background .2s}
 .msb-menu a:hover{background:rgba(255,255,255,.09)}
 .msb-menu a.on{background:var(--fink,#f3eefc);color:var(--frame,#231938)}
-.msb-menu .sep{height:1px;margin:8px 12px;background:rgba(255,255,255,.16)}
+.msb-menu .grp{height:1px;margin:8px 12px;background:rgba(255,255,255,.16)}.grp button{display:none}
 :root[data-theme=dark] .msb{border-inline-end:1px solid var(--line,#2c2342)}
 @media (min-width:761px){
  body.msb-on{padding-inline-start:232px}
@@ -39,6 +39,10 @@
  .msb{z-index:70;width:min(300px,84vw);visibility:hidden;transform:translateX(-100%);transition:transform .22s ease-out,visibility 0s .22s;overscroll-behavior:contain;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
  [dir=rtl] .msb{transform:translateX(100%)}
  .msb-open .msb{visibility:visible;transform:none!important;transition:transform .22s ease-out}
+ .msb-menu .grp{height:auto;margin:6px 0 0;border-top:1px solid rgba(255,255,255,.16);background:none}
+ .grp button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:50px;margin:0;padding:4px 12px 0;border:0;border-radius:12px;background:none;box-shadow:none;color:#cbb8f3;font:inherit;font-size:16px;font-weight:700;text-align:start;cursor:pointer}
+ .grp .ic{transition:transform .2s}.grp [aria-expanded=true] .ic{transform:rotate(180deg)}
+ .msb-menu li[data-in]:not(.o){display:none}
  .msb-open{overflow:hidden}
  .msb-open .msb-shade{display:block;position:fixed;inset:0;z-index:60;background:rgba(20,13,36,.62)}
  .msb-x{display:grid;place-items:center;position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:12px;background:rgba(255,255,255,.09);color:inherit;cursor:pointer}
@@ -59,3 +63,20 @@ html[lang=fr] .bar .back:has(.flip)::before{content:'Retour'}html[lang=en] .bar 
 .mtb .draw{width:32px;height:30px;flex:none}
 .mtb a,.mtb button{gap:1px!important}
 .mtb button .ic{width:28px;height:28px;stroke-width:2.6}
+/* search: the button in every top bar, and its window (sidebar.js). The colours after the comma are for the arena, which has its own names */
+.fnd.fnd{flex:none;display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:linear-gradient(180deg,#4a3a6c,#2a1f42);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 10px rgba(0,0,0,.4);color:#f3eefc;cursor:pointer}
+.fnd svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ov{position:fixed;inset:0;z-index:80;display:none;padding:8vh 16px 16px;background:rgba(20,13,36,.62)}
+.ov.open{display:block}
+.pal{max-width:620px;margin:0 auto;padding:14px;border-radius:20px;background:var(--card,#fff);color:var(--ink,#1e1430)}
+.pal input[type=search]{display:block;width:100%;min-height:56px;margin:0;padding:0 18px;border:2px solid var(--acc,var(--p));border-radius:14px;background:var(--ground,var(--bg));color:inherit;font:inherit;font-size:18px;direction:inherit}
+.pal ul{max-height:58vh;margin:10px 0 0;padding:0;overflow:auto;list-style:none}
+.pal a{display:flex;justify-content:space-between;gap:14px;min-height:48px;align-items:center;padding:4px 12px;border-radius:10px;color:inherit;text-decoration:none;font-weight:600}
+.pal a:hover,.pal a:focus-visible{background:var(--accl,var(--bg))}
+.pal small{color:var(--mute);white-space:nowrap}.pal .none{padding:12px;color:var(--mute)}
+@media (max-width:560px){.pal a{flex-direction:column;align-items:stretch;justify-content:center;gap:0;padding:7px 12px;line-height:1.45}.pal small{white-space:normal}} /* phone: level and Arabic name under the title, never cut */
+@media (max-width:400px){.bar .tools{gap:6px}.bar:has(.fnd){gap:6px}}
+@media (max-width:345px){.bar:has(.fnd) .back:has(.flip)::before{font-size:0}.bar:has(.fnd) .back:has(.flip){padding-inline:12px}} /* smallest phones: the arrow alone */
+@media (max-width:365px){.bar:has(.fnd){gap:4px;padding-inline:6px}.bar .tools{gap:4px}.bar:has(.fnd) .back:has(.flip){padding-inline:8px}}
+@media (max-width:640px){header .top>.fnd{order:-1}}
+@media print{.fnd,.ov{display:none!important}}

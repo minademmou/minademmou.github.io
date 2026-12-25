@@ -185,5 +185,9 @@ window.EXAM = {
    "Write a postcard or an email (8 lines) to tell a friend about a trip you made.<br><i>Notes: where / when · how you travelled · what you saw and did · weather and food · your next trip</i>"
   ],
   "model": "<p>Dear Adam,</p><p>Last spring, I went to Constantine with my school. We travelled by bus and the journey took three hours. We walked on the high bridges and visited the palace of Ahmed Bey. I took a lot of photos. At noon, we ate a delicious traditional meal. The weather was sunny and everybody was happy. Next year, we are going to visit Tlemcen. Come with us!</p><p>Best wishes, Sofia</p>"
- }
+ },
+ "kb": [
+  429,
+  411
+ ]
 };

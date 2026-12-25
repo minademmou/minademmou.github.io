@@ -161,5 +161,9 @@ window.EXAM = {
    "<b>Topic Two:</b> Write about 100 words about a conflict you had with a friend. Say what happened, what you should (not) have done and how you made peace."
   ],
   "model": "<p><b>Our school charter</b></p><p>All pupils have the right to learn in a calm and safe place. Every pupil has the right to give an opinion without fear.</p><p>We have duties too. We must respect our teachers and our classmates. We must listen before we answer. We mustn't insult or hit anybody, and we mustn't share photos of others without asking them. We don't have to agree on everything, but we have to talk politely.</p><p>When there is a conflict, we should ask a mediator for help. If each of us respects these rules, our school will be a place of peace.</p>"
- }
+ },
+ "kb": [
+  430,
+  401
+ ]
 };

@@ -198,5 +198,9 @@ window.EXAM = {
    "Your teacher asks you to write about the childhood of your grandfather or grandmother. Write a paragraph of 6 to 8 lines.<br><i>Notes: born / where · house / school / games · used to / didn't have · happy or not?</i>"
   ],
   "model": "<p>My grandmother Zohra was born in a village near the sea in 1955. She lived in a small house with her parents and six brothers and sisters. They didn't have a television or a fridge. She used to bring water from the well every morning, then she went to school.</p><p>After school, she helped her mother in the kitchen and played with a doll. She made it herself from old clothes. Life was not easy, but everybody helped each other. She was happy because the family was always together.</p>"
- }
+ },
+ "kb": [
+  430,
+  413
+ ]
 };

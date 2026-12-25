@@ -185,5 +185,9 @@ window.EXAM = {
    "Write a paragraph (6 lines) about your family for the school magazine.<br><i>Notes: how many people · names · jobs · what they look like · what you do together</i>"
   ],
   "model": "<p>My name is Rania. There are five people in my family. My father is a baker and my mother is a nurse. She works in a hospital. I have got two brothers. Their names are Adem and Sami. Adem is tall and he has got short black hair. In the evening, we have dinner together and we talk about our day. I love my family.</p>"
- }
+ },
+ "kb": [
+  429,
+  407
+ ]
 };

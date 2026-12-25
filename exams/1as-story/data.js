@@ -163,5 +163,9 @@ window.EXAM = {
    "<b>Topic Two:</b> Write about 80 words about a book or a story you like. Say who the main characters are and why you like it."
   ],
   "model": "<p>Long ago, there lived a young shepherd who was often bored. One day, while his sheep were eating, he shouted: \"Wolf! Wolf!\" The villagers ran to help him, but there was no wolf. He laughed at them. He did the same thing the next day.</p><p>A week later, a real wolf came. The boy called for help, but nobody believed him. The wolf killed three sheep. The boy went home in tears. He said sorry to everybody, and he never lied again.</p>"
- }
+ },
+ "kb": [
+  425,
+  408
+ ]
 };

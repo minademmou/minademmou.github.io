@@ -195,5 +195,9 @@ window.EXAM = {
    "Your school is organising a \"Green Week\". Write a short article of 8 to 10 lines for the school magazine to encourage the pupils to take part.<br><i>Notes: when / where · plant trees / recycle / clean · use should, must, If … will · give your opinion</i>"
   ],
   "model": "<p><b>Join Our Green Week!</b></p><p>Dear friends, our school is organising a Green Week from Sunday to Thursday. We need you!</p><p>On Sunday, we will clean the playground. On Tuesday, we will plant ten trees behind the library. On Thursday, we will make posters about recycling. You should bring gloves and a bottle of water, and you mustn't throw anything on the ground.</p><p>If everybody helps, our school will become cleaner and more beautiful. In my opinion, a good citizen starts with small actions. So, don't stay at home. Come and join us!</p>"
- }
+ },
+ "kb": [
+  433,
+  417
+ ]
 };

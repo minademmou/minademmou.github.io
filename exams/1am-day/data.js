@@ -198,5 +198,9 @@ window.EXAM = {
    "Your pen friend asks: \"What do you do every day?\" Write 6 to 8 lines about your day.<br><i>Notes: get up · breakfast · school · lunch · after school · go to bed · first / then / finally</i>"
   ],
   "model": "<p>Dear Jack,</p><p>I get up at seven o'clock. First, I wash and have breakfast. Then, I go to school with my friend Nabil. We study in the morning and I have lunch at noon. After school, I do my homework and play football. In the evening, I watch TV with my family. Finally, I go to bed at half past nine. What about you?</p><p>Your friend, Ishak</p>"
- }
+ },
+ "kb": [
+  417,
+  404
+ ]
 };

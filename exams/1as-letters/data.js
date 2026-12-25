@@ -159,5 +159,9 @@ window.EXAM = {
    "<b>Topic Two:</b> Write a short paragraph of about 60 to 80 words about the advantages and disadvantages of social media."
   ],
   "model": "<p>Hi Emma,</p><p>My name is Rania and I am fifteen years old. I live in Oran, a big city by the sea in the west of Algeria. I have two brothers, and my mother is a nurse.</p><p>I am a first-year secondary school student. My favourite subject is English. In my free time, I like both reading and swimming, but I play neither tennis nor basketball!</p><p>What about you? What do you usually do at the weekend? I am waiting for your answer.</p><p>Best wishes,<br>Rania</p>"
- }
+ },
+ "kb": [
+  424,
+  405
+ ]
 };

@@ -190,5 +190,9 @@ window.EXAM = {
    "You have a new friend in London. Write an email (5 or 6 lines) to introduce yourself.<br><i>Notes: name · age · town and country · school · what you like / don't like</i>"
   ],
   "model": "<p>Hello Emily,</p><p>My name is Yacine and I am eleven years old. I am from Bejaia, in Algeria. I am a pupil in first year middle school. I like football and English, but I don't like coffee. What about you? How old are you?</p><p>Write soon,<br>Yacine</p>"
- }
+ },
+ "kb": [
+  422,
+  407
+ ]
 };

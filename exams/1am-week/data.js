@@ -194,5 +194,9 @@ window.EXAM = {
    "Write a paragraph (5 or 6 lines) about your week at school.<br><i>Notes: days · time · favourite subject · lunch · what you do after school</i>"
   ],
   "model": "<p>I go to school from Sunday to Thursday. Lessons start at eight o'clock. I have English on Sunday and Tuesday. My favourite subject is science because it is interesting. At noon, I have lunch at home with my family. After school, I do my homework and I play with my brother. I like my school week.</p>"
- }
+ },
+ "kb": [
+  424,
+  408
+ ]
 };

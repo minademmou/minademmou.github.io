@@ -1,7 +1,7 @@
 // Mrs Mina Demmou's Bac mock exam 2 (Ethics in Business, scientific streams), from files/Bac_3AS_Corruption_Ethics_2_Mock_Exams.pdf.
 // Exam text and questions = hers. Answer key + model article = written for the site (to be checked by her).
 window.EXAM = {
- id:'ethics-2', short:'Mock exam 2', unitN:1, back:'../../units/sci-ethics/#tests', pdf:'Bac_3AS_Corruption_Ethics_2_Mock_Exams',
+ kb:[445,423], id:'ethics-2', short:'Mock exam 2', unitN:1, back:'../../units/sci-ethics/#tests', pdf:'Bac_3AS_Corruption_Ethics_2_Mock_Exams',
  title:'Bac Mock Exam 2: Ethics in Business, a Key to Trust',
  stream:['الشعب العلمية','Filières scientifiques','Scientific streams'],
  text:{ title:'Ethics in Business: A Key to Trust', paras:[

@@ -190,5 +190,9 @@ window.EXAM = {
    "<b>Topic Two:</b> Your school wants to close its library because \"everything is on the internet\". Write a speech of about 80 to 120 words to defend the library."
   ],
   "model": "<p><b>More Than Old Stones</b></p><p>Some of my friends think that ancient ruins are only old stones. I totally disagree. First, places like Timgad, Djemila and Tipaza tell us who we are and how our ancestors used to live. A people without a past has no future. Second, these sites attract tourists, so they create jobs for guides, hotels and craftsmen.</p><p>Unfortunately, some visitors write on the walls or leave rubbish. We must stop this. Schools should organise visits, and the authorities have to protect every monument.</p><p>In short, these stones survived wars and sand for two thousand years. It would be a shame if they disappeared because of us!</p>"
- }
+ },
+ "kb": [
+  438,
+  416
+ ]
 };

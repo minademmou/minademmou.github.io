@@ -22,13 +22,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 /* English practice content keeps left-to-right even when the interface is Arabic */
 .en,.a,.word,.chips,.blk,.sheet p,input[type=text],select,.fb i{direction:ltr;unicode-bidi:isolate}
 [dir=rtl] .a,[dir=rtl] .word{text-align:left}
-.lang{display:flex;gap:2px;padding:3px;border-radius:99px;background:rgba(0,0,0,.25)}
-.lang button{min-height:38px;min-width:40px;padding:0 8px;border:0;border-radius:99px;background:transparent;color:#E9DDFB}
+.lang{display:flex;gap:0;padding:3px;border-radius:99px;background:rgba(0,0,0,.25)}
+.lang button::after{content:"";position:absolute;inset:-3px 0}
+.lang button{position:relative;min-height:38px;min-width:44px;padding:0 8px;border:0;border-radius:99px;background:transparent;color:#E9DDFB}
 .lang button[aria-pressed=true]{background:#fff;color:var(--pd)}
 .home{color:#fff;text-decoration:none;font-weight:700;border:2px solid #fff;border-radius:12px;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="../assets/sidebar.css?v=ac26db16">
+<link rel="stylesheet" href="../assets/sidebar.css?v=80a936d7">
 </head>
 <body>
 <style>
@@ -59,6 +60,11 @@ header{padding-top:12px}
 .units{flex-wrap:nowrap;gap:6px}.units button{flex:1 1 auto;min-width:min-content;padding:8px 6px;font-size:15px;line-height:1.25}
 nav{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
 }
+.gbar{display:none}
+@media (max-width:640px){ /* a game is chosen: the title, the units and the games fold into one line, so the question comes first */
+.play .top>div:not([class]),.play .units,.play #modes{display:none}.play .stats{margin-bottom:12px}
+.play .gbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}.gbar b{color:var(--p);font-size:17px}.gbar button{flex:none}
+.play main{padding-top:12px}}
 @media (max-width:345px){.units{gap:4px}.units button{padding:8px 4px;font-size:14px}}
 </style>
 <header>
@@ -123,7 +129,7 @@ select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px
 .note{color:var(--mute);font-size:14px}
 .notbac{margin:0 0 14px;padding:14px 18px;border-radius:16px;border:2px solid var(--p);background:var(--card)}.notbac a{display:inline-block;padding:8px 4px;color:var(--p);font-weight:700}
 </style>
-<main><p class="notbac" id="notbac" hidden></p><section class="panel" id="stage" aria-live="polite"></section>
+<main><div class="gbar"><b id="gnow"></b><button type="button" id="gchg" data-u="chg"></button></div><p class="notbac" id="notbac" hidden></p><section class="panel" id="stage" aria-live="polite"></section>
 <p class="note" data-u="foot"></p></main>
 
 <script src="units.js?v=b807b803"></script>
@@ -138,7 +144,7 @@ const U={
  h1:["ساحة تدريب البكالوريا","Arène d’anglais du Bac","Bac English Arena"],
  nb:["هذه اللعبة من مستوى البكالوريا. لمستواك:","Ce jeu est de niveau Bac. Pour ton niveau :","This game is at Bac level. For your level:"],nb1:["تحدّي اليوم","Défi du jour","Daily challenge"],
  hsub:["تدرّب كأنك في البكالوريا، والتصحيح فوري.","Entraîne-toi comme au Bac. Chaque réponse est corrigée tout de suite.","Train like the Bac. Every answer is checked at once."],
- xp:["نقاط","points","XP"],streak:["متتالية","série","streak"],best:["أفضل سباق","meilleur sprint","best sprint"],back:["→ رجوع","← Retour","← Back"],
+ xp:["نقاط","points","XP"],streak:["متتالية","série","streak"],best:["أفضل سباق","meilleur sprint","best sprint"],back:["→ رجوع","← Retour","← Back"],chg:["غيّر اللعبة","Changer de jeu","Change game"],
  civ:["الحضارات القديمة","Civilisations anciennes","Ancient Civilizations"],eth:["أخلاقيات العمل","Éthique des affaires","Ethics in Business"],
  edu:["التعليم في العالم","L’éducation dans le monde","Education in the World"],saf:["Safety First","Safety First","Safety First"],ast:["علم الفلك","Astronomie","Astronomy"],
  m_read:["فهم النص","Compréhension écrite","Reading"],s_read:["نص وأسئلة مثل البكالوريا","texte et questions du Bac","a text with Bac questions"],
@@ -471,17 +477,19 @@ $("#lang").onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;lang=b.
 const run=()=>{
  document.querySelectorAll("#modes button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mode));
  if(!unitsFor().includes(unit))unit=unitsFor()[0];
- $("#units").innerHTML=unitsFor().map(k=>`<button data-unit="${k}" aria-pressed="${k===unit}">${esc(u(k))}</button>`).join("");paint();
+ $("#units").innerHTML=unitsFor().map(k=>`<button data-unit="${k}" aria-pressed="${k===unit}">${esc(u(k))}</button>`).join("");$("#gnow").innerHTML=`<bdi>${esc(u(unit))}</bdi>`;paint();
  if(mode==="read")reading();else if(mode==="rw"||mode==="snd"||mode==="wf")round(mode);else if(mode==="byp")byp();else sprint();
  try{history.replaceState(null,"","#"+unit+"-"+mode)}catch(e){}
 };
-document.querySelectorAll("#modes button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;run()});
+document.querySelectorAll("#modes button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;run();fold(true)});
+const phone=matchMedia("(max-width:640px)"),fold=on=>{document.body.classList.toggle("play",on);if(phone.matches)scrollTo(0,0)};
+$("#gchg").onclick=()=>{fold(false);document.querySelector("#modes [aria-pressed=true]").focus({preventScroll:true})};
 $("#units").onclick=e=>{const b=e.target.closest("[data-unit]");if(!b)return;unit=b.dataset.unit;run()};
-const h=(location.hash||"").slice(1).split("-");if(D[h[0]])unit=h[0];if(["read","rw","snd","wf","byp","sprint"].includes(h[1]))mode=h[1];
+const h=(location.hash||"").slice(1).split("-");if(D[h[0]])unit=h[0];if(["read","rw","snd","wf","byp","sprint"].includes(h[1])){mode=h[1];document.body.classList.add("play")}
 chrome();run();
 }
 </script>
-<script src="../assets/sidebar.js?v=91402de1"></script>
+<script src="../assets/sidebar.js?v=0f76307b"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ff8ab38763de4cad9e555119818681f2"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

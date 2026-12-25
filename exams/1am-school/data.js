@@ -190,5 +190,9 @@ window.EXAM = {
    "Write an email (5 or 6 lines) to your friend to describe your school.<br><i>Notes: name and town · big / small · there is / there are · your classroom · your favourite place</i>"
   ],
   "model": "<p>Dear Lucy,</p><p>I want to tell you about my school. It is in Batna and it is big and clean. There are eighteen classrooms and there is a library. My classroom is on the second floor. There are ten trees in the playground. My favourite place is the library because it is quiet. What about your school?</p><p>Your friend, Meriem</p>"
- }
+ },
+ "kb": [
+  420,
+  408
+ ]
 };

@@ -1,7 +1,7 @@
 // Mrs Mina Demmou's Bac mock exam 1 (Ethics in Business, scientific streams), from files/Bac_3AS_Corruption_Ethics_2_Mock_Exams.pdf.
 // Exam text and questions = hers. Answer key + model article = written for the site (to be checked by her).
 window.EXAM = {
- id:'ethics-1', short:'Mock exam 1', unitN:1, back:'../../units/sci-ethics/#tests', pdf:'Bac_3AS_Corruption_Ethics_2_Mock_Exams',
+ kb:[447,424], id:'ethics-1', short:'Mock exam 1', unitN:1, back:'../../units/sci-ethics/#tests', pdf:'Bac_3AS_Corruption_Ethics_2_Mock_Exams',
  title:'Bac Mock Exam 1: Corruption, the Hidden Enemy of Development',
  stream:['الشعب العلمية','Filières scientifiques','Scientific streams'],
  text:{ title:'Corruption: The Hidden Enemy of Development', paras:[

@@ -158,5 +158,9 @@ window.EXAM = {
    "Write a short biography (8 to 10 lines) of a scientist or an inventor you admire.<br><i>Notes: born (when / where) · studies · invention or discovery · why it is important · died</i>"
   ],
   "model": "<p>Alexander Graham Bell was an inventor who changed our life. He was born in Edinburgh, in Scotland, in 1847. He was a teacher of deaf people and he was very interested in sound. While he was working on a new kind of telegraph with his assistant, he had the idea of the telephone. In 1876, he made the first call. His invention is important because it helps people to talk from far away. He died in Canada in 1922. I admire him because he never stopped learning.</p>"
- }
+ },
+ "kb": [
+  431,
+  409
+ ]
 };

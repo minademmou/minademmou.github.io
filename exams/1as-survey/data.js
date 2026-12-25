@@ -161,5 +161,9 @@ window.EXAM = {
    "<b>Topic Two:</b> Is it better to read on paper or on a screen? Give your opinion in about 80 words."
   ],
   "model": "<p>The aim of this report is to show how teenagers spend their free time. We interviewed fifty pupils of our school. Forty per cent said that they played video games, while thirty per cent preferred sport. Twenty per cent said that they listened to music, and only ten per cent read books.</p><p>To conclude, most pupils like activities at home. We think that the school should open more clubs in order to encourage reading and sport.</p>"
- }
+ },
+ "kb": [
+  443,
+  404
+ ]
 };

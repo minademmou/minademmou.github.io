@@ -190,5 +190,9 @@ window.EXAM = {
    "A friend writes: \"I am always tired and I can't work well at school.\" Answer with some advice (6 to 8 lines).<br><i>Notes: breakfast · fruit / vegetables · sport · phone at night · hours of sleep</i>"
   ],
   "model": "<p>Dear Hiba,</p><p>I am sorry to hear about your problem. I think you should change some habits. First, you must have breakfast every morning. You should eat fruit and vegetables and you shouldn't eat too many sweets. You should also do some sport twice a week. At night, don't use your phone in bed. You have to sleep eight or nine hours. I hope you will feel better soon.</p><p>Your friend, Meriem</p>"
- }
+ },
+ "kb": [
+  421,
+  404
+ ]
 };

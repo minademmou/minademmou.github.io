@@ -214,5 +214,9 @@ window.EXAM = {
    "<b>Topic Two:</b> An online advert promised \"perfect English in seven days\". You paid, but you received nothing. Write an opinion article of about 80 to 120 words to denounce false advertising."
   ],
   "model": "<p><b>Stop Drinking Your Health Away!</b></p><p>Dear schoolmates, before every exam I see the same colourful cans on your desks. Energy drinks look harmless, but they are not. First, they contain so much caffeine that your heart beats faster and you cannot sleep. Second, they are full of sugar, which may cause obesity and diabetes. As a result, you arrive at the exam tired and stressed.</p><p>There are better solutions. You should sleep early, drink enough water and have a healthy breakfast. You ought to start revising weeks before the exam, not the night before.</p><p>Remember: a good mark never comes out of a can. It is high time we took care of our bodies!</p>"
- }
+ },
+ "kb": [
+  437,
+  411
+ ]
 };

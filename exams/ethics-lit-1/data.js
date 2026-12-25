@@ -226,5 +226,9 @@ window.EXAM = {
    "<b>Topic Two:</b> You noticed that some classmates used their phones to cheat in an exam. Write an article of about 80 to 120 words to denounce this unethical practice."
   ],
   "model": "<p><b>Look at the Label!</b></p><p>We all like new clothes, but do we know how they are made? Behind a very cheap T-shirt, there is often a worker who earns almost nothing and risks his life in an unsafe factory. Moreover, fast fashion creates mountains of waste, because clothes are thrown away after a few weeks.</p><p>We can change this. First, we should buy fewer clothes and keep them longer. Second, we ought to choose brands that respect their workers. Third, we can repair or exchange our old clothes.</p><p>Companies will not change unless we ask questions. The next time you see a \"bargain\", ask yourself: who is really paying for it?</p>"
- }
+ },
+ "kb": [
+  443,
+  423
+ ]
 };

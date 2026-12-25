@@ -190,5 +190,9 @@ window.EXAM = {
    "<b>Topic Two:</b> Someone wrote in a blog that ancient civilizations gave nothing to humanity. Write an article of about 80 to 120 words to show the opposite."
   ],
   "model": "<p><b>Phones at School: Yes, but with Rules</b></p><p>Phones are part of our lives, but should we use them in class? In my opinion, the answer is yes, provided that there are clear rules.</p><p>On the one hand, phones can be dangerous for our studies. Messages interrupt the lesson, and some pupils use them to cheat. On the other hand, a phone is also a dictionary, a camera and a small library. It helps us to look up words and watch scientific videos.</p><p>Therefore, the school should allow phones only when the teacher asks for them, and for a limited time. Unless we learn to control our phones today, they will control us tomorrow.</p>"
- }
+ },
+ "kb": [
+  434,
+  415
+ ]
 };

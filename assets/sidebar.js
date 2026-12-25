@@ -43,27 +43,32 @@ window.MD_ERR = {
  mark(i, ok){ const l = this.all(), x = l.find(y => y.i === i); if (!x) return; if (!ok) { x.s = 0; x.d = DAY() + 1; } else if (++x.s >= STEP.length) l.splice(l.indexOf(x), 1); else x.d = DAY() + STEP[x.s]; this.save(l); },
  due(){ const t = DAY(); return this.all().filter(x => x.d <= t); }, day:DAY
 };
+// {g, t} starts a group: a heading that opens on phones, a thin line on wider screens
 const ITEMS = [
  ['home','home','',['الرئيسية','Accueil','Home']],
  ['bac','cap','units/',['البكالوريا','Bac','Bac']],
  ['bem','book','units/bem/',['BEM رابعة متوسط','BEM 4AM','BEM 4AM']],
  ['more','more','levels/',['كل المستويات','Tous les niveaux','All levels']],
- 0,
+ {g:'learn', t:['تعلّم','Apprendre','Learn']},
  ['lessons','list','#lessons',['دروس القواعد','Grammaire','Grammar lessons']],
  ['exams','exam','#exams',['اختبارات وحلول','Examens corrigés','Exams with keys']],
  ['official','stamp','official/',['مواضيع رسمية','Sujets officiels','Official papers']],
  ['books','shelf','#books',['كتب وتمارين','Livres et exercices','Books & exercises']],
  ['sug','star','suggestions/',['اقتراحات باك 2027','Suggestions Bac 2027','Bac 2027 tips']],
- 0,
+ {g:'train', t:['تدرّب','S’entraîner','Practise']},
  ['plan','cal','plan/',['خطة المراجعة','Plan de révision','Revision plan']],
  ['my','note','my/',['دفتر أخطائي','Mes erreurs','My mistakes']],
  ['ready','gauge','my/#ready',['هل أنا جاهز؟','Suis-je prêt ?','Am I ready?']],
  ['daily','bolt','daily/',['تحدّي اليوم','Défi du jour','Daily challenge']],
  ['game','play','arena/',['لعبة الساحة','Jeu de l’arène','Arena game']],
+ {g:'tools', t:['أدوات','Outils','Tools']},
  ['calc','calc','calc/',['احسب معدلك','Calcule ta moyenne','Average calculator']],
  ['parents','family','parents/',['للأولياء','Pour les parents','For parents']],
  ['insta','insta','https://www.instagram.com/mrs_mina.eng/',['إنستغرام','Instagram','Instagram']]
 ];
+// Middle school years 1 to 4: what belongs to the Bac (or to an exam year) is not listed. Everything stays in "All levels"
+const HIDE = p => /^[123]am$/.test(p) ? ['bac','sug','game','calc','official','plan'] : p === 'bem' ? ['bac','sug','game'] : [];
+let GRP = '';
 const rel = location.pathname.slice(new URL(BASE).pathname.length);
 const active = () => {
  if (/^units\/bem|^lessons\/bem-|^exams\/bem/.test(rel)) return 'bem';
@@ -95,10 +100,11 @@ function drawer(open){ const b = document.body, was = b.classList.contains('msb-
 bar.addEventListener('click', e => { if (e.target.closest('button')) { drawer(true); MD_LAYER.open(() => drawer(false)); } else if (e.target.closest('a[href$="#lessons"],a[href$="#exams"]')) setTimeout(render); });
 const shut = () => LAY.length ? MD_LAYER.back() : drawer(false);
 shade.addEventListener('click', shut);
-nav.addEventListener('click', e => { if (e.target.closest('.msb-x') || (e.target.closest('a[target]') && document.body.classList.contains('msb-open'))) shut(); });
+nav.addEventListener('click', e => { const h = e.target.closest('[data-g]'); if (h) { GRP = h.dataset.g === GRP ? '-' : h.dataset.g; nav.querySelectorAll('[data-g]').forEach(b => b.setAttribute('aria-expanded', b.dataset.g === GRP)); nav.querySelectorAll('[data-in]').forEach(i => i.classList.toggle('o', i.dataset.in === GRP)); return; }
+ if (e.target.closest('.msb-x') || (e.target.closest('a[target]') && document.body.classList.contains('msb-open'))) shut(); });
 addEventListener('keydown', e => { if (!document.body.classList.contains('msb-open')) return;
  if (e.key === 'Escape') shut();
- else if (e.key === 'Tab') { const f = [...nav.querySelectorAll('button,a')], i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } } });
+ else if (e.key === 'Tab') { const f = [...nav.querySelectorAll('button,a')].filter(x => x.offsetWidth), i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } } });
 matchMedia('(min-width:761px)').addEventListener('change', e => { if (e.matches) document.body.classList.remove('msb-open'); });
 addEventListener('pageshow', () => document.body.classList.remove('msb-open'));
 function render(){
@@ -106,9 +112,12 @@ function render(){
  cpr.innerHTML = `<span dir="ltr">© 2026 Mrs Mina Demmou</span> <a href="${BASE}rights/">${['حقوق الاستعمال','Droits d’utilisation','Rights of use'][l]}</a>`;
  nav.setAttribute('aria-label', ['القائمة','Menu','Menu'][l]);
  tabs(l, on);
- nav.innerHTML = `<button type="button" class="msb-x" aria-label="${['إغلاق القائمة','Fermer le menu','Close the menu'][l]}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><a class="msb-logo" href="${BASE}"><img src="${BASE}assets/badge.png" width="68" height="68" alt=""><b>Mrs Mina</b></a><ul class="msb-menu">` + ITEMS.map(x => { if (!x) return '<li class="sep" role="presentation"></li>';
+ const hid = HIDE(get('md-pick') || (get('md-level') === 'bem' ? 'bem' : '')), shown = ITEMS.filter(x => x.g || x[0] === on || !hid.includes(x[0])); let g = '';
+ if (!GRP) { GRP = 'learn'; let c = ''; for (const x of ITEMS) { if (x.g) c = x.g; else if (x[0] === on && c) GRP = c; } }   // the group of this page is open
+ nav.innerHTML = `<button type="button" class="msb-x" aria-label="${['إغلاق القائمة','Fermer le menu','Close the menu'][l]}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><a class="msb-logo" href="${BASE}"><img src="${BASE}assets/badge.png" width="68" height="68" alt=""><b>Mrs Mina</b></a><ul class="msb-menu">` + shown.map(x => {
+  if (x.g) { g = x.g; return `<li class="grp"><button type="button" data-g="${g}" aria-expanded="${g === GRP}"><span>${x.t[l]}</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></li>`; }
   const [k, ic, h, t] = x, ext = /^http/.test(h), href = ext ? h : BASE + h + (k === 'bac' && s6 ? '#' + s6 : '');
-  return `<li><a href="${href}"${k === on ? ' class="on" aria-current="page"' : ''}${ext ? ' target="_blank" rel="noopener"' : ''}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[ic]}"/></svg><span>${t[l]}</span></a></li>`; }).join('') + '</ul>';
+  return `<li${g ? ` data-in="${g}"${g === GRP ? ' class="o"' : ''}` : ''}><a href="${href}"${k === on ? ' class="on" aria-current="page"' : ''}${ext ? ' target="_blank" rel="noopener"' : ''}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[ic]}"/></svg><span>${t[l]}</span></a></li>`; }).join('') + '</ul>';
 }
 // Back button (.back in every top bar): returns to the page the pupil came from inside the site, otherwise to the parent page
 let depth = 1;
@@ -121,6 +130,31 @@ document.addEventListener('click', e => { const b = e.target.closest('.bar .back
 addEventListener('hashchange', render); addEventListener('md-pick', render); // the home tells us when the level changes
 new MutationObserver(render).observe(document.documentElement, {attributes:true, attributeFilter:['lang']}); // follows the page's language buttons
 render();
+// Search on every page: a button in the top bar opens this window over the page. The lists are loaded only when it is used (the home has them already).
+{ const FV = 'v=02ccb62c' /* written by assets/subs/_src/findver.py */, LISTS = ['lessons/list.js','assets/library.js','assets/exams-index.js','assets/books.js','assets/official.js','assets/find.js'];
+ const L = () => I[document.documentElement.lang] ?? 0, NAME = ['ابحث عن درس أو تمرين أو اختبار','Cherche une leçon, un exercice, un examen','Search a lesson, an exercise or an exam'];
+ const ov = document.createElement('div'); ov.className = 'ov'; ov.id = 'ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+ ov.innerHTML = '<div class="pal"><input id="q" type="search" autocomplete="off"><ul id="res"></ul></div>'; document.body.append(ov);
+ const q = ov.querySelector('input'), res = ov.querySelector('ul'), isOpen = () => ov.classList.contains('open'); let from = null, got = null;
+ const has = f => ({'lessons/list.js':window.LESSONS, 'assets/library.js':window.MD_LIBRARY, 'assets/exams-index.js':window.MD_EXAMS, 'assets/books.js':window.MD_BOOKS, 'assets/official.js':window.MD_OFFICIAL, 'assets/find.js':window.MD_SEARCH})[f];
+ const load = () => got || (got = LISTS.filter(f => !has(f)).reduce((p, f) => p.then(() => new Promise((ok, no) => { const s = document.createElement('script'); s.src = `${BASE}${f}?${FV}`; s.onload = ok; s.onerror = no; document.head.append(s); })), Promise.resolve()).catch(e => { got = null; throw e; }));
+ const show = () => { res.innerHTML = MD_SEARCH(q.value, L(), BASE); res.scrollTop = 0; };
+ const fill = () => window.MD_SEARCH && LISTS.every(has) ? show() : load().then(() => { if (isOpen()) show(); }, () => { res.innerHTML = `<li class="none">${['لا يوجد اتصال بالإنترنت. حاول مرة أخرى.','Pas de connexion. Réessaie.','No connection. Try again.'][L()]}</li>`; });
+ const close = () => { ov.classList.remove('open'); if (from && from.isConnected) from.focus({preventScroll:true}); };
+ window.MD_FIND = text => { if (isOpen()) return; from = document.activeElement; q.value = text || ''; q.placeholder = NAME[L()]; q.setAttribute('aria-label', NAME[L()]); ov.setAttribute('aria-label', NAME[L()]); ov.classList.add('open'); MD_LAYER.open(close); q.focus(); fill(); };
+ q.addEventListener('input', fill);
+ document.addEventListener('click', e => { if (e.target.closest('[data-find]')) MD_FIND(); else if (e.target === ov) MD_LAYER.back(); });
+ addEventListener('keydown', e => { const op = isOpen();
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); op ? MD_LAYER.back() : MD_FIND(); }
+  else if (op && e.key === 'Escape') { e.preventDefault(); MD_LAYER.back(); }
+  else if (op && e.key === 'Enter' && e.target === q) { const a = res.querySelector('a'); if (a && q.value.trim()) a.click(); }
+  else if (op && e.key === 'Tab') { const f = [q, ...res.querySelectorAll('a')], i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } } });
+ // pages draw their bar again when the language changes: put the button back each time
+ const put = () => { const t = document.querySelector('.bar .tools .lang, header .top > .lang'); if (!t) return; let b = t.parentElement.querySelector('[data-find]');
+  if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'fnd'; b.dataset.find = ''; b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.3-4.3"/></svg>'; t.before(b); }
+  const n = NAME[L()]; if (b.getAttribute('aria-label') !== n) b.setAttribute('aria-label', n); };
+ put(); new MutationObserver(put).observe(document.body, {childList:true, subtree:true}); new MutationObserver(put).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+}
 // Long copies carry the source (not on the official papers, they are not hers; short copies stay clean for dictionaries)
 if (!/^official\//.test(rel)) document.addEventListener('copy', e => {
  const s = getSelection(), t = String(s); if (t.length < 120 || !s.rangeCount || !e.clipboardData || e.target.closest?.('input,textarea,[contenteditable]')) return;
@@ -130,6 +164,6 @@ if (!/^official\//.test(rel)) document.addEventListener('copy', e => {
  e.clipboardData.setData('text/html', `${d.innerHTML}<p>© Mrs Mina Demmou · <a href="${url}">${url}</a></p>`); e.preventDefault();
 });
 // English mode: small Arabic line under every English text
-{ const V = 'v=d624ad7f', /* written by assets/subs/_src/build.js */ c = document.createElement('link'), j = document.createElement('script');
+{ const V = 'v=c8999594', /* written by assets/subs/_src/build.js */ c = document.createElement('link'), j = document.createElement('script');
  c.rel = 'stylesheet'; c.href = `${BASE}assets/subs/subs.css?${V}`; j.src = `${BASE}assets/subs/subs.js?${V}`; j.dataset.dict = `${BASE}assets/subs/ar.json?${V}`; document.head.append(c, j); }
 })();

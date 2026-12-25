@@ -163,5 +163,9 @@ window.EXAM = {
    "<b>Topic Two:</b> \"The poor pay the highest price when resources are wasted.\" Give your opinion in about 100 words."
   ],
   "model": "<p><b>Small actions, big results</b></p><p>Every day, a lot of water and energy is wasted in our homes and in our school. Our country is dry, so this problem concerns all of us.</p><p>What can be done? At home, taps should be turned off while we are brushing our teeth. Short showers are better than baths. At school, lights must be switched off when we leave the classroom, and broken taps must be reported quickly.</p><p>These actions are easy and free. If every pupil saves ten litres a day, our school will save thousands of litres every week. Let's start today so that our children can enjoy clean water tomorrow!</p>"
- }
+ },
+ "kb": [
+  426,
+  410
+ ]
 };

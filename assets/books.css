@@ -20,6 +20,7 @@
 .off span{line-height:1.45}.off span>span{display:inline-block}
 .off small{display:block;color:var(--mute);font-weight:600}
 .off a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--acc);color:var(--onacc,#fff);font-weight:700;text-decoration:none}
+.off li>a{flex-direction:column;gap:0;min-height:52px;line-height:1.3}.off li>a small{display:block;color:inherit;font-weight:600;font-size:13px;line-height:1.3;white-space:nowrap} /* the size sits under the word */
 .off a.k{background:none;color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
 .off a:hover{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:560px){.off li{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr)}.off li>span{grid-column:2/-1}.off b{grid-row:1/3}.off a{grid-row:2}}

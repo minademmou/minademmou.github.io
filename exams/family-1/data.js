@@ -226,5 +226,9 @@ window.EXAM = {
    "<b>Topic Two:</b> Your best friend is very stressed because of the Bac exam. Write him / her a letter of about 80 to 120 words to give some advice."
   ],
   "model": "<p><b>Put Down Your Phone, Pick Up a Friend</b></p><p>How many online friends do you have? And how many of them would visit you if you were ill? Today, many teenagers spend hours on their phones, but they feel lonely and stressed.</p><p>Real friends are different. They listen to us, make us laugh and help us in hard times. That is why we should spend more time with them. We could play sport, join a club or simply have a coffee together. We ought to talk to our families too, because they love us more than any stranger online.</p><p>I would rather have two true friends than two thousand \"likes\". What about you?</p>"
- }
+ },
+ "kb": [
+  439,
+  418
+ ]
 };

@@ -163,5 +163,9 @@ window.EXAM = {
    "<b>Topic Two:</b> You are a reporter. Write about 100 words about a fire or a flood. Report what two witnesses said."
   ],
   "model": "<p><b>Earthquake: be ready!</b></p><p><b>Before:</b> prepare a bag with water, a torch, a radio and medicines. Choose a safe place in your home and talk about it with your family.</p><p><b>During:</b> stay calm. Drop to the floor, cover your head under a solid table and hold on. Keep away from windows. Don't run to the stairs and never use the lift.</p><p><b>After:</b> turn off the gas and go outside carefully. Help children and old people first. Don't go back inside until experts say that it is safe. You had better listen to the radio, because other shocks may follow.</p><p>If you know these rules, you will save lives.</p>"
- }
+ },
+ "kb": [
+  430,
+  405
+ ]
 };

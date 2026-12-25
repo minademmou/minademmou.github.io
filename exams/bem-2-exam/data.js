@@ -154,5 +154,9 @@ window.EXAM = {
    "Your English pen friend Tom wants to know about an unforgettable experience in your life. Write him an email of 8 to 10 lines.<br><i>Notes: when / where / with whom · what you were doing · what happened suddenly · how you felt · what you learnt</i>"
   ],
   "model": "<p>Dear Tom,</p><p>Thank you for your email. I want to tell you about an unforgettable experience. Last summer, I went to the mountains with my family. While we were having a picnic, we heard a strange noise. It was a baby fox! It was small and very hungry.</p><p>My little brother was scared, but I was excited. We gave it some water and stayed calm. After a few minutes, its mother appeared and they left together. I have never seen a more beautiful moment!</p><p>I learnt that wild animals are not our enemies. Have you ever met a wild animal? Write back soon.</p><p>Your friend, Yanis</p>"
- }
+ },
+ "kb": [
+  418,
+  402
+ ]
 };

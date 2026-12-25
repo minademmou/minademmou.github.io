@@ -13,7 +13,7 @@ const UI = {
  word:['الكلمة','Mot','Word'], meaning:['المعنى','Sens','Meaning'], example:['مثال','Exemple','Example'],
  mistake:['خطأ شائع','Erreur fréquente','Common mistake'], full:['الدرس الكامل مع اختبار','Leçon complète avec quiz','Full lesson with quiz'],
  gl:['دروس القواعد في هذه الوحدة','Leçons de grammaire de cette unité','Grammar lessons in this unit'], glB:['دروس القواعد في هذا المقطع','Leçons de grammaire de cette séquence','Grammar lessons in this sequence'],
- glD:['أنجزت {n} من {t}','{n} sur {t} terminées','Done: {n}/{t}'], glA:['أظهر كل الدروس ({n})','Voir toutes les leçons ({n})','Show all lessons ({n})'],
+ glD:['أنجزت {n} من {t}','{n} sur {t} terminées','Done: {n}/{t}'],
  show:['أظهر الحل','Voir la réponse','Show answer'], hide:['أخفِ الحل','Cacher','Hide answer'],
  showAll:['أظهر كل الحلول','Tout afficher','Show all answers'], hideAll:['أخفِ كل الحلول','Tout cacher','Hide all answers'],
  open:['افتح','Ouvrir','Open'], soon:['قيد التحضير','En préparation','Coming soon'], arena:['تدرّب في الساحة','S’entraîner dans l’arène','Practise in the Arena'],
@@ -108,19 +108,19 @@ function flashHTML(){
   <div class="fc-acts"><button class="ub" id="fcNo">${T(UI.dunno)}</button><button class="ub" id="fcYes">${T(UI.know)}</button></div>
   <p class="mute fc-left">${T(UI.left).replace('{n}', FC.queue.length)}</p></section>`;
 }
-// Grammar lessons of this unit, at the top of the page: not done first, 3 on a phone until "show all"
+// Grammar lessons of this unit, at the top of the page: not done first. On a phone it is one line that opens, so the tabs are on the first screen
 let GALL = false;
 function lessonsCard(){
  let d = []; try { d = JSON.parse(localStorage.getItem('md-done') || '[]'); } catch (e) {} if (!Array.isArray(d)) d = [];
  const G = U.grammar.map(g => ({...g, ok:d.includes(g.id)})), n = G.filter(g => g.ok).length; G.sort((a, b) => a.ok - b.ok);
- return `<section class="card ul${GALL ? ' all' : ''}"><div class="ul-h"><h2>${T(U.lv === 'bem' ? UI.glB : UI.gl)}</h2>${n ? `<span>${T(UI.glD).replace('{n}', n).replace('{t}', G.length)}</span>` : ''}</div>
- <ul>${G.map(g => `<li><a class="${g.ok ? 'ok' : ''}" href="../../lessons/${g.id}/"><span class="en" dir="ltr">${g.t}</span><b aria-hidden="true">${g.ok ? '✓' : ic(GO).replace('class="ic"','class="ic flip"')}</b></a></li>`).join('')}</ul>${G.length > 3 && !GALL ? `<button class="ub" id="ulA">${T(UI.glA).replace('{n}', G.length)}</button>` : ''}</section>`;
+ return `<section class="card ul${GALL ? ' all' : ''}"><button class="ul-b" id="ulA" aria-expanded="${GALL}" aria-controls="ulL"><span>${T(U.lv === 'bem' ? UI.glB : UI.gl)}</span><small${n ? ' class="ok"' : ''}>${n ? `<span class="sr">${T(UI.glD).replace('{n}', n).replace('{t}', G.length)}</span><bdi dir="ltr" aria-hidden="true">✓ ${n}/${G.length}</bdi>` : `(${G.length})`}</small><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="ul-h"><h2>${T(U.lv === 'bem' ? UI.glB : UI.gl)}</h2>${n ? `<span>${T(UI.glD).replace('{n}', n).replace('{t}', G.length)}</span>` : ''}</div>
+ <ul id="ulL">${G.map(g => `<li><a class="${g.ok ? 'ok' : ''}" href="../../lessons/${g.id}/"><span class="en" dir="ltr">${g.t}</span><b aria-hidden="true">${g.ok ? '✓' : ic(GO).replace('class="ic"','class="ic flip"')}</b></a></li>`).join('')}</ul></section>`;
 }
 const P = {
  lesson(){
   const L = U.lesson;
   return `<section class="card"><p class="en lead">${L.intro}</p>${ar(L.ar)}</section>
-  <section class="card"><h2>${T(UI.read)} · <span class="en">${L.text.title}</span></h2>
+  <section class="card"><h2 class="txh"><span>${T(UI.read)}</span><span class="en">${L.text.title}</span></h2>
    <div class="en text">${L.text.body.map(p => `<p>${p}</p>`).join('')}</div>${ar(L.text.ar)}</section>
   <section class="card"><h2>${T(UI.ideas)}</h2><ul class="ideas">${L.ideas.map(([e,a]) => `<li><span class="en">${e}</span>${ar(a)}</li>`).join('')}</ul></section>
   <aside class="remember"><b>💡 ${T(UI.remember)}</b><p class="en">${L.remember[0]}</p>${ar(L.remember[1])}</aside>
@@ -190,7 +190,7 @@ function paint(){
 </header>
 <main class="wrap">
  <nav class="crumbs" aria-label="Breadcrumb">${top} › <span>${unitL} ${U.n}</span> › <b aria-current="page">${T(UI.tabs[tab])}</b></nav>
- <section class="uhead"><span class="chip">🎓 ${chip}</span> <span class="chip">${unitL} ${U.n}</span><h1 class="en">${U.title}</h1><p class="theme">${T(U.theme)}</p><p class="tip">🧭 ${T(UI.tip)}</p></section>
+ <section class="uhead"><span class="chip">🎓 ${chip}</span> <span class="chip">${unitL} ${U.n}</span><h1 class="en">${U.title}</h1><p class="theme">${T(U.theme)}${lang === 'en' || U.theme[2] === U.title ? '' : ` · <bdi>${U.theme[2]}</bdi>`}</p><p class="tip">🧭 ${T(UI.tip)}</p></section>
  ${lessonsCard()}
  <div class="tabs" role="tablist" aria-label="${unitL}">${TABS.map(k => `<button role="tab" id="t-${k}" aria-controls="panel" aria-selected="${k===tab}" tabindex="${k===tab?0:-1}" data-t="${k}">${T(UI.tabs[k])}</button>`).join('')}</div>
  <div id="panel" role="tabpanel" aria-labelledby="t-${tab}" tabindex="0">${P[tab]()}</div>
@@ -222,7 +222,7 @@ document.addEventListener('click', e => {
  const l = e.target.closest('[data-l]');
  if (l) { lang = l.dataset.l; try { localStorage.setItem('md-lang', lang); } catch (x) {} const op = [...document.querySelectorAll('.ans')].filter(a => !a.hidden).map(a => a.id); paint(); op.forEach(i => { const a = document.getElementById(i), b = document.querySelector(`[aria-controls="${i}"]`); if (a && b) { a.hidden = false; b.setAttribute('aria-expanded', true); b.textContent = T(UI.hide); } }); return; }
  if (e.target.closest('#theme')) { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('md-theme', r.dataset.theme); } catch (x) {} return; }
- if (e.target.closest('#ulA')) { GALL = true; paint(); document.querySelectorAll('.ul a')[3]?.focus(); return; }
+ if (e.target.closest('#ulA')) { GALL = !GALL; document.querySelector('.ul').classList.toggle('all', GALL); document.getElementById('ulA').setAttribute('aria-expanded', GALL); return; }
  const t = e.target.closest('[data-t]'); if (t) { setTab(t.dataset.t); return; }
  const b = e.target.closest('.ans-b');
  if (b) { const a = document.getElementById(b.getAttribute('aria-controls')); const open = a.hidden; a.hidden = !open; b.setAttribute('aria-expanded', open); b.textContent = T(open ? UI.hide : UI.show); return; }
