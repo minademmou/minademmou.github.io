@@ -84,7 +84,7 @@ const levels = () => lv && !choosing ? `<div class="lvb"><span>${t("level")}: <b
 const wrongs = (l, head) => l.length ? `<section class="card"><h2>${t(head || 'missed')}</h2><ul class="wrongs">${l.map(q => `<li><p class="en ws" data-nosub>${answer(q)}</p><p class="mute">${rule(q)}</p></li>`).join('')}</ul></section>` : '';
 const share = () => `<button class="big1" data-wa>${t('wa')}</button><div class="share"><button class="ub" data-cp>${t('copy')}</button><button class="ub" data-st>${t('story')}</button></div>`;
 const link = () => location.origin + location.pathname + '#c=' + key() + '.' + bits();
-const message = () => { const b = bits(), s = streak(); return `${[...b].map(x => x === '1' ? '🟪' : '⬜').join('')} ${sum(b)}/5${s > 1 ? ' 🔥' + s : ''}\n${t('title')} ${day} · ${SHORT[lv]}\n${t('msg', {n:sum(b)})}\n${link()}`; };
+const message = () => { const b = bits(), s = streak(); return `${[...b].map(x => x === '1' ? '✓' : '✗').join(' ')} · ${sum(b)}/5\n${t('title')} ${day} · ${SHORT[lv]}\n${t('msg', {n:sum(b)})}${s > 1 ? '\n' + t('streak', {n:s}).replace(' 🔥', '') : ''}\n${link()}`; };
 function dayView(){
  const b = bits(), done = b.length === 5;
  const head = `<section class="dh"><h1>${t('title')}</h1><p>${t('lead')}</p>${ch ? `<p class="vs">${t('vs', {n:sum(ch.bits)})}</p>` : ''}${lv ? squares(b, G && G.S.ok === undefined ? b.length : -1) : ''}</section>`;
@@ -119,6 +119,7 @@ const S0 = MD_SHELL(U.title, tt => { T = tt; return `<div class="tabs" role="tab
 function view(){ return tab === 'hunt' ? huntView() : tab === 'free' ? freeView() : dayView(); }
 function draw(){ const d = document.getElementById('dq'); if (d) d.innerHTML = view(); }
 const flash = (b, s) => { const o = b.textContent; b.textContent = s; setTimeout(() => { b.textContent = o; }, 1800); };
+// wa.me turns coloured emoji (🟪 ⬜ 🔥 ✅) into question marks: only plain signs such as ✓ ✗ · in these messages
 const wa = s => open('https://wa.me/?text=' + encodeURIComponent(s), '_blank', 'noopener');
 document.getElementById('app').addEventListener('click', e => {
  const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset, q = G && G.list[G.i];
@@ -142,7 +143,7 @@ document.getElementById('app').addEventListener('click', e => {
  if (d.hf !== undefined) { H.got[H.fix] = d.hf === bank(lv).p[H.i].q[H.fix].good; H.fix = null; if (H.got.filter(x => x !== undefined).length === 5) endHunt(); else draw(); return; }
  if ('hx' in d) return endHunt();
  if ('ho' in d) { H = {i:(H.i + 1) % bank(lv).p.length, free:H.free}; draw(); scrollTo({top:0}); return; }
- if ('hs' in d) return wa(`${H.got.length ? [...Array(5)].map((_, i) => H.got[i] ? '🟪' : '⬜').join('') : ''}\n${t('hmsg', {n:H.got.filter(Boolean).length, t:bank(lv).p[H.i].t})}\n${location.origin + location.pathname}#hunt=${lv}.${H.i}`);
+ if ('hs' in d) return wa(`${H.got.length ? [...Array(5)].map((_, i) => H.got[i] ? '✓' : '✗').join(' ') : ''}\n${t('hmsg', {n:H.got.filter(Boolean).length, t:bank(lv).p[H.i].t})}\n${location.origin + location.pathname}#hunt=${lv}.${H.i}`);
  // share
  if ('wa' in d) return wa(message());
  if ('cp' in d) { navigator.clipboard.writeText(message()).then(() => flash(b, t('copied')), () => prompt('', link())); return; }

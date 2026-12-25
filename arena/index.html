@@ -416,10 +416,10 @@ async function shareCard(title,score,total){
  x.font="700 300px Fredoka, sans-serif";x.fillStyle="#ffffff";x.fillText(String(score),540,1200);
  x.font="700 110px Fredoka, sans-serif";x.fillStyle="#b4aacb";x.fillText("/ "+total,540,1340);
  x.font="600 52px Fredoka, sans-serif";x.fillStyle="#f3eefc";x.fillText(u(unit)+" · Bac English",540,1480);
- x.font="600 46px Fredoka, sans-serif";x.fillStyle="#d99a2b";x.fillText("mrs-mina-english.pages.dev",540,1700);
+ x.font="600 46px Fredoka, sans-serif";x.fillStyle="#d99a2b";x.fillText("minademmou.github.io",540,1700);
  x.fillStyle="#b4aacb";x.fillText("@mrs_mina.eng",540,1770);
  const blob=await new Promise(r=>c.toBlob(r,"image/png"));const file=new File([blob],"my-bac-score.png",{type:"image/png"});
- try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:"mrs-mina-english.pages.dev"});return}}catch(e){if(e.name==="AbortError")return}
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:"minademmou.github.io"});return}}catch(e){if(e.name==="AbortError")return}
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="my-bac-score.png";document.body.appendChild(a);a.click();a.remove();
  const fb=document.createElement("p");fb.className="note";fb.textContent=u("shared");S.appendChild(fb);
 }
