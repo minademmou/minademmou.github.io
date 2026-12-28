@@ -71,6 +71,7 @@ const HIDE = p => /^[123]am$/.test(p) ? ['bac','sug','game','calc','official','p
 let GRP = '';
 const rel = location.pathname.slice(new URL(BASE).pathname.length);
 const active = () => {
+ if (/^view\//.test(rel)) return /[?&]f=official\//.test(location.search) ? 'official' : 'books';
  if (/^units\/bem|^lessons\/bem-|^exams\/bem/.test(rel)) return 'bem';
  if (/^exams\//.test(rel)) return 'exams';
  const m = rel.match(/^(units|lessons|arena|calc|plan|parents|levels|suggestions|official|daily|my|listen)\//);
@@ -131,7 +132,7 @@ addEventListener('hashchange', render); addEventListener('md-pick', render); // 
 new MutationObserver(render).observe(document.documentElement, {attributes:true, attributeFilter:['lang']}); // follows the page's language buttons
 render();
 // Search on every page: a button in the top bar opens this window over the page. The lists are loaded only when it is used (the home has them already).
-{ const FV = 'v=02ccb62c' /* written by assets/subs/_src/findver.py */, LISTS = ['lessons/list.js','assets/library.js','assets/exams-index.js','assets/books.js','assets/official.js','assets/find.js'];
+{ const FV = 'v=c7269d28' /* written by assets/subs/_src/findver.py */, LISTS = ['lessons/list.js','assets/library.js','assets/exams-index.js','assets/books.js','assets/official.js','assets/find.js'];
  const L = () => I[document.documentElement.lang] ?? 0, NAME = ['ابحث عن درس أو تمرين أو اختبار','Cherche une leçon, un exercice, un examen','Search a lesson, an exercise or an exam'];
  const ov = document.createElement('div'); ov.className = 'ov'; ov.id = 'ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
  ov.innerHTML = '<div class="pal"><input id="q" type="search" autocomplete="off"><ul id="res"></ul></div>'; document.body.append(ov);
@@ -164,6 +165,6 @@ if (!/^official\//.test(rel)) document.addEventListener('copy', e => {
  e.clipboardData.setData('text/html', `${d.innerHTML}<p>© Mrs Mina Demmou · <a href="${url}">${url}</a></p>`); e.preventDefault();
 });
 // English mode: small Arabic line under every English text
-{ const V = 'v=c8999594', /* written by assets/subs/_src/build.js */ c = document.createElement('link'), j = document.createElement('script');
+{ const V = 'v=d3d3af7a', /* written by assets/subs/_src/build.js */ c = document.createElement('link'), j = document.createElement('script');
  c.rel = 'stylesheet'; c.href = `${BASE}assets/subs/subs.css?${V}`; j.src = `${BASE}assets/subs/subs.js?${V}`; j.dataset.dict = `${BASE}assets/subs/ar.json?${V}`; document.head.append(c, j); }
 })();

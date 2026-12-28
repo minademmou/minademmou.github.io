@@ -100,8 +100,8 @@ const index = l => { const T = a => Array.isArray(a) ? a[l] : a, O = MD_OFFICIAL
  return [...window.LESSONS.map(x => { const a = MD_AR[x.id] || [], v = x.lv || 'bac'; return [x.t, 'lessons/' + x.id + '/', `${LV[v]} · ${l === 0 && a[0] || T(UI.lessons)}`, x.id.replace(/-/g,' ') + ' ' + a.join(' ') + ' grammar grammaire القواعد درس', v]; }),
   ...Object.entries(MD_UNITS).flatMap(([g,L]) => L.map(u => [u[1], 'units/' + u[0] + '/', `${g === 'bem' ? 'BEM' : 'Bac'} · ${T(u[2])}`, all(u[2]) + ' ' + (u[4] || '') + ' unit وحدة vocabulary مفردات'])),
   ...MD_EXAMS.map(e => [T(e.name), 'exams/' + e.id + '/', `${LV[e.lv]} · ${T(UI.tEx)}`, all(e.name) + ' exam examen اختبار موضوع تصحيح حل']),
-  ...MD_LIBRARY.map(b => [T(b.t), 'files/' + b.f + '.pdf', `${LV[b.lv]} · ${MD_BOOKS.KIND[b.k][l]}`, all(b.t) + ' ' + all(MD_BOOKS.KIND[b.k]) + ' ' + b.f.replace(/_/g,' ') + ' pdf كتاب تمارين']),
-  ...['sci','lph','fl','bem'].flatMap(g => MD_OFFICIAL.list(g).map(p => [`${g === 'bem' ? 'BEM' : 'Bac'} ${p.y}`, `files/official/${g}-${p.y}.pdf`, T(O[g]), p.t.map(t => t[0]).join(' ') + ' ' + all(O[g]) + ' bac بكالوريا باك bem موضوع رسمي sujet official paper'])),
+  ...MD_LIBRARY.map(b => [T(b.t), 'view/?f=' + b.f, `${LV[b.lv]} · ${MD_BOOKS.KIND[b.k][l]}`, all(b.t) + ' ' + all(MD_BOOKS.KIND[b.k]) + ' ' + b.f.replace(/_/g,' ') + ' pdf كتاب تمارين']),
+  ...['sci','lph','fl','bem'].flatMap(g => MD_OFFICIAL.list(g).map(p => [`${g === 'bem' ? 'BEM' : 'Bac'} ${p.y}`, `view/?f=official/${g}-${p.y}`, T(O[g]), p.t.map(t => t[0]).join(' ') + ' ' + all(O[g]) + ' bac بكالوريا باك bem موضوع رسمي sujet official paper'])),
   ...PAGES.map(p => [p[l], p[3], '', p.slice(0,3).join(' ')])]; };
 return (q, l, base) => { if (!IDX || was !== l) { IDX = index(l); was = l; }
  let pick = ''; try { pick = localStorage.getItem('md-pick') || ''; } catch (e) {}

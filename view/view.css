@@ -1,0 +1,7 @@
+/* A paper or a book read inside the site, page by page */
+.pgs{display:grid;gap:14px;max-width:900px;margin:0 auto 20px;padding:0;list-style:none}
+.pgs img{display:block;width:100%;height:auto;border-radius:8px;background:#fff;box-shadow:0 0 0 1px var(--line),0 8px 18px -12px rgba(35,25,56,.5)}
+.vb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;max-width:900px;margin:0 auto 16px}
+.vb .tabs{position:static;flex:1 1 220px;margin:0}
+.vb .ub{flex:1 1 180px;justify-content:center}.vb small{font-size:13px;font-weight:600}
+@media print{.vb,.uhead .tip{display:none}.pgs img{box-shadow:none;break-after:page}}
