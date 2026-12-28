@@ -6,8 +6,8 @@ const D = window.LESSON, LIST = window.LESSONS || [];
 const UI = {
  s1:['القاعدة','La règle','The rule'], s2:['أمثلة','Exemples','Examples'], s3:['أخطاء شائعة','Erreurs fréquentes','Common mistakes'], s4:['على نمط البكالوريا','Style Bac','Bac style'], s5:['تدرّب الآن','Entraîne-toi','Practise now'],
  thP:['الأداة','Outil','Pattern'], thR:['القاعدة','Règle','Rule'],
- no:['الدرس {n}','Leçon {n}','Lesson {n}'], min:['⏱ {n} دقائق','⏱ {n} minutes','⏱ {n} minutes'],
- all:['🎓 كل الشعب','🎓 Toutes les filières','🎓 All streams'], lit:['🎓 آداب ولغات','🎓 Lettres et langues','🎓 Letters & languages'], sci:['🎓 الشعب العلمية','🎓 Filières scientifiques','🎓 Scientific streams'],
+ no:['الدرس {n}','Leçon {n}','Lesson {n}'], min:['⏱ {n} دقائق','⏱ {n} minutes','⏱ {n} minutes'], minL:['⏱ {n} دقيقة','⏱ {n} minutes','⏱ {n} minutes'], // Arabic: 3-10 دقائق, above 10 دقيقة
+ all:['كل الشعب','Toutes les filières','All streams'], lit:['آداب ولغات','Lettres et langues','Letters & languages'], sci:['الشعب العلمية','Filières scientifiques','Scientific streams'],
  gt:['التصريف','Conjugaison','Tenses & verb forms'], gc:['أدوات الربط','Connecteurs','Connectors'],
  qI:['أجب ثم اضغط "تحقّق". التصحيح يظهر فورًا.','Réponds puis appuie sur « Vérifier ». La correction s’affiche tout de suite.','Answer, then press "Check". The correction shows at once.'],
  check:['تحقّق','Vérifier','Check'], right:['صحيح! أحسنت 👏','Correct ! Bravo 👏','Correct! Well done 👏'], wrong:['ليس تمامًا. الإجابة الصحيحة:','Pas tout à fait. La bonne réponse :','Not quite. The right answer:'],
@@ -17,8 +17,8 @@ const UI = {
  next:['الدرس التالي','Leçon suivante','Next lesson'], last:['أكملت كل دروس هذا القسم 🎉','Tu as fini toutes les leçons 🎉','You finished every lesson 🎉'],
  toBac:['← كل دروس البكالوريا','← Tous les cours du Bac','← All Bac lessons'], toBem:['← كل دروس المتوسط','← Tous les cours du BEM','← All BEM lessons'],
  test:['كيف يأتي في الاختبار','Comment ça tombe à l’examen','How it comes in the exam'], toLv:['← دروس مستواك واختباراته','← Leçons et examens de ton niveau','← Lessons and exams of your level'],
- '1am':['🎓 السنة الأولى متوسط','🎓 1re année moyenne','🎓 1st year middle school'], '2am':['🎓 السنة الثانية متوسط','🎓 2e année moyenne','🎓 2nd year middle school'], '3am':['🎓 السنة الثالثة متوسط','🎓 3e année moyenne','🎓 3rd year middle school'], '1as':['🎓 السنة الأولى ثانوي','🎓 1re année secondaire','🎓 1st year secondary school'], '2as':['🎓 السنة الثانية ثانوي','🎓 2e année secondaire','🎓 2nd year secondary school'],
- bem:['🎓 السنة الرابعة متوسط','🎓 4e année moyenne','🎓 4th year middle school'], toArena:['تدرّب أكثر في الساحة','Plus d’entraînement dans l’arène','More practice in the Arena'], wa:['تحدَّ صديقك على واتساب','Défie un ami sur WhatsApp','Challenge a friend on WhatsApp'], vs:['صديقك جمع {n} في هذا التدريب. هل تغلبه؟','Ton ami a eu {n} à cet exercice. Feras-tu mieux ?','Your friend scored {n} here. Can you beat that?'], msg:['جبت {n} في هذا الدرس، تقدر تغلبني؟','J’ai eu {n} à cette leçon, tu peux me battre ?','I got {n} in this lesson. Can you beat me?'], print:['اطبع الدرس','Imprimer','Print the lesson']
+ '1am':['السنة الأولى متوسط','1re année moyenne','1st year middle school'], '2am':['السنة الثانية متوسط','2e année moyenne','2nd year middle school'], '3am':['السنة الثالثة متوسط','3e année moyenne','3rd year middle school'], '1as':['السنة الأولى ثانوي','1re année secondaire','1st year secondary school'], '2as':['السنة الثانية ثانوي','2e année secondaire','2nd year secondary school'],
+ bem:['السنة الرابعة متوسط','4e année moyenne','4th year middle school'], toArena:['تدرّب أكثر في الساحة','Plus d’entraînement dans l’arène','More practice in the Arena'], wa:['تحدَّ صديقك على واتساب','Défie un ami sur WhatsApp','Challenge a friend on WhatsApp'], vs:['صديقك جمع {n} في هذا التدريب. هل تغلبه؟','Ton ami a eu {n} à cet exercice. Feras-tu mieux ?','Your friend scored {n} here. Can you beat that?'], msg:['جبت {n} في هذا الدرس، تقدر تغلبني؟','J’ai eu {n} à cette leçon, tu peux me battre ?','I got {n} in this lesson. Can you beat me?'], print:['اطبع الدرس','Imprimer','Print the lesson']
 };
 const I = {ar:0, fr:1, en:2};
 let lang = 'ar'; try { const s = localStorage.getItem('md-lang'); if (s in I) lang = s; } catch (e) {}
@@ -65,7 +65,7 @@ function page(){
  <div class="crumb">${NO ? `<b class="lno">${U('no', NO)}</b> ` : ''}${U(me.g==='c'?'gc':'gt')} · ${L(D.crumb)}</div>
  <h1 class="en${longT}">${D.title}</h1>
  <p>${L(D.lead)}</p>
- <div class="meta"><span class="chip">${U('min', D.time || 10)}</span><span class="chip st">${U(LV === 'bac' ? me.st : LV)}</span></div>
+ <div class="meta"><span class="chip">${U((D.time || 10) > 10 ? 'minL' : 'min', D.time || 10)}</span><span class="chip st"><svg class="ic tx" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5"/></svg>${U(LV === 'bac' ? me.st : LV)}</span></div>
 </div>
 <nav class="path" aria-label="Steps">
  ${['rule','ex','mis','bac','quiz'].map((h,i) => `<a href="#${h}" ${h==='quiz'?'id="pq"':''}><b>${i+1}</b><span>${U(sec(i+1))}</span></a>`).join('')}

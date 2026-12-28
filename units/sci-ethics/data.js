@@ -15,7 +15,7 @@ window.UNIT = {
    body:[
     'Ethics in business means doing business in an honest and fair way. An ethical company pays its taxes, respects its workers and tells its customers the truth about its products.',
     'Unfortunately, some people prefer easy money. They offer <mark>bribes</mark> to officials, <mark>embezzle</mark> public money or sell <mark>counterfeit</mark> goods. These practices are so harmful that they slow down the economy of a whole country.',
-    'Corruption can be fought. Governments must punish dishonest officials, companies should publish their accounts, and citizens ought to report fraud. When everybody plays fair, investors trust the country, jobs are created and the whole society benefits.'
+    'Corruption can be fought. Governments must punish dishonest officials, companies should publish their accounts, and citizens ought to report fraud. Then the money for a new school buys desks and books, not an official\'s new car.'
    ],
    ar:'أخلاقيات العمل تعني ممارسة التجارة والأعمال بنزاهة وعدل. بعض الناس يفضّلون الربح السهل بالرشوة والاختلاس والتقليد، وهذا يضرّ اقتصاد البلد كله. نحارب الفساد بالعقاب والشفافية والتبليغ.'
   },

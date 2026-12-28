@@ -9,7 +9,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#231938">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
-<link rel="stylesheet" href="../lessons/lesson.css?v=773206cb">
+<link rel="stylesheet" href="../lessons/lesson.css?v=6cc49149">
 <link rel="stylesheet" href="../units/unit.css?v=a3b9ecb9">
 <link rel="stylesheet" href="../assets/sidebar.css?v=80a936d7">
 <style>
@@ -74,15 +74,15 @@ function paint(){
 </header>
 <main class="wrap">
  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">${T(UI.home)}</a> › <b aria-current="page">${T(UI.title)}</b></nav>
- <section class="uhead"><h1>👪 ${T(UI.title)}</h1><p class="tip">${T(UI.lead)}</p></section>
+ <section class="uhead"><h1><svg class="ic tx" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM2 21v-3a5 5 0 0 1 10 0v3M13 21v-2a4 4 0 0 1 8 0v2"/></svg>${T(UI.title)}</h1><p class="tip">${T(UI.lead)}</p></section>
  <section class="card"><h2>${T(UI.howT)}</h2><ol class="steps">${[['s1','s1b'],['s2','s2b'],['s3','s3b'],['s4','s4b']].map(([a,b]) => `<li><div><b>${T(UI[a])}</b>${T(UI[b])}</div></li>`).join('')}</ol></section>
  <section class="card"><h2>${T(UI.followT)}</h2><ul class="ideas"><li>${T(UI.f1)} <a href="../plan/">🗓️</a></li><li>${T(UI.f2)}</li><li>${T(UI.f3)}</li></ul></section>
  <section class="card"><h2>${T(UI.progT)}</h2><p class="mute">${T(UI.progS)}</p>
   <div class="tw"><table class="prog"><thead><tr><th>${T(UI.stream)}</th><th>${T(UI.units)}</th></tr></thead><tbody>
    <tr><td>${T(UI.sci)}</td><td class="en">1. Ethics in Business · 2. Safety First · 3. Astronomy · 4. We Are a Family</td></tr>
    <tr><td>${T(UI.lit)}</td><td class="en">1. Ancient Civilizations · 2. Ethics in Business · 3. Education in the World · 4. We Are a Family</td></tr>
-  </tbody></table></div><a class="ub" href="../calc/">🧮 ${T(UI.calc)}</a></section>
- <section class="card"><h2>${T(UI.contactT)}</h2><p>${T(UI.contact)}</p><a class="ub" href="https://www.instagram.com/mrs_mina.eng/" target="_blank" rel="noopener">📷 ${T(UI.insta)}</a></section>
+  </tbody></table></div><a class="ub" href="../calc/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg> ${T(UI.calc)}</a></section>
+ <section class="card"><h2>${T(UI.contactT)}</h2><p>${T(UI.contact)}</p><a class="ub" href="https://www.instagram.com/mrs_mina.eng/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17 7h.01"/></svg> ${T(UI.insta)}</a></section>
  <section class="card"><h2>${T(UI.qrT)}</h2><div class="qr"><img src="../assets/qr-site.svg" width="170" height="170" alt="QR: ${URL1}"><div><p>${T(UI.qr)}</p><p dir="ltr"><b>minademmou.github.io</b></p>
   <a class="ub" href="https://wa.me/?text=${encodeURIComponent('Mrs Mina Demmou – English (Bac & BEM)\n' + URL1)}" target="_blank" rel="noopener">💬 ${T(UI.wa)}</a></div></div></section>
  <p class="mute" style="text-align:center"><span style="font:400 26px 'Great Vibes',cursive;color:var(--acc)" dir="ltr">Mrs Mina Demmou</span> · ${T(UI.sign)}</p>
@@ -96,7 +96,7 @@ try { const th = get('md-theme'); if (th) document.documentElement.dataset.theme
 paint();
 })();
 </script>
-<script src="../assets/sidebar.js?v=64a678ae"></script>
+<script src="../assets/sidebar.js?v=bd12f9b3"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ff8ab38763de4cad9e555119818681f2"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -190,7 +190,7 @@ function paint(){
 </header>
 <main class="wrap">
  <nav class="crumbs" aria-label="Breadcrumb">${top} › <span>${unitL} ${U.n}</span> › <b aria-current="page">${T(UI.tabs[tab])}</b></nav>
- <section class="uhead"><span class="chip">🎓 ${chip}</span> <span class="chip">${unitL} ${U.n}</span><h1 class="en">${U.title}</h1><p class="theme">${T(U.theme)}${lang === 'en' || U.theme[2] === U.title ? '' : ` · <bdi>${U.theme[2]}</bdi>`}</p><p class="tip">🧭 ${T(UI.tip)}</p></section>
+ <section class="uhead"><span class="chip"><svg class="ic tx" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5"/></svg>${chip}</span> <span class="chip">${unitL} ${U.n}</span><h1 class="en">${U.title}</h1><p class="theme">${T(U.theme)}${lang === 'en' || U.theme[2] === U.title ? '' : ` · <bdi>${U.theme[2]}</bdi>`}</p><p class="tip"><svg class="ic tx" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z"/></svg>${T(UI.tip)}</p></section>
  ${lessonsCard()}
  <div class="tabs" role="tablist" aria-label="${unitL}">${TABS.map(k => `<button role="tab" id="t-${k}" aria-controls="panel" aria-selected="${k===tab}" tabindex="${k===tab?0:-1}" data-t="${k}">${T(UI.tabs[k])}</button>`).join('')}</div>
  <div id="panel" role="tabpanel" aria-labelledby="t-${tab}" tabindex="0">${P[tab]()}</div>

@@ -87,7 +87,7 @@ function paint(){
 </header>
 <main class="wrap">
  <nav class="crumbs" aria-label="Breadcrumb">${crumbs} › <b aria-current="page">${T(E.short)}</b></nav>
- <section class="uhead"><span class="chip">🎓 ${T(E.stream)}</span> <span class="chip">⏱ ${E.time || '2h30'}</span><h1 class="en">${E.title}</h1>${mode ? "" : `<p class="tip">🧭 ${T(UI.intro)}</p>`}
+ <section class="uhead"><span class="chip"><svg class="ic tx" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5"/></svg>${T(E.stream)}</span> <span class="chip">⏱ ${E.time || '2h30'}</span><h1 class="en">${E.title}</h1>${mode ? "" : `<p class="tip"><svg class="ic tx" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z"/></svg>${T(UI.intro)}</p>`}
   <div class="exb"><a class="ub" href="../../files/exams/${E.id}_Paper.pdf" download>${ic(DL)} <span>${T(UI.pdf)}<small dir="ltr">${E.kb[0]}&nbsp;${lang === 'fr' ? 'Ko' : 'KB'}</small></span></a><a class="ub" href="../../files/exams/${E.id}_Key.pdf" download>${ic(DL)} <span>${T(UI.pdfk)}<small dir="ltr">${E.kb[1]}&nbsp;${lang === 'fr' ? 'Ko' : 'KB'}</small></span></a><button class="ub pri" data-mode>${mode ? T(UI.mkOff) : T(UI.mk)}</button></div>
   ${mode ? `<p class="tip">${T(UI.mkI)}</p>` : vs !== null && vs <= sc.t ? `<p class="tip vsb">${T(UI.vs).replace('{n}', vs).replace('{t}', sc.t)}${sc.n > vs ? ` <b>${T(UI.won)}</b>` : ''}</p>` : ''}</section>
  <section class="card" id="etxt">${mode ? `<details><summary><b>${T(UI.text)}</b></summary>` : ""}<h2 class="txh"><span>📖 ${T(UI.text)}</span><span class="en">${E.text.title}</span></h2><div class="en text exam-text">${paras()}</div>${mode ? '</details>' : ''}</section>
