@@ -80,3 +80,28 @@ html[lang=fr] .bar .back:has(.flip)::before{content:'Retour'}html[lang=en] .bar 
 @media (max-width:365px){.bar:has(.fnd){gap:4px;padding-inline:6px}.bar .tools{gap:4px}.bar:has(.fnd) .back:has(.flip){padding-inline:8px}}
 @media (max-width:640px){header .top>.fnd{order:-1}}
 @media print{.fnd,.ov{display:none!important}}
+/* Computers (29 Dec 2026): the pages use the screen, the writing grows with it, and long pages go in two columns. Phones and tablets never reach this block. */
+@media screen and (min-width:1200px){
+ :root{--z:1}
+ .wrap{max-width:1400px;padding-inline:28px}
+ body:has(#stage) header .top,body:has(#stage) .units,body:has(#stage) nav#modes,body:has(#stage) main{max-width:1400px}
+ /* two columns: everything is full width except the parts named here */
+ .wrap:has(>#rule),.wrap:has(>#etxt),.wrap:has(>.sg-h),.wrap:has(>.card>.qr),.wrap:has(>.card>.rl),#panel[aria-labelledby=t-lesson]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-items:start}
+ .wrap:has(>#rule)>*,.wrap:has(>#etxt)>*,.wrap:has(>.sg-h)>*,.wrap:has(>.card>.qr)>*,.wrap:has(>.card>.rl)>*,#panel[aria-labelledby=t-lesson]>*{grid-column:1/-1;min-width:0}
+ .wrap:has(>#rule)>:is(#rule,#ex,#mis,#bac),.wrap:has(>.sg-h)>.card,.wrap:has(>.card>.qr)>.card,.wrap:has(>.card>.rl)>.card,#panel[aria-labelledby=t-lesson]>:nth-child(n+2){grid-column:auto;align-self:stretch;box-sizing:border-box}
+ .wrap>.big.backb{justify-self:center}
+ /* exam: the text stays beside the questions */
+ .wrap:has(>#etxt)>#etxt{grid-column:1;grid-row:auto/span 12;position:sticky;top:92px;box-sizing:border-box;max-height:calc(100vh/var(--z) - 110px);overflow-y:auto}
+ .wrap:has(>#etxt)>#etxt~*{grid-column:2}
+ .off{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px}
+ .weeks{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ #qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;align-items:start}
+ #box:has(#out){display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);column-gap:28px;align-items:start}#box:has(#out)>*{grid-column:1}#box>#out,#box>.warn{grid-column:2}#box>#out{grid-row:1/span 4;position:sticky;top:92px;margin-top:0}
+ .pgs,.vb{max-width:1000px}
+ /* books: larger covers, and short shelves stand side by side */
+ .shelf.all li{width:220px;padding-inline:16px}.book b{font-size:16px}.book small{font-size:14px}
+ .sec:has(>h2+.shelf.all):not(:has(>.rows)){display:inline-block;vertical-align:top;max-width:100%;margin-inline-end:44px}
+}
+@media screen and (min-width:1500px){:root{--z:1.1;zoom:1.1}}
+@media screen and (min-width:1800px){:root{--z:1.2;zoom:1.2}.less,.lvl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media screen and (min-width:2300px){:root{--z:1.35;zoom:1.35}}
