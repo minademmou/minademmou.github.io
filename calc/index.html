@@ -8,8 +8,13 @@
 <link rel="icon" href="../assets/badge.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#231938">
+<!--md-->
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/Cairo-arabic-0.woff2" crossorigin fetchpriority="low">
+<script>try{let t=localStorage.getItem('md-theme');t=t;if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem('md-lang')==='en')document.write('<link rel=stylesheet href=../assets/subs/subs.css?v=12ee631d><script src=../assets/subs/subpages/calc.js?v=07bc64a8><\/script><script src=../assets/subs/subs.js?v=12ee631d data-dict=../assets/subs/ar.json?v=12ee631d><\/script>')}catch(e){}</script>
+<link rel="expect" href="#ready" blocking="render">
+<!--/md-->
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
-<link rel="stylesheet" href="../lessons/lesson.css?v=6cc49149">
+<link rel="stylesheet" href="../lessons/lesson.css?v=a185e677">
 <style>
 .tabsx{display:flex;gap:8px;margin:18px 0}
 .tabsx button{flex:1;min-height:48px;border-radius:99px;border:0;background:var(--card);box-shadow:var(--sh);font:700 17px var(--body);color:var(--ink);cursor:pointer}
@@ -30,9 +35,9 @@ select{width:100%;margin-bottom:12px}
 .warn{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--nol);color:var(--ink);font-size:15px}
 .extra{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:8px;align-items:center;margin-top:10px}
 </style>
-<link rel="stylesheet" href="../assets/sidebar.css?v=0ff063e6">
+<link rel="stylesheet" href="../assets/sidebar.css?v=24c49e85">
 </head>
-<body>
+<body class="msb-on">
 <div class="wrap">
 <header class="bar">
  <a class="back" href="../"><svg class="ic flip" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><img src="../assets/badge.png" width="40" height="40" alt=""><span>Mrs Mina</span></a>
@@ -109,7 +114,8 @@ try{const th=localStorage.getItem("md-theme");if(th)document.documentElement.dat
 draw();
 }
 </script>
-<script src="../assets/sidebar.js?v=bd12f9b3"></script>
+<i id="ready" hidden></i>
+<script src="../assets/sidebar.js?v=7e0872fa"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ff8ab38763de4cad9e555119818681f2"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

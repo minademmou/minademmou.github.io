@@ -141,8 +141,10 @@ render();
  const load = () => got || (got = LISTS.filter(f => !has(f)).reduce((p, f) => p.then(() => new Promise((ok, no) => { const s = document.createElement('script'); s.src = `${BASE}${f}?${FV}`; s.onload = ok; s.onerror = no; document.head.append(s); })), Promise.resolve()).catch(e => { got = null; throw e; }));
  const show = () => { res.innerHTML = MD_SEARCH(q.value, L(), BASE); res.scrollTop = 0; };
  const fill = () => window.MD_SEARCH && LISTS.every(has) ? show() : load().then(() => { if (isOpen()) show(); }, () => { res.innerHTML = `<li class="none">${['لا يوجد اتصال بالإنترنت. حاول مرة أخرى.','Pas de connexion. Réessaie.','No connection. Try again.'][L()]}</li>`; });
- const close = () => { ov.classList.remove('open'); if (from && from.isConnected) from.focus({preventScroll:true}); };
- window.MD_FIND = text => { if (isOpen()) return; from = document.activeElement; q.value = text || ''; q.placeholder = NAME[L()]; q.setAttribute('aria-label', NAME[L()]); ov.setAttribute('aria-label', NAME[L()]); ov.classList.add('open'); MD_LAYER.open(close); q.focus(); fill(); };
+ // the page behind stays still; where there is a scrollbar its place is kept, so nothing moves sideways
+ const lock = on => { const R = document.documentElement; R.classList.toggle('ovg', on && R.scrollHeight > R.clientHeight); R.classList.toggle('ovl', on); };
+ const close = () => { ov.classList.remove('open'); lock(false); if (from && from.isConnected) from.focus({preventScroll:true}); };
+ window.MD_FIND = text => { if (isOpen()) return; from = document.activeElement; q.value = text || ''; q.placeholder = NAME[L()]; q.setAttribute('aria-label', NAME[L()]); ov.setAttribute('aria-label', NAME[L()]); ov.classList.add('open'); lock(true); MD_LAYER.open(close); q.focus(); fill(); };
  q.addEventListener('input', fill);
  document.addEventListener('click', e => { if (e.target.closest('[data-find]')) MD_FIND(); else if (e.target === ov) MD_LAYER.back(); });
  addEventListener('keydown', e => { const op = isOpen();
@@ -165,6 +167,6 @@ if (!/^official\//.test(rel)) document.addEventListener('copy', e => {
  e.clipboardData.setData('text/html', `${d.innerHTML}<p>© Mrs Mina Demmou · <a href="${url}">${url}</a></p>`); e.preventDefault();
 });
 // English mode: small Arabic line under every English text
-{ const V = 'v=64c83bf5', /* written by assets/subs/_src/build.js */ c = document.createElement('link'), j = document.createElement('script');
- c.rel = 'stylesheet'; c.href = `${BASE}assets/subs/subs.css?${V}`; j.src = `${BASE}assets/subs/subs.js?${V}`; j.dataset.dict = `${BASE}assets/subs/ar.json?${V}`; document.head.append(c, j); }
+{ const V = 'v=12ee631d', /* written by assets/subs/_src/build.js */ c = document.createElement('link'), j = document.createElement('script');
+ if (!window.MD_SUBS) { /* in English mode the head block (mina-website-docs/head.py) has loaded them already */ c.rel = 'stylesheet'; c.href = `${BASE}assets/subs/subs.css?${V}`; j.src = `${BASE}assets/subs/subs.js?${V}`; j.dataset.dict = `${BASE}assets/subs/ar.json?${V}`; document.head.append(c, j); } }
 })();

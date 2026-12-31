@@ -8,8 +8,12 @@
 <link rel="icon" href="../assets/badge.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#231938">
+<!--md-->
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/Cairo-arabic-0.woff2" crossorigin fetchpriority="low">
+<script>try{let t=localStorage.getItem('md-theme');t=(t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':''));if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem('md-lang')==='en')document.write('<link rel=stylesheet href=../assets/subs/subs.css?v=12ee631d><script src=../assets/subs/subpages/units.js?v=6c976bd2><\/script><script src=../assets/subs/subs.js?v=12ee631d data-dict=../assets/subs/ar.json?v=12ee631d><\/script>')}catch(e){}</script>
+<!--/md-->
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
-<link rel="stylesheet" href="../lessons/lesson.css?v=6cc49149">
+<link rel="stylesheet" href="../lessons/lesson.css?v=a185e677">
 <link rel="stylesheet" href="unit.css?v=a3b9ecb9">
 <style>
 .streams{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:22px}
@@ -28,9 +32,9 @@ h2.sec{font-size:20px;margin:6px 4px 12px}
 .mystr p{margin:0}.mystr b{color:var(--acc)}
 .mystr button{flex:none;min-height:46px;padding:6px 20px;border:2px solid var(--acc);border-radius:14px;background:var(--card);color:var(--acc);font:inherit;font-weight:700;cursor:pointer}
 </style>
-<link rel="stylesheet" href="../assets/sidebar.css?v=0ff063e6">
+<link rel="stylesheet" href="../assets/sidebar.css?v=24c49e85">
 </head>
-<body>
+<body class="msb-on">
 <div id="app"></div>
 <script>
 (() => {
@@ -94,7 +98,7 @@ try { const th = localStorage.getItem('md-theme'); if (th) document.documentElem
 paint();
 })();
 </script>
-<script src="../assets/sidebar.js?v=bd12f9b3"></script>
+<script src="../assets/sidebar.js?v=7e0872fa"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ff8ab38763de4cad9e555119818681f2"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

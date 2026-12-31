@@ -8,6 +8,11 @@
 <link rel="icon" href="../assets/badge.png">
 <script>try{var t=localStorage.getItem('md-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="claude:search" content="An interactive revision game for Algerian Bac English students in the Ancient Civilizations and Ethics in Business units. Students rewrite sentences with instant feedback, sort words by their -ed, -s and stress sounds, build word forms and opposites, assemble a paragraph from ready-made blocks with a live word counter, and take a timed Bac sprint marked out of 20. Purple and gold, phone-friendly, with Arabic hints.">
+<!--md-->
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/Cairo-arabic-0.woff2" crossorigin fetchpriority="low">
+<script>try{let t=localStorage.getItem('md-theme');if(localStorage.getItem('md-lang')==='en')document.write('<link rel=stylesheet href=../assets/subs/subs.css?v=12ee631d><script src=../assets/subs/subpages/arena.js?v=708c9b78><\/script><script src=../assets/subs/subs.js?v=12ee631d data-dict=../assets/subs/ar.json?v=12ee631d><\/script>')}catch(e){}</script>
+<link rel="expect" href="#ready" blocking="render">
+<!--/md-->
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#F6F1FC,#140A22);--card:light-dark(#fff,#21133A);--ink:light-dark(#1E1430,#F2ECFA);--mute:light-dark(#6B5C86,#B9A9D6);--p:light-dark(#5B2D90,#B58CF0);--pd:#5B2D90;--g:#D4A72C;--ok:light-dark(#1E7F4F,#5FD89A);--no:light-dark(#B3264A,#FF7A98);--line:light-dark(#E3D8F2,#3A2A57)}
@@ -29,9 +34,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .home{color:#fff;text-decoration:none;font-weight:700;border:2px solid #fff;border-radius:12px;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="../assets/sidebar.css?v=0ff063e6">
+<link rel="stylesheet" href="../assets/sidebar.css?v=24c49e85">
 </head>
-<body>
+<body class="msb-on">
 <style>
 header{background:var(--pd);color:#fff;padding:18px 16px 0}
 .top{max-width:1100px;margin:auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -489,7 +494,8 @@ const h=(location.hash||"").slice(1).split("-");if(D[h[0]])unit=h[0];if(["read",
 chrome();run();
 }
 </script>
-<script src="../assets/sidebar.js?v=bd12f9b3"></script>
+<i id="ready" hidden></i>
+<script src="../assets/sidebar.js?v=7e0872fa"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ff8ab38763de4cad9e555119818681f2"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

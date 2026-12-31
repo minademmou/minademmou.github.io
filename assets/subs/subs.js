@@ -1,10 +1,11 @@
 // EN mode only: a small Arabic line under every English text, like a film subtitle. Dictionary: ar.json (built by _src/build.js).
+// MD_SUBS_PAGE (subpages/<page>.js, loaded in the head) holds this page's own lines, so they are drawn with the page; the whole dictionary follows.
 (() => {
 const HTML = document.documentElement, URL_ = document.currentScript.dataset.dict;
 const SKIP = '.bad,s,tr:has(>td[lang=ar])>td:first-child,script,style,svg,input,textarea,select,canvas,.sub-ar,[lang=ar],.lang,.back,.msb-logo,.opts,.qopts,.chips button,.tfb,.pn,.formula,.path b,[data-nosub]';
 const INLINE = /^(B|STRONG|I|EM|U|MARK|S|SPAN|BDI|SMALL|A|KBD|SUP|SUB|CODE|LABEL)$/, AR = /[\u0600-\u06FF]/;
 const norm = s => s.replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').trim();
-let D = null, P = [], busy = false;
+let D = window.MD_SUBS_PAGE || null, P = [], busy = false, full = false;
 const EDGE = /^((?:[^A-Za-z"'(\[]|\([a-e0-9]\)|[a-eA-J][.)](?=\s)|§\d)+)/;
 // Whole text first, then without its number, emoji or points, then part by part.
 function tr(s, deep){
@@ -27,7 +28,7 @@ function scan(el){
  end();
 }
 function apply(){
- if (HTML.lang !== 'en' || !D) return; busy = true;
+ if (HTML.lang !== 'en' || !D || !document.body) return; busy = true;
  runs.length = 0; scan(document.body);
  for (const {p, n, s} of runs) {
   const last = n[n.length-1], next = last.nextSibling; if (next && next.nodeType === 1 && next.matches('.sub-ar')) continue;
@@ -43,9 +44,14 @@ const mo = new MutationObserver(later);
 const clear = () => document.querySelectorAll('.sub-ar').forEach(x => x.remove());
 async function go(){
  if (HTML.lang !== 'en') { mo.disconnect(); clear(); return; }
- if (!D) { try { D = await (await fetch(URL_)).json(); } catch (e) { return; }
-  P = Object.entries(D).filter(([k]) => /\{\w+\}/.test(k)).map(([k, a]) => [new RegExp('^' + k.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/\{\w+\}/g,'(.+?)') + '$'), a]); }
- mo.observe(document.body, {childList:true, subtree:true, characterData:true}); apply();
+ if (D) start();
+ if (full) return; full = true;
+ try { D = {...D, ...await (await fetch(URL_)).json()}; } catch (e) { full = false; return; }
+ if (HTML.lang === 'en') start();
+}
+function start(){ // a pattern that starts with a gap ("{n} of {t}") is for numbers only: it used to catch sentences like "the opposites of these words"
+  P = Object.entries(D).filter(([k]) => /\{\w+\}/.test(k)).map(([k, a]) => [new RegExp('^' + k.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/\{\w+\}/g, k[0] === '{' ? '([\\d.]+)' : '(.+?)') + '$'), a]);
+ mo.observe(HTML, {childList:true, subtree:true, characterData:true}); apply();
 }
 new MutationObserver(go).observe(HTML, {attributes:true, attributeFilter:['lang']});
 window.MD_SUBS = {missing(){ runs.length = 0; scan(document.body); return runs.filter(r => { const x = tr(r.s); return !x || !AR.test(x); }).map(r => [r.s, r.p.className || r.p.tagName, !!(r.p.closest('.ans')), !!(r.n[r.n.length-1].nextElementSibling?.matches('.ua,.tr,[lang=ar]') || r.p.nextElementSibling?.matches('.ua,.tr,[lang=ar]'))]); }, ready:() => !!D};

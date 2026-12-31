@@ -50,6 +50,7 @@
 @media (prefers-reduced-motion:reduce){.msb{transition:none!important}}
 @media print{.msb,.mtb,.msb-shade{display:none!important}body.msb-on{padding-inline-start:0!important}}
 
+#app:empty~.cpr{display:none} /* never alone on an empty page, before the content is drawn */
 .cpr{margin:0;padding:18px 16px 22px;text-align:center;font:400 14px/1.6 var(--body,'Cairo','Source Sans 3',system-ui,sans-serif);color:var(--mute,#5d5470)}
 .cpr a{color:inherit;display:inline-block;padding:6px;text-underline-offset:3px}
 /* back button on every page: arrow + word (CSS, so it survives every repaint); sidebar.js sends it to the page the pupil came from */
@@ -67,10 +68,10 @@ html[lang=fr] .bar .back:has(.flip)::before{content:'Retour'}html[lang=en] .bar 
 .fnd.fnd{flex:none;display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:linear-gradient(180deg,#4a3a6c,#2a1f42);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 10px rgba(0,0,0,.4);color:#f3eefc;cursor:pointer}
 .fnd svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ov{position:fixed;inset:0;z-index:80;display:none;padding:8vh 16px 16px;background:rgba(20,13,36,.62)}
-.ov.open{display:block}
+.ov.open{display:block}.ovl body{overflow:hidden}.ovg{scrollbar-gutter:stable}
 .pal{max-width:620px;margin:0 auto;padding:14px;border-radius:20px;background:var(--card,#fff);color:var(--ink,#1e1430)}
 .pal input[type=search]{display:block;width:100%;min-height:56px;margin:0;padding:0 18px;border:2px solid var(--acc,var(--p));border-radius:14px;background:var(--ground,var(--bg));color:inherit;font:inherit;font-size:18px;direction:inherit}
-.pal ul{max-height:58vh;margin:10px 0 0;padding:0;overflow:auto;list-style:none}
+.pal ul{overscroll-behavior:contain;max-height:58vh;margin:10px 0 0;padding:0;overflow:auto;list-style:none}
 .pal a{display:flex;justify-content:space-between;gap:14px;min-height:48px;align-items:center;padding:4px 12px;border-radius:10px;color:inherit;text-decoration:none;font-weight:600}
 .pal a:hover,.pal a:focus-visible{background:var(--accl,var(--bg))}
 .pal small{color:var(--mute);white-space:nowrap}.pal .none{padding:12px;color:var(--mute)}

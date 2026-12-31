@@ -8,10 +8,14 @@
 <link rel="icon" href="../assets/badge.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#231938">
+<!--md-->
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/Cairo-arabic-0.woff2" crossorigin fetchpriority="low">
+<script>try{let t=localStorage.getItem('md-theme');t=(t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':''));if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem('md-lang')==='en')document.write('<link rel=stylesheet href=../assets/subs/subs.css?v=12ee631d><script src=../assets/subs/subpages/plan.js?v=c0967d1b><\/script><script src=../assets/subs/subs.js?v=12ee631d data-dict=../assets/subs/ar.json?v=12ee631d><\/script>')}catch(e){}</script>
+<!--/md-->
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
-<link rel="stylesheet" href="../lessons/lesson.css?v=6cc49149">
+<link rel="stylesheet" href="../lessons/lesson.css?v=a185e677">
 <link rel="stylesheet" href="../units/unit.css?v=a3b9ecb9">
-<link rel="stylesheet" href="../assets/sidebar.css?v=0ff063e6">
+<link rel="stylesheet" href="../assets/sidebar.css?v=24c49e85">
 <style>
 .pform{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:end}
 .pform label{display:flex;flex-direction:column;gap:6px;font-weight:700}
@@ -47,7 +51,7 @@
 @media print{.bar,.pform,.chk,.msb{display:none!important}.wk{box-shadow:none;border:1px solid #ccc}}
 </style>
 </head>
-<body>
+<body class="msb-on">
 <div id="app"></div>
 <script>
 (() => {
@@ -157,7 +161,7 @@ try { const th = get('md-theme'); if (th) document.documentElement.dataset.theme
 paint();
 })();
 </script>
-<script src="../assets/sidebar.js?v=bd12f9b3"></script>
+<script src="../assets/sidebar.js?v=7e0872fa"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ff8ab38763de4cad9e555119818681f2"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
